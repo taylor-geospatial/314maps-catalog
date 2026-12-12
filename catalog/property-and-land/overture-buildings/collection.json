@@ -2,7 +2,7 @@
   "type": "Collection",
   "id": "property-and-land/overture-buildings",
   "stac_version": "1.1.0",
-  "description": "Building footprints and building parts from the Overture Maps buildings theme, which describes human-made structures with roofs or interior spaces that are permanently or semi-permanently in one place. Overture's goal is to provide the world's most comprehensive set of building structures compiled from the best available open data sources. Where known, buildings carry height, number of floors, and facade and roof attributes, supporting 2D and 3D visualization, data enrichment via GERS IDs, and spatial analysis. Both feature types are merged here, with an `overture_type` column telling buildings from building parts. Overture documents this data well: the [buildings theme guide](https://docs.overturemaps.org/guides/buildings/) covers what the theme models, how Overture builds it, and how to query it, and the schema reference gives every field of the feature types merged here — [`building`](https://docs.overturemaps.org/schema/reference/buildings/building/), [`building_part`](https://docs.overturemaps.org/schema/reference/buildings/building_part/).\n\nUnlike everything else in this catalog, this is **not** City of St. Louis data: it comes from the [Overture Maps Foundation](https://overturemaps.org/), a collaborative project building open, interoperable map data for the world. This collection is a St. Louis extract of that global dataset — everything inside the city's bounding box, which also takes in the Illinois shore of the Mississippi (East St. Louis, Cahokia Heights) — included here to demonstrate how a city's open-data catalog can blend in other St. Louis-relevant open data alongside the city's own. The GeoParquet was extracted from Overture release 2026-07-22.0. The map tiles reference Overture's own global PMTiles for release 2026-11-18.0 — the tiles behind [explore.overturemaps.org](https://explore.overturemaps.org/) — because Overture removes older tile builds from its bucket. The map can therefore show slightly newer features than the extract.",
+  "description": "Building footprints and building parts from the Overture Maps buildings theme, which describes human-made structures with roofs or interior spaces that are permanently or semi-permanently in one place. Overture's goal is to provide the world's most comprehensive set of building structures compiled from the best available open data sources. Where known, buildings carry height, number of floors, and facade and roof attributes, supporting 2D and 3D visualization, data enrichment via GERS IDs, and spatial analysis. Both feature types are merged here, with an `overture_type` column telling buildings from building parts. Overture documents this data well: the [buildings theme guide](https://docs.overturemaps.org/guides/buildings/) covers what the theme models, how Overture builds it, and how to query it, and the schema reference gives every field of the feature types merged here — [`building`](https://docs.overturemaps.org/schema/reference/buildings/building/), [`building_part`](https://docs.overturemaps.org/schema/reference/buildings/building_part/).\n\nUnlike everything else in this catalog, this is **not** City of St. Louis data: it comes from the [Overture Maps Foundation](https://overturemaps.org/), a collaborative project building open, interoperable map data for the world. This collection is a St. Louis extract of that global dataset — everything inside the city's bounding box, which also takes in the Illinois shore of the Mississippi (East St. Louis, Cahokia Heights) — included here to demonstrate how a city's open-data catalog can blend in other St. Louis-relevant open data alongside the city's own. The GeoParquet was extracted from Overture release 2026-11-18.0, and the map tiles reference Overture's own global PMTiles for that same release — the tiles behind [explore.overturemaps.org](https://explore.overturemaps.org/).",
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
@@ -10,8 +10,8 @@
     "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "geoparquet:feature_count": 194132,
-  "table:row_count": 194132,
+  "geoparquet:feature_count": 194388,
+  "table:row_count": 194388,
   "table:primary_geometry": "geometry",
   "table:columns": [
     {
@@ -26,7 +26,7 @@
     },
     {
       "name": "sources",
-      "type": "list<element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, confidence: double, between: list<element: double>>>",
+      "type": "list<element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, confidence: double, between: list<element: double>, provider: string, resource: string, version: string>>",
       "description": "Per-property provenance. An array of source records, each naming the `property` it covers in JSON Pointer notation plus the source `dataset`, its `license` (an SPDX identifier where one is available; null means contact the data provider for terms), the `record_id` used, an `update_time`, and for ML-derived data a `confidence`. Every feature carries a root-level entry that is the default source for any property without a more specific one. Schema reference: [sources](https://docs.overturemaps.org/schema/reference/common/sources/)."
     },
     {
@@ -147,96 +147,7 @@
   ],
   "portolan:total_size_bytes": 27246275,
   "portolan:asset_count": 1,
-  "title": "Overture Buildings",
-  "extent": {
-    "spatial": {
-      "bbox": [
-        [
-          -90.32051856117901,
-          38.53199630293254,
-          -90.16630892212817,
-          38.77434671879855
-        ]
-      ]
-    },
-    "temporal": {
-      "interval": [
-        [
-          "2026-07-22T00:00:00Z",
-          "2026-07-22T00:00:00Z"
-        ]
-      ]
-    }
-  },
-  "license": "ODbL-1.0",
-  "assets": {
-    "overture-buildings": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/overture-buildings.parquet",
-      "type": "application/vnd.apache.parquet",
-      "file:size": 27246275,
-      "file:checksum": "12204eb40c6d4f94476761a1ad5286e5dada46fe6e893e6d53601c38c9227454419e",
-      "roles": [
-        "data"
-      ],
-      "title": "Overture Buildings (GeoParquet)",
-      "description": "St. Louis bounding-box extract of this Overture theme's release GeoParquet, geometries clipped to the box."
-    },
-    "overture-buildings-tiles": {
-      "href": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/buildings.pmtiles",
-      "type": "application/vnd.pmtiles",
-      "roles": [
-        "visual"
-      ],
-      "title": "Overture buildings theme (PMTiles, global)",
-      "description": "Overture's global vector tiles for the buildings theme, release 2026-11-18.0 — newer than the 2026-07-22.0 GeoParquet extract, because Overture removes older tile builds from its bucket. Served from the Overture Maps Foundation's public bucket, not from this mirror, and not clipped to St. Louis. The styles select this collection's layers (building, building_part) from them."
-    },
-    "styles/default": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/styles/default.json",
-      "type": "application/vnd.mapbox.style+json",
-      "roles": [
-        "default",
-        "style"
-      ],
-      "title": "Building heights",
-      "description": "Every footprint stepped by measured height in meters — light blue low-rise through dark blue mid-rise, with the 60m+ downtown towers in red. About nine in ten St. Louis buildings carry a height; the rest read as gray. Building parts draw on top with the same ramp.",
-      "file:size": 2617,
-      "file:checksum": "12206f869d6f452104c0dc8c60dc5d24a965ed4e6c7de9bf006832d2f84d9b9712a8"
-    },
-    "styles/style-explorer": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/styles/style-explorer.json",
-      "type": "application/vnd.mapbox.style+json",
-      "roles": [
-        "style"
-      ],
-      "title": "Explorer footprints",
-      "description": "The quiet warm-gray building fill of Overture's own Explorer site — footprints as basemap texture.",
-      "file:size": 1332,
-      "file:checksum": "1220479a9e37f36f9a9d899b65a545b7cd19140dd0923583443e55fc7545a89636a6"
-    },
-    "styles/style-subtype": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/styles/style-subtype.json",
-      "type": "application/vnd.mapbox.style+json",
-      "roles": [
-        "style"
-      ],
-      "title": "Building use",
-      "description": "Footprints colored by Overture's building subtype where one is known — residential blues, commercial red, education orange. Most St. Louis buildings have no recorded subtype and stay light gray.",
-      "file:size": 2359,
-      "file:checksum": "122074150ace6aed43c2d15f848154a78c83ac407804886967001f751c5aacafaca4"
-    },
-    "thumbnail": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/thumbnail.png",
-      "type": "image/png",
-      "roles": [
-        "thumbnail"
-      ],
-      "title": "Overture Buildings rendered with the default style",
-      "file:size": 411023,
-      "file:checksum": "1220248a700118b581d301bc8a5890701fc447116892ba8c0ea690c4a8e522852037",
-      "description": "The default style rendered over the collection's extent, for catalog browsing."
-    }
-  },
-  "updated": "2026-08-14T11:21:05+00:00",
+  "updated": "2026-12-12T14:47:51+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",
@@ -257,6 +168,32 @@
       ]
     }
   ],
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "title": "Overture Buildings",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32051856117901,
+          38.53199630293254,
+          -90.16630892212817,
+          38.77434671879855
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-18T00:00:00Z",
+          "2026-11-18T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "license": "ODbL-1.0",
   "keywords": [
     "overture",
     "Overture Maps Foundation",
@@ -281,10 +218,73 @@
       "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
     }
   ],
-  "geoparquet:geometry_types": [
-    "MultiPolygon",
-    "Polygon"
-  ],
+  "assets": {
+    "overture-buildings": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/overture-buildings.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Overture Buildings (GeoParquet)",
+      "description": "St. Louis bounding-box extract of this Overture theme's release GeoParquet, geometries clipped to the box.",
+      "file:size": 27435745,
+      "file:checksum": "1220813b517dbdd3f4f5f0dc0a0b13defcfb339222a7a07169556a9b2be620da934d",
+      "roles": [
+        "data"
+      ]
+    },
+    "overture-buildings-tiles": {
+      "href": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/buildings.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Overture buildings theme (PMTiles, global)",
+      "description": "Overture's global vector tiles for the buildings theme, release 2026-11-18.0 — the same release the GeoParquet extract above comes from. Served from the Overture Maps Foundation's public bucket, not from this mirror, and not clipped to St. Louis. The styles select this collection's layers (building, building_part) from them."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Building heights",
+      "description": "Every footprint stepped by measured height in meters — light blue low-rise through dark blue mid-rise, with the 60m+ downtown towers in red. About nine in ten St. Louis buildings carry a height; the rest read as gray. Building parts draw on top with the same ramp.",
+      "file:size": 2617,
+      "file:checksum": "12206f869d6f452104c0dc8c60dc5d24a965ed4e6c7de9bf006832d2f84d9b9712a8",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-explorer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/styles/style-explorer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Explorer footprints",
+      "description": "The quiet warm-gray building fill of Overture's own Explorer site — footprints as basemap texture.",
+      "file:size": 1332,
+      "file:checksum": "1220479a9e37f36f9a9d899b65a545b7cd19140dd0923583443e55fc7545a89636a6",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-subtype": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/styles/style-subtype.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Building use",
+      "description": "Footprints colored by Overture's building subtype where one is known — residential blues, commercial red, education orange. Most St. Louis buildings have no recorded subtype and stay light gray.",
+      "file:size": 2359,
+      "file:checksum": "122074150ace6aed43c2d15f848154a78c83ac407804886967001f751c5aacafaca4",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/thumbnail.png",
+      "type": "image/png",
+      "title": "Overture Buildings rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing.",
+      "file:size": 411023,
+      "file:checksum": "1220248a700118b581d301bc8a5890701fc447116892ba8c0ea690c4a8e522852037",
+      "roles": [
+        "thumbnail"
+      ]
+    }
+  },
   "links": [
     {
       "rel": "self",
@@ -329,9 +329,9 @@
     },
     {
       "rel": "via",
-      "href": "s3://overturemaps-us-west-2/release/2026-07-22.0/theme=buildings/",
+      "href": "s3://overturemaps-us-west-2/release/2026-11-18.0/theme=buildings/",
       "type": "text/html",
-      "title": "Overture release 2026-07-22.0 GeoParquet (theme=buildings) on S3"
+      "title": "Overture release 2026-11-18.0 GeoParquet (theme=buildings) on S3"
     },
     {
       "rel": "pmtiles",

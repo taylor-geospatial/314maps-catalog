@@ -195,6 +195,17 @@
       "file:checksum": "12205f237156463bb46b7847eeb00f0ff2b972c2808a4ea9fbba68b39685a06dfd5b",
       "description": "The whole scheduled network: MetroLink light rail in purple, MetroBus in blue, with line width carrying the number of trips scheduled on a reference weekday. One line per route and direction, so the two directions of a route sit on top of each other where the alignment is shared."
     },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/transit-routes.thumb.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 115502,
+      "file:checksum": "1220d165aca5d1ba0d4206fdeaff9c6206c79a4850a7457ab2f0d82333ecbd672d92",
+      "title": "Metro Transit Routes rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
     "styles/style-agency-colors": {
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/styles/style-agency-colors.json",
       "type": "application/vnd.mapbox.style+json",

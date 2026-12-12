@@ -278,6 +278,17 @@
       },
       "updated": "2026-12-11T22:36:59Z",
       "checked": "2026-12-11T22:36:59Z"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/fema-nfhl-mo/thumbnail.jpg",
+      "type": "image/jpeg",
+      "title": "FEMA National Flood Hazard Layer (Missouri) — St. Louis region thumbnail",
+      "description": "Flood zones for the St. Louis region, colored by risk class (1% annual chance, 0.2% annual chance, floodway), rendered from this national dataset's five regional deliveries.",
+      "file:size": 90914,
+      "file:checksum": "122058fe7e8aa9618fe67150e58f047fd4093340557faef33d259bc0eeff840bf324",
+      "roles": [
+        "thumbnail"
+      ]
     }
   },
   "links": [

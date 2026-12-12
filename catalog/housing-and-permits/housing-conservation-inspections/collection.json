@@ -264,6 +264,17 @@
       "file:size": 2537,
       "file:checksum": "12207024044678c9caaf9c7f08fa05e91a644695ed2a459fa4423cb915a5807a75cd"
     },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/housing-conservation-inspections/housing-conservation-inspections.thumb.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 105886,
+      "file:checksum": "12200d7f7b71c0fba26cf7b7ef31e172905dff442ee0626676c219ddd17fdbb17d14",
+      "title": "Housing Conservation Inspections rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
     "styles/style-solid": {
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/housing-conservation-inspections/styles/style-solid.json",
       "type": "application/vnd.mapbox.style+json",

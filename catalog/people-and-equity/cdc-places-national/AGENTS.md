@@ -79,7 +79,7 @@ LIMIT 5;
 - `bbox` — the national extent, `[-179.231086, 18.905547, 179.859681,
   71.439786]`, not a St. Louis bbox, because the `data` asset really is the
   whole country. Filter `county_geoid` as shown above to reach St. Louis.
-- `thumbnail` — `null`; see [No thumbnail](#no-thumbnail).
+- `thumbnail` — the St. Louis region thumbnail; see [Thumbnail](#thumbnail).
 
 ## Gotchas
 
@@ -122,18 +122,21 @@ whenever CDC publishes a new PLACES release, and copy `file:size`,
 `file:checksum`, `table:row_count`, `updated` and the extent straight
 across.
 
-## No thumbnail
+## Thumbnail
 
-This collection has no `thumbnail` asset, and `rashid` reports that:
+This collection carries a `thumbnail` asset: a tract-level choropleth of
+`diabetes_crudeprev` for the St. Louis metro's core-county tracts (GEOID
+prefixes `29189`, `29510`, `29183`, `29099`, `17119`, `17163`), joined on
+`geoid` to `census-acs-national`'s tract `geometry` (the same tract
+GEOID, same vintage cartographic boundary, one fewer host than a fresh
+TIGER fetch), with faint St. Louis County/City outlines for context.
+Rendered by `tools/make_stub_thumbnails.py` (`render_cdc_places_national`)
+in this repository and uploaded directly to this product's own publish
+base — never committed as bytes under `catalog/`
+(`tests/test_index.py::test_catalog_holds_no_data_bytes` still forbids
+`.jpg`/`.png` there; the image lives only in the published S3 tree, at the
+path its `href` names).
 
-```
-error  PTL-VIZ-001  geospatial collection has no asset with the 'thumbnail' role
-```
-
-That is a known, accepted gap, not an oversight — see
-[AGENTS.md § National stubs](../../AGENTS.md#national-stubs) for why. The
-upstream collection does publish a thumbnail, rendered from the diabetes
-default style, but it maps every tract in the country, not St. Louis, so
-pointing at it would put a national map on a regional card. The real fix
-belongs upstream: a St. Louis-framed thumbnail in the catalog that hosts the
-data.
+The upstream collection also publishes a thumbnail, rendered from the
+diabetes default style, but it maps every tract in the country, not
+St. Louis, so this stub does not point at it.

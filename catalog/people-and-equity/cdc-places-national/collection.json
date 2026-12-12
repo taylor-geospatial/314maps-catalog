@@ -599,6 +599,17 @@
       "file:size": 4871824,
       "file:checksum": "12206d5f1914cae4c482347095e8d1e8c1e2af1ef5596c30749a9a340a94fc3da77f",
       "checked": "2026-12-12T11:58:00Z"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/cdc-places-national/thumbnail.jpg",
+      "type": "image/jpeg",
+      "title": "CDC PLACES (National) — St. Louis region thumbnail",
+      "description": "Diabetes prevalence by census tract for the St. Louis region, rendered from this national dataset, joined to tract geometry.",
+      "file:size": 48383,
+      "file:checksum": "1220c4e7fac7854623df875c9d5dab2089820eec40192797bdbf0a9ec9a49423b45a",
+      "roles": [
+        "thumbnail"
+      ]
     }
   },
   "links": [

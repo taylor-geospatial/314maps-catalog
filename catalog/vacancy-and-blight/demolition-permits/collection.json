@@ -224,6 +224,17 @@
       "file:size": 1439,
       "file:checksum": "122073dab479bbaaf0fe53bd5065fd8d34385c1929ed1e0dcb14ae4a5199be650ea8"
     },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/demolition-permits/demolition-permits.thumb.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 25087,
+      "file:checksum": "122000bba522505985a0265e8f3bd29d2cf43ef3e07e0254483a2fbc668c7cb6a981",
+      "title": "Demolition permit locations across the city",
+      "description": "Current demolition-permit locations plotted over the city boundary (the rolling ~30-day snapshot is too sparse for a tile-rendered view)."
+    },
     "styles/style-recent": {
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/demolition-permits/styles/style-recent.json",
       "type": "application/vnd.mapbox.style+json",

@@ -275,6 +275,17 @@
       },
       "updated": "2025-09-13T00:00:00Z",
       "checked": "2026-12-12T11:58:00Z"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/usa-structures-mo/thumbnail.jpg",
+      "type": "image/jpeg",
+      "title": "USA Structures (Missouri) — St. Louis region thumbnail",
+      "description": "Density of the roughly 679,000 building footprints in the St. Louis region, rendered from this national dataset as a hexbin (too many footprints to draw individually).",
+      "file:size": 112919,
+      "file:checksum": "1220cb5335baf56efec2b7b3ee3786729f8e95926f96df1cc2214c5e1c9f69de3ff8",
+      "roles": [
+        "thumbnail"
+      ]
     }
   },
   "links": [
