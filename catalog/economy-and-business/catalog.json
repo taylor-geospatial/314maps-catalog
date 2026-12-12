@@ -1,0 +1,79 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "economy-and-business",
+  "title": "Economy & Business",
+  "description": "Business licenses, the development-incentive geographies that shape where investment lands — community improvement districts, special business districts, TIF districts, qualified opportunity zones, tax sales, the Port Authority district — and the Overture places extract of businesses and points of interest.",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/collection.json",
+      "type": "application/json",
+      "title": "Business Licenses"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/collection.json",
+      "type": "application/json",
+      "title": "Community Improvement Districts (CIDs)"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/collection.json",
+      "type": "application/json",
+      "title": "Special Business Districts (SBDs)"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tif-districts/collection.json",
+      "type": "application/json",
+      "title": "Tax Increment Financing (TIF) Districts"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/opportunity-zones/collection.json",
+      "type": "application/json",
+      "title": "Qualified Opportunity Zones"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/collection.json",
+      "type": "application/json",
+      "title": "Tax Sales"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/port-authority-district/collection.json",
+      "type": "application/json",
+      "title": "Port Authority District"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/overture-places/collection.json",
+      "type": "application/json",
+      "title": "Overture Places"
+    }
+  ],
+  "portolan:collection_count": 8,
+  "updated": "2026-12-12T11:14:02Z"
+}

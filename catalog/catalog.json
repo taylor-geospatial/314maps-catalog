@@ -1,0 +1,147 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "314maps",
+  "title": "314maps — St. Louis Open Data",
+  "description": "Cloud-native geospatial and civic open data for the St. Louis region, organized into ten browsable topic groups. 314maps is a thin index: it carries no data of its own and links straight through to the catalogs that do — the [City of St. Louis open data mirror](https://source.coop/tge-labs/st-louis-open-data-mirror) (67 collections from the city's open data portal, ArcGIS services, and Overture Maps extracts), the [St. Louis County open data mirror](https://source.coop/tge-labs/st-louis-county-open-data-mirror) (13 collections from the county GIS Service Center), and national federal mirrors (Census ACS, CDC PLACES, FEMA flood and risk, USA Structures) covering the wider metro. Every collection is GeoParquet, PMTiles, or ZSTD Parquet with STAC metadata, queryable in place with DuckDB. Browse it in the [314maps data browser](https://314maps.com/). Not an official City of St. Louis or St. Louis County service.",
+  "license": "other",
+  "providers": [
+    {
+      "name": "City of St. Louis",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/"
+    },
+    {
+      "name": "St. Louis County",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://data-stlcogis.opendata.arcgis.com/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/tge-labs/314maps"
+    }
+  ],
+  "portolan:collection_count": 80,
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://314maps.com/",
+      "type": "text/html",
+      "title": "Open in the 314maps data browser"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/tge-labs/314maps",
+      "type": "text/html",
+      "title": "Source Cooperative hosting page"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/catalog.json",
+      "type": "application/json",
+      "title": "City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/catalog.json",
+      "type": "application/json",
+      "title": "St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "child",
+      "href": "./property-and-land/catalog.json",
+      "type": "application/json",
+      "title": "Property & Land"
+    },
+    {
+      "rel": "child",
+      "href": "./vacancy-and-blight/catalog.json",
+      "type": "application/json",
+      "title": "Vacancy & Blight"
+    },
+    {
+      "rel": "child",
+      "href": "./housing-and-permits/catalog.json",
+      "type": "application/json",
+      "title": "Housing & Permits"
+    },
+    {
+      "rel": "child",
+      "href": "./safety-and-emergency/catalog.json",
+      "type": "application/json",
+      "title": "Safety & Emergency"
+    },
+    {
+      "rel": "child",
+      "href": "./services-and-infrastructure/catalog.json",
+      "type": "application/json",
+      "title": "Services & Infrastructure"
+    },
+    {
+      "rel": "child",
+      "href": "./people-and-equity/catalog.json",
+      "type": "application/json",
+      "title": "People & Equity"
+    },
+    {
+      "rel": "child",
+      "href": "./environment-and-risk/catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "child",
+      "href": "./economy-and-business/catalog.json",
+      "type": "application/json",
+      "title": "Economy & Business"
+    },
+    {
+      "rel": "child",
+      "href": "./civic-and-boundaries/catalog.json",
+      "type": "application/json",
+      "title": "Civic & Boundaries"
+    },
+    {
+      "rel": "child",
+      "href": "./community-and-culture/catalog.json",
+      "type": "application/json",
+      "title": "Community & Culture"
+    }
+  ],
+  "updated": "2026-12-12T11:14:02Z"
+}

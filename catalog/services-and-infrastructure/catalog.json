@@ -1,0 +1,91 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "services-and-infrastructure",
+  "title": "Services & Infrastructure",
+  "description": "Citizens' Service Bureau 311 service requests, street centerlines and street permits, street sweeping routes, parking meters, bike infrastructure, lead service line risk, and the Overture transportation and infrastructure extracts — city and county.",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/collection.json",
+      "type": "application/json",
+      "title": "CSB Service Requests (311)"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/streets/collection.json",
+      "type": "application/json",
+      "title": "City Streets"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/collection.json",
+      "type": "application/json",
+      "title": "Street Permits"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/collection.json",
+      "type": "application/json",
+      "title": "Street Sweeping Schedule"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/collection.json",
+      "type": "application/json",
+      "title": "Parking Meters"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/collection.json",
+      "type": "application/json",
+      "title": "Bike Infrastructure"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/collection.json",
+      "type": "application/json",
+      "title": "Lead Service Line Inventory"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/overture-infrastructure/collection.json",
+      "type": "application/json",
+      "title": "Overture Infrastructure"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/overture-transportation/collection.json",
+      "type": "application/json",
+      "title": "Overture Transportation"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/collection.json",
+      "type": "application/json",
+      "title": "Street Centerlines"
+    }
+  ],
+  "portolan:collection_count": 10,
+  "updated": "2026-12-12T11:14:02Z"
+}

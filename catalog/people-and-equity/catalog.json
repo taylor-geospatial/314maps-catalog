@@ -1,0 +1,73 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "people-and-equity",
+  "title": "People & Equity",
+  "description": "American Community Survey estimates at tract and block-group level with margins of error, LODES jobs and commute flows, CDC PLACES health measures, 1930s HOLC redlining grades, and animal bite reports — the demographic, economic, and public-health context for everything else in the catalog.",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/acs-block-groups/collection.json",
+      "type": "application/json",
+      "title": "ACS Demographics — Block Groups"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/acs-tracts/collection.json",
+      "type": "application/json",
+      "title": "ACS Demographics — Tracts"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/cdc-places/collection.json",
+      "type": "application/json",
+      "title": "CDC PLACES Health Measures"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/collection.json",
+      "type": "application/json",
+      "title": "HOLC Redlining Grades (1930s)"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/lodes-commutes/collection.json",
+      "type": "application/json",
+      "title": "LODES Commute Flows"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/lodes-jobs/collection.json",
+      "type": "application/json",
+      "title": "LODES Jobs"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/collection.json",
+      "type": "application/json",
+      "title": "Animal Bites"
+    }
+  ],
+  "portolan:collection_count": 7,
+  "updated": "2026-12-12T11:14:02Z"
+}

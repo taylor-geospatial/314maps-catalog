@@ -1,0 +1,25 @@
+# Conditional-GET cache of upstream collection.json documents (tools/fetchcache.py).
+# Safe to delete at any time; rebuilt on the next build.
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# This is a THIN catalog: it must never contain data bytes. These patterns are
+# a backstop, not a license to put data here — see AGENTS.md.
+*.parquet
+*.pmtiles
+*.tif
+*.tiff
+*.fgb
+*.gpkg
+*.zip
+
+# Editor / OS
+.DS_Store
+*.swp

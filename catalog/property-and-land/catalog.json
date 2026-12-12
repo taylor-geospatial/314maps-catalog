@@ -1,0 +1,97 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "property-and-land",
+  "title": "Property & Land",
+  "description": "Parcels and their history, zoning, land use, city blocks, property sales and tax records, tax abatements, and the Overture address and building-footprint extracts that sit on top of them — for the City of St. Louis and for unincorporated St. Louis County.",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/parcels/collection.json",
+      "type": "application/json",
+      "title": "Parcels"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/parcels-history/collection.json",
+      "type": "application/json",
+      "title": "Parcels (Historical, 1997-2020)"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/collection.json",
+      "type": "application/json",
+      "title": "Strategic Land Use Plan"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/collection.json",
+      "type": "application/json",
+      "title": "Zoning"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/collection.json",
+      "type": "application/json",
+      "title": "City Blocks"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/collection.json",
+      "type": "application/json",
+      "title": "Property Sales"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/property-taxes/collection.json",
+      "type": "application/json",
+      "title": "Property Taxes"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/collection.json",
+      "type": "application/json",
+      "title": "Tax-abated Parcels"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/collection.json",
+      "type": "application/json",
+      "title": "Overture Addresses"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/collection.json",
+      "type": "application/json",
+      "title": "Overture Buildings"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/collection.json",
+      "type": "application/json",
+      "title": "Zoning in Unincorporated Areas"
+    }
+  ],
+  "portolan:collection_count": 11,
+  "updated": "2026-12-12T11:14:02Z"
+}

@@ -1,0 +1,49 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "vacancy-and-blight",
+  "title": "Vacancy & Blight",
+  "description": "Land Reutilization Authority holdings, the city's parcel-level vacancy composite, and the Market Value Analysis — the three layers used together to map abandonment, blight, and reinvestment potential across St. Louis.",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/collection.json",
+      "type": "application/json",
+      "title": "LRA Property"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacancy-composite/collection.json",
+      "type": "application/json",
+      "title": "Parcel Vacancy Composite"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/market-value-analysis/collection.json",
+      "type": "application/json",
+      "title": "2024 Market Value Analysis"
+    }
+  ],
+  "portolan:collection_count": 3,
+  "updated": "2026-12-12T11:14:02Z"
+}

@@ -1,0 +1,79 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "safety-and-emergency",
+  "title": "Safety & Emergency",
+  "description": "SLMPD NIBRS crime incidents, police districts, outdoor warning siren locations, and 2025 tornado damage for the city, alongside St. Louis County 911 emergency service number zones, fire districts, county police patrol areas, and municipal police departments.",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/crime/collection.json",
+      "type": "application/json",
+      "title": "Crime (NIBRS)"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/police-districts/collection.json",
+      "type": "application/json",
+      "title": "Police District Boundaries"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/collection.json",
+      "type": "application/json",
+      "title": "Siren Locations"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/collection.json",
+      "type": "application/json",
+      "title": "May 2025 Tornado Damage"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/collection.json",
+      "type": "application/json",
+      "title": "Emergency Service Number (ESN) Boundaries"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/collection.json",
+      "type": "application/json",
+      "title": "Fire Districts"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/collection.json",
+      "type": "application/json",
+      "title": "County Police Patrol Areas"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/collection.json",
+      "type": "application/json",
+      "title": "Police Departments"
+    }
+  ],
+  "portolan:collection_count": 8,
+  "updated": "2026-12-12T11:14:02Z"
+}
