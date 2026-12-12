@@ -2,7 +2,7 @@
   "type": "Collection",
   "id": "environment-and-risk/overture-water",
   "stac_version": "1.1.0",
-  "description": "Water features from the Overture base theme: ocean and inland water bodies, sourced from OpenStreetMap by translating its `natural` and `waterway` tags. For St. Louis that is above all the Mississippi River, plus the River des Peres, park lakes, and ponds, classified by `subtype` and `class`. Overture documents this data well: the [base theme guide](https://docs.overturemaps.org/guides/base/) covers what the theme models, how Overture builds it, and how to query it, and the schema reference gives every field of its feature type — [`water`](https://docs.overturemaps.org/schema/reference/base/water/).\n\nUnlike everything else in this catalog, this is **not** City of St. Louis data: it comes from the [Overture Maps Foundation](https://overturemaps.org/), a collaborative project building open, interoperable map data for the world. This collection is a St. Louis extract of that global dataset — everything inside the city's bounding box, which also takes in the Illinois shore of the Mississippi (East St. Louis, Cahokia Heights) — included here to demonstrate how a city's open-data catalog can blend in other St. Louis-relevant open data alongside the city's own. The GeoParquet was extracted from Overture release 2026-07-22.0. The map tiles reference Overture's own global PMTiles for release 2026-11-18.0 — the tiles behind [explore.overturemaps.org](https://explore.overturemaps.org/) — because Overture removes older tile builds from its bucket. The map can therefore show slightly newer features than the extract.",
+  "description": "Water features from the Overture base theme: ocean and inland water bodies, sourced from OpenStreetMap by translating its `natural` and `waterway` tags. For St. Louis that is above all the Mississippi River, plus the River des Peres, park lakes, and ponds, classified by `subtype` and `class`. Overture documents this data well: the [base theme guide](https://docs.overturemaps.org/guides/base/) covers what the theme models, how Overture builds it, and how to query it, and the schema reference gives every field of its feature type — [`water`](https://docs.overturemaps.org/schema/reference/base/water/).\n\nUnlike everything else in this catalog, this is **not** City of St. Louis data: it comes from the [Overture Maps Foundation](https://overturemaps.org/), a collaborative project building open, interoperable map data for the world. This collection is a St. Louis extract of that global dataset — everything inside the city's bounding box, which also takes in the Illinois shore of the Mississippi (East St. Louis, Cahokia Heights) — included here to demonstrate how a city's open-data catalog can blend in other St. Louis-relevant open data alongside the city's own. The GeoParquet was extracted from Overture release 2026-11-18.0, and the map tiles reference Overture's own global PMTiles for that same release — the tiles behind [explore.overturemaps.org](https://explore.overturemaps.org/).",
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
@@ -10,8 +10,8 @@
     "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "geoparquet:feature_count": 1144,
-  "table:row_count": 1144,
+  "geoparquet:feature_count": 1194,
+  "table:row_count": 1194,
   "table:primary_geometry": "geometry",
   "table:columns": [
     {
@@ -36,7 +36,7 @@
     },
     {
       "name": "sources",
-      "type": "list<element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, confidence: double, between: list<element: double>>>",
+      "type": "list<element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, confidence: double, between: list<element: double>, provider: string, resource: string, version: string>>",
       "description": "Per-property provenance. An array of source records, each naming the `property` it covers in JSON Pointer notation plus the source `dataset`, its `license` (an SPDX identifier where one is available; null means contact the data provider for terms), the `record_id` used, an `update_time`, and for ML-derived data a `confidence`. Every feature carries a root-level entry that is the default source for any property without a more specific one. Schema reference: [sources](https://docs.overturemaps.org/schema/reference/common/sources/)."
     },
     {
@@ -82,85 +82,7 @@
   ],
   "portolan:total_size_bytes": 480195,
   "portolan:asset_count": 1,
-  "title": "Overture Water",
-  "extent": {
-    "spatial": {
-      "bbox": [
-        [
-          -90.32051856117901,
-          38.53199630293254,
-          -90.16630892212817,
-          38.77434671879855
-        ]
-      ]
-    },
-    "temporal": {
-      "interval": [
-        [
-          "2026-07-22T00:00:00Z",
-          "2026-07-22T00:00:00Z"
-        ]
-      ]
-    }
-  },
-  "license": "ODbL-1.0",
-  "assets": {
-    "overture-water": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/overture-water.parquet",
-      "type": "application/vnd.apache.parquet",
-      "file:size": 480195,
-      "file:checksum": "1220f5d58e154e631d7acac257d162ad400ec1a6be22fc92d649d634afc863cb7b8a",
-      "roles": [
-        "data"
-      ],
-      "title": "Overture Water (GeoParquet)",
-      "description": "St. Louis bounding-box extract of this Overture theme's release GeoParquet, geometries clipped to the box."
-    },
-    "overture-water-tiles": {
-      "href": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/base.pmtiles",
-      "type": "application/vnd.pmtiles",
-      "roles": [
-        "visual"
-      ],
-      "title": "Overture base theme (PMTiles, global)",
-      "description": "Overture's global vector tiles for the base theme, release 2026-11-18.0 — newer than the 2026-07-22.0 GeoParquet extract, because Overture removes older tile builds from its bucket. Served from the Overture Maps Foundation's public bucket, not from this mirror, and not clipped to St. Louis. The styles select this collection's layers (water) from them."
-    },
-    "styles/default": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/styles/default.json",
-      "type": "application/vnd.mapbox.style+json",
-      "roles": [
-        "default",
-        "style"
-      ],
-      "title": "Water by subtype",
-      "description": "The Mississippi in deep blue, park lakes and ponds lighter, streams and canals teal — and the city's 374 swimming pools in purple. Lines (streams, drains) draw as lines, everything else as polygons.",
-      "file:size": 3518,
-      "file:checksum": "1220a45e1ee2431a40c1b453bd1bef62beceb2ee66cb0888f3deab7fed63c61f2006"
-    },
-    "styles/style-explorer": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/styles/style-explorer.json",
-      "type": "application/vnd.mapbox.style+json",
-      "roles": [
-        "style"
-      ],
-      "title": "Explorer water",
-      "description": "One flat Explorer blue for every water feature — the basemap look.",
-      "file:size": 1085,
-      "file:checksum": "12207dd118805cae89220bc987d8ebde78d7d970d0fdaac3665bbe7699c50f1b56dc"
-    },
-    "thumbnail": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/thumbnail.png",
-      "type": "image/png",
-      "roles": [
-        "thumbnail"
-      ],
-      "title": "Overture Water rendered with the default style",
-      "file:size": 399249,
-      "file:checksum": "1220c39bbeaf303811ad49364762a60a06e18e23517f171ac5a7d51ef90ce0c173e5",
-      "description": "The default style rendered over the collection's extent, for catalog browsing."
-    }
-  },
-  "updated": "2026-08-14T11:21:05+00:00",
+  "updated": "2026-12-12T14:47:51+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",
@@ -181,6 +103,35 @@
       ]
     }
   ],
+  "geoparquet:geometry_types": [
+    "LineString",
+    "MultiLineString",
+    "MultiPolygon",
+    "Point",
+    "Polygon"
+  ],
+  "title": "Overture Water",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32051856117901,
+          38.53199630293254,
+          -90.16630892212817,
+          38.77434671879855
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-18T00:00:00Z",
+          "2026-11-18T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "license": "ODbL-1.0",
   "keywords": [
     "overture",
     "Overture Maps Foundation",
@@ -204,13 +155,62 @@
       "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
     }
   ],
-  "geoparquet:geometry_types": [
-    "LineString",
-    "MultiLineString",
-    "MultiPolygon",
-    "Point",
-    "Polygon"
-  ],
+  "assets": {
+    "overture-water": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/overture-water.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Overture Water (GeoParquet)",
+      "description": "St. Louis bounding-box extract of this Overture theme's release GeoParquet, geometries clipped to the box.",
+      "file:size": 498033,
+      "file:checksum": "122029a44bb220a3443cd33d523ef4ddc7b68b0d828f6abf13e0eff4d6eab569eecb",
+      "roles": [
+        "data"
+      ]
+    },
+    "overture-water-tiles": {
+      "href": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/base.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Overture base theme (PMTiles, global)",
+      "description": "Overture's global vector tiles for the base theme, release 2026-11-18.0 — the same release the GeoParquet extract above comes from. Served from the Overture Maps Foundation's public bucket, not from this mirror, and not clipped to St. Louis. The styles select this collection's layers (water) from them."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Water by subtype",
+      "description": "The Mississippi in deep blue, park lakes and ponds lighter, streams and canals teal — and the city's 374 swimming pools in purple. Lines (streams, drains) draw as lines, everything else as polygons.",
+      "file:size": 3518,
+      "file:checksum": "1220a45e1ee2431a40c1b453bd1bef62beceb2ee66cb0888f3deab7fed63c61f2006",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-explorer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/styles/style-explorer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Explorer water",
+      "description": "One flat Explorer blue for every water feature — the basemap look.",
+      "file:size": 1085,
+      "file:checksum": "12207dd118805cae89220bc987d8ebde78d7d970d0fdaac3665bbe7699c50f1b56dc",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/thumbnail.png",
+      "type": "image/png",
+      "title": "Overture Water rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing.",
+      "file:size": 399249,
+      "file:checksum": "1220c39bbeaf303811ad49364762a60a06e18e23517f171ac5a7d51ef90ce0c173e5",
+      "roles": [
+        "thumbnail"
+      ]
+    }
+  },
   "links": [
     {
       "rel": "self",
@@ -230,22 +230,22 @@
       "title": "Environment & Risk"
     },
     {
-      "rel": "canonical",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/collection.json",
-      "type": "application/json",
-      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
     },
     {
       "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/AGENTS.md",
+      "href": "./AGENTS.md",
       "type": "text/markdown",
       "title": "Agent/LLM usage guide"
     },
     {
-      "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/README.md",
-      "type": "text/markdown",
-      "title": "Human-readable documentation"
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
     },
     {
       "rel": "license",
@@ -254,22 +254,10 @@
       "title": "Overture attribution and licensing"
     },
     {
-      "rel": "describedby",
-      "href": "https://docs.overturemaps.org/guides/base/",
-      "type": "text/html",
-      "title": "Overture base theme guide"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://docs.overturemaps.org/schema/reference/base/water/",
-      "type": "text/html",
-      "title": "Overture schema reference: water"
-    },
-    {
       "rel": "via",
-      "href": "s3://overturemaps-us-west-2/release/2026-07-22.0/theme=base/",
+      "href": "s3://overturemaps-us-west-2/release/2026-11-18.0/theme=base/",
       "type": "text/html",
-      "title": "Overture release 2026-07-22.0 GeoParquet (theme=base) on S3"
+      "title": "Overture release 2026-11-18.0 GeoParquet (theme=base) on S3"
     },
     {
       "rel": "pmtiles",

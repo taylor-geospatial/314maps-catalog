@@ -245,6 +245,38 @@ def test_nested_collections_have_canonical_link():
             )
 
 
+def test_nested_collections_have_local_readme_and_agents():
+    """PTL-FIL-001/002/003: every projection carries its own mirrored docs.
+
+    `tools/build_collections.py` fetches the upstream README.md/AGENTS.md and
+    writes them beside the projection, with `describedby`/`agents` pointing at
+    them RELATIVELY (`./README.md`, `./AGENTS.md`) rather than upstream. Each
+    MIRRORED file (a projection's — a stub's docs are hand-authored here, not
+    mirrored, so they carry no such line) also carries a one-line provenance
+    blockquote naming the upstream collection.json as canonical.
+    """
+    offenders = []
+    for group_id, entry, path, doc in nested_collections():
+        rel = path.relative_to(CATALOG)
+        dir_ = path.parent
+        links = {lnk.get("rel"): lnk.get("href") for lnk in doc["links"]}
+        for file_rel, href_rel in (("describedby", "./README.md"), ("agents", "./AGENTS.md")):
+            href = links.get(file_rel)
+            if href != href_rel:
+                offenders.append(f"{rel}: {file_rel} href is {href!r}, expected {href_rel!r}")
+                continue
+            doc_path = dir_ / href_rel.lstrip("./")
+            if not doc_path.exists():
+                offenders.append(f"{rel}: {href_rel} does not exist on disk")
+                continue
+            if entry["source"] == "stub":
+                continue  # hand-authored here; no "mirrored from" provenance line
+            text = doc_path.read_text()
+            if not any("Mirrored from the" in line for line in text.splitlines()[:5]):
+                offenders.append(f"{rel}: {href_rel} has no provenance line near the top")
+    assert offenders == [], f"missing/misconfigured mirrored docs: {offenders}"
+
+
 def test_nested_collection_asset_hrefs_are_absolute():
     """Bytes stay at the mirrors, so no asset href may be relative.
 
@@ -339,6 +371,29 @@ def test_group_catalog_children_point_at_the_nested_copies():
         assert n_children == expected, (
             f"{group_id}: {n_children} child links, {expected} entries in GROUP_MAP"
         )
+
+
+def test_group_catalogs_have_local_readme_and_agents():
+    """The ten group dirs carry their own generated README.md/AGENTS.md.
+
+    Clears the group-level half of PTL-FIL-001 (20 findings: 2 files missing
+    x 10 groups). `tools/build_groups.py` generates them from GROUP_MAP; the
+    group `catalog.json` links to them relatively.
+    """
+    offenders = []
+    for group_id in G.group_ids():
+        group_dir = CATALOG / group_id
+        doc = json.loads((group_dir / "catalog.json").read_text())
+        links = {lnk.get("rel"): lnk.get("href") for lnk in doc["links"]}
+        for file_rel, href_rel, filename in (
+            ("describedby", "./README.md", "README.md"),
+            ("agents", "./AGENTS.md", "AGENTS.md"),
+        ):
+            if links.get(file_rel) != href_rel:
+                offenders.append(f"{group_id}: {file_rel} href is {links.get(file_rel)!r}")
+            if not (group_dir / filename).exists():
+                offenders.append(f"{group_id}: missing {filename}")
+    assert offenders == [], f"group dirs missing docs: {offenders}"
 
 
 def test_catalog_holds_no_data_bytes():
@@ -501,10 +556,12 @@ def _main(argv):
         ("F6: every group catalog.json exists", test_every_group_catalog_exists_locally, ()),
         ("F6: every mapped collection.json exists", test_every_mapped_collection_exists_locally, ()),
         ("nested collections carry a canonical link", test_nested_collections_have_canonical_link, ()),
+        ("nested collections have local README/AGENTS", test_nested_collections_have_local_readme_and_agents, ()),
         ("nested collection asset hrefs are absolute", test_nested_collection_asset_hrefs_are_absolute, ()),
         ("nested collection links are absolute except structure", test_nested_collection_links_are_absolute_except_structure, ()),
         ("root children resolve locally", test_root_catalog_children_resolve_locally, ()),
         ("group children point at the nested copies", test_group_catalog_children_point_at_the_nested_copies, ()),
+        ("group catalogs have local README/AGENTS", test_group_catalogs_have_local_readme_and_agents, ()),
         ("catalog holds no data bytes", test_catalog_holds_no_data_bytes, ()),
         ("index counts match GROUP_MAP", test_index_counts_match_group_map, (idx,)),
         ("index subcatalogs match groups", test_index_subcatalogs_match_groups, (idx,)),

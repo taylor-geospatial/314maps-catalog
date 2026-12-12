@@ -206,6 +206,18 @@
       "title": "Environment & Risk"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
       "rel": "canonical",
       "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/collection.json",
       "type": "application/json",
@@ -221,18 +233,6 @@
       "href": "https://gis.stlouiscountymo.gov/datasets/96445a00a5d84419b8f0034568570523",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/AGENTS.md",
-      "type": "text/markdown",
-      "title": "Agent/LLM usage guide"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/README.md",
-      "type": "text/markdown",
-      "title": "Human-readable documentation"
     },
     {
       "rel": "pmtiles",

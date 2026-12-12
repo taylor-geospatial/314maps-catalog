@@ -1,0 +1,111 @@
+# Community Improvement Districts (CIDs)
+
+> Mirrored from the [City of St. Louis catalog](https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/collection.json) — canonical source.
+
+Community improvement districts (CIDs) within the City of Saint Louis. CIDs are established by the section of Missouri statute known as the "Community Improvement District Act". More info: [http://revisor.mo.gov/main/OneSection.aspx?section=67.1401&bid=3019&hl=](http://revisor.mo.gov/main/OneSection.aspx?section=67.1401&bid=3019&hl=) Mirrored from [the city's open data portal](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=58); explore it in the [St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/#/business-and-industry/community-improvement-districts/collection.json).
+
+![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![community](https://img.shields.io/badge/community-blue) ![improvement](https://img.shields.io/badge/improvement-blue) ![districts](https://img.shields.io/badge/districts-blue)
+
+*Working with this data from code or an LLM agent? Read [AGENTS.md](https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
+## Spatial Coverage
+
+- **Bounding Box**: [-90.30713731553881, 38.533567987293786, -90.17536578387251, 38.77397279793857]
+
+## Temporal Coverage
+
+- **Start**: open
+- **End**: ongoing
+
+## Schema
+
+| Column | Type | Description |
+|--------|------|-------------|
+| OBJECTID | int32 |  |
+| Name | string |  |
+| ASR_ID | int32 |  |
+| Active | string |  |
+| DistrictTy | string |  |
+| MainContac | string |  |
+| MainCont_1 | string |  |
+| AltContact | string |  |
+| AltConta_1 | string |  |
+| GeneralEma | string |  |
+| MtgDateTim | string |  |
+| MtgLocatio | string |  |
+| F501c3 | string |  |
+| SLACO_Memb | string |  |
+| Notes | string |  |
+| LastUpdate | string |  |
+| ID | int32 |  |
+| Ordinance | int32 |  |
+| BoardBill | int32 |  |
+| Session | string |  |
+| OrdLink | string |  |
+| Wards | int32 |  |
+| Active0424 | int32 |  |
+| Shape__Area | double |  |
+| Shape__Length | double |  |
+| geometry | binary | Feature geometry (WGS84, WKB encoding). |
+| geometry_bbox | struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null> | Per-row bounding box of the geometry (the GeoParquet covering column). |
+
+## Files
+
+| File | Size | Checksum |
+|------|------|----------|
+| ./community-improvement-districts.parquet | 74.8 KB | 12209af0cd9b... |
+| ./community-improvement-districts.pmtiles | 149.5 KB | 12208d3421b4... |
+| ./styles/default.json | 1.2 KB | 122019568a2c... |
+| ./styles/style-boundaries.json | 508 B | 1220aa9e6b0f... |
+| ./styles/style-labeled.json | 1.1 KB | 12200c5e13a6... |
+| ./thumbnail.png | 377.3 KB | 1220f739eab1... |
+| https://static.stlouis-mo.gov/open-data/SLDC/TAXING-DISTRICTS/CID/STLCIDs.geojson | 218.7 KB | 1220f9836fab... |
+| https://static.stlouis-mo.gov/open-data/SLDC/TAXING-DISTRICTS/CID/STLCIDs_Shapefile.zip | 67.5 KB | 12209f4eb7de... |
+
+## Quick Start
+
+```python
+import geopandas as gpd
+import urllib.request
+
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/community-improvement-districts.parquet"
+urllib.request.urlretrieve(url, "community-improvement-districts.parquet")
+gdf = gpd.read_parquet("community-improvement-districts.parquet")
+print(gdf.head())
+```
+
+## STAC Metadata
+
+- **root**: `../../catalog.json`
+- **parent**: `../catalog.json`
+
+## Source
+
+[https://static.stlouis-mo.gov/open-data/SLDC/TAXING-DISTRICTS/CID/STLCIDs.geojson](https://static.stlouis-mo.gov/open-data/SLDC/TAXING-DISTRICTS/CID/STLCIDs.geojson)
+
+## Processing Notes
+
+Mirrored from the City of St. Louis open data portal (https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=58). Nothing was added to the data and no features were dropped except where noted below.
+
+Downloaded from the city's portal: https://static.stlouis-mo.gov/open-data/SLDC/TAXING-DISTRICTS/CID/STLCIDs.geojson (GeoJSON).
+
+Converted to GeoParquet with gpio — zstd compression, Hilbert row order, and a covering bbox column with row-group statistics, so a spatial filter can skip most of the file over the network — and tiled to PMTiles with tippecanoe.
+
+The city's own file(s) are published as `source` assets on this collection, linked directly to stlouis-mo.gov — this mirror never becomes the only way to reach the original.
+
+
+## Attribution
+
+City of St. Louis — St. Louis Development Corporation
+
+## License
+
+[other](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=58)
+
+## Contact
+
+Chris Holmes <cholmes@9eo.org>
+
+---
+
+*Generated by [Portolan](https://github.com/portolan-sdi/portolan-cli) from STAC metadata and .portolan/metadata.yaml*

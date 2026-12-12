@@ -307,6 +307,18 @@
       "title": "Economy & Business"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
       "rel": "canonical",
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/collection.json",
       "type": "application/json",
@@ -325,17 +337,6 @@
       "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=58",
       "type": "text/html",
       "title": "Dataset page on the City of St. Louis open data portal"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/README.md",
-      "type": "text/markdown",
-      "title": "Human-readable documentation"
-    },
-    {
-      "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/AGENTS.md",
-      "type": "text/markdown"
     },
     {
       "rel": "via",

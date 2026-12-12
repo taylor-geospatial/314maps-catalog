@@ -285,46 +285,28 @@
       "title": "Services & Infrastructure"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
       "rel": "canonical",
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/overture-transportation/collection.json",
       "type": "application/json",
       "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
     },
     {
-      "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/overture-transportation/AGENTS.md",
-      "type": "text/markdown",
-      "title": "Agent/LLM usage guide"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/overture-transportation/README.md",
-      "type": "text/markdown",
-      "title": "Human-readable documentation"
-    },
-    {
       "rel": "license",
       "href": "https://docs.overturemaps.org/attribution/",
       "type": "text/html",
       "title": "Overture attribution and licensing"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://docs.overturemaps.org/guides/transportation/",
-      "type": "text/html",
-      "title": "Overture transportation theme guide"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://docs.overturemaps.org/schema/reference/transportation/segment/",
-      "type": "text/html",
-      "title": "Overture schema reference: segment"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://docs.overturemaps.org/schema/reference/transportation/connector/",
-      "type": "text/html",
-      "title": "Overture schema reference: connector"
     },
     {
       "rel": "via",

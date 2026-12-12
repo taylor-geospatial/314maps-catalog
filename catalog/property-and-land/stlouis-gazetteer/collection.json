@@ -247,22 +247,22 @@
       "title": "Property & Land"
     },
     {
-      "rel": "canonical",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/collection.json",
-      "type": "application/json",
-      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
-    },
-    {
       "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/README.md",
+      "href": "./README.md",
       "type": "text/markdown",
       "title": "Human-readable documentation"
     },
     {
       "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/AGENTS.md",
+      "href": "./AGENTS.md",
       "type": "text/markdown",
       "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
     },
     {
       "rel": "license",
@@ -281,12 +281,6 @@
       "href": "https://parquetry.geomermaids.com/addresses/catalog/nad/collection.json",
       "type": "application/json",
       "title": "USDOT National Address Database r24 (GeoParquet, Geomermaids) — the address supplement"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://cholmes.github.io/stac-gazetteer/gazetteer/v1.0.0/",
-      "type": "text/html",
-      "title": "STAC Gazetteer extension v1.0.0"
     }
   ]
 }

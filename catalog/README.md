@@ -16,12 +16,14 @@ St. Louis or St. Louis County service.
 ## This catalog holds no data
 
 314maps is a **thin catalog**. It carries metadata only: this README, a root
-`catalog.json`, one `catalog.json` per group, one `collection.json` per
-collection, and an `index.json` manifest. About 1.4 MB of JSON in total, and
-not one byte of data. Every parquet file, every set of vector tiles, every
-style and every thumbnail stays in the catalog that hosts it, and every asset
-href here is an absolute URL into that catalog. Nothing is duplicated and
-nothing is re-hosted.
+`catalog.json`, one `catalog.json` plus a `README.md`/`AGENTS.md` per group,
+one `collection.json` per collection (each with its own `README.md`/`AGENTS.md`,
+mirrored from the upstream catalog or hand-authored for a national stub), and
+an `index.json` manifest. About 2.6 MB in total (roughly 1.6 MB of JSON and
+1.1 MB of Markdown), and not one byte of data. Every parquet file, every set
+of vector tiles, every style and every thumbnail stays in the catalog that
+hosts it, and every asset href here is an absolute URL into that catalog.
+Nothing is duplicated and nothing is re-hosted.
 
 | Where the data lives | Collections |
 | --- | --- |

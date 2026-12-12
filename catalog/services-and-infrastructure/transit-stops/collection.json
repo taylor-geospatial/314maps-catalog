@@ -243,6 +243,18 @@
       "title": "Services & Infrastructure"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
       "rel": "canonical",
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/collection.json",
       "type": "application/json",
@@ -255,30 +267,12 @@
       "type": "text/html"
     },
     {
-      "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/AGENTS.md",
-      "type": "text/markdown",
-      "title": "Agent/LLM usage guide"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/README.md",
-      "type": "text/markdown",
-      "title": "Human-readable documentation"
-    },
-    {
       "rel": "pmtiles",
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/transit-stops.pmtiles",
       "type": "application/vnd.pmtiles",
       "pmtiles:layers": [
         "transit-stops"
       ]
-    },
-    {
-      "rel": "describedby",
-      "href": "https://gtfs.org/documentation/schedule/reference/",
-      "type": "text/html",
-      "title": "GTFS Schedule reference — the specification these fields come from"
     },
     {
       "rel": "via",
