@@ -80,7 +80,7 @@ CATALOG_DESCRIPTION = (
     "carries no data of its own and links straight through to the catalogs "
     "that do — the "
     "[City of St. Louis open data mirror](https://source.coop/tge-labs/st-louis-open-data-mirror) "
-    "(67 collections from the city's open data portal, ArcGIS services, and "
+    "(68 collections from the city's open data portal, ArcGIS services, and "
     "Overture Maps extracts), the "
     "[St. Louis County open data mirror](https://source.coop/tge-labs/st-louis-county-open-data-mirror) "
     "(13 collections from the county GIS Service Center), and national "
@@ -128,9 +128,9 @@ SOURCES = {
 #
 # `authored` entries have a hand-written collection.json under
 # `catalog/<group>/<id>/` and are wired into GROUP_MAP below, gated on
-# include_stubs. The rest are still TODO: author the collection the same way
-# (see `catalog/environment-and-risk/fema-nfhl-mo/` for the worked example and
-# AGENTS.md, "National stubs", for the rules), then add the GROUP_MAP entry.
+# include_stubs. All six are authored as of 2026-12-12 (see
+# `catalog/environment-and-risk/fema-nfhl-mo/` for the worked example and
+# AGENTS.md, "National stubs", for the rules a new one would follow).
 #
 # A stub's `upstream_group` is the directory it sits in, which for a stub is
 # this catalog's own group id — that is what makes upstream_path() and
@@ -142,22 +142,22 @@ SOURCES = {
 # ---------------------------------------------------------------------------
 NATIONAL_STUBS = [
     {"source": "stub", "group": "people-and-equity", "id": "census-acs-national",
-     "title": "American Community Survey (National)", "authored": False},
+     "title": "American Community Survey (National)", "authored": True},
     {"source": "stub", "group": "people-and-equity", "id": "cdc-places-national",
-     "title": "CDC PLACES (National)", "authored": False},
+     "title": "CDC PLACES (National)", "authored": True},
     {"source": "stub", "group": "environment-and-risk", "id": "fema-nfhl-mo",
      "title": "FEMA National Flood Hazard Layer (Missouri)", "authored": True},
     {"source": "stub", "group": "environment-and-risk", "id": "fema-nri",
-     "title": "FEMA National Risk Index", "authored": False},
+     "title": "FEMA National Risk Index", "authored": True},
     {"source": "stub", "group": "environment-and-risk", "id": "usa-structures-mo",
-     "title": "USA Structures (Missouri)", "authored": False},
+     "title": "USA Structures (Missouri)", "authored": True},
     {"source": "stub", "group": "environment-and-risk", "id": "fema-disaster-declarations",
-     "title": "FEMA Disaster Declarations", "authored": False},
+     "title": "FEMA Disaster Declarations", "authored": True},
 ]
 
 # --- the taxonomy -----------------------------------------------------------
 #
-# Every one of the 67 city + 13 county collections on disk appears exactly
+# Every one of the 68 city + 13 county collections on disk appears exactly
 # once. Group order here is the order groups appear in the root catalog, in
 # index.json `subcatalogs`, and therefore on the browser home page.
 #
@@ -190,7 +190,8 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "urban-development-and-planning", "id": "overture-buildings"},
             {"source": "county", "upstream_group": "urban-planning", "id": "zoning",
              "index_id": "stlouis-county-zoning"},
-            # TODO: demolition-permits, stlouis-gazetteer when published upstream.
+            {"source": "city", "upstream_group": "government", "id": "stlouis-gazetteer"},
+            # TODO: demolition-permits when published upstream.
         ],
     },
     "vacancy-and-blight": {
@@ -284,7 +285,10 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "demographics", "id": "lodes-commutes"},
             {"source": "city", "upstream_group": "demographics", "id": "lodes-jobs"},
             {"source": "city", "upstream_group": "health", "id": "animal-bites"},
-            # TODO(stubs): census-acs-national, cdc-places-national.
+            # National stubs, authored in this product, data hosted elsewhere.
+            # Only emitted with --include-stubs; off by default.
+            {"source": "stub", "upstream_group": "people-and-equity", "id": "census-acs-national"},
+            {"source": "stub", "upstream_group": "people-and-equity", "id": "cdc-places-national"},
         ],
     },
     "environment-and-risk": {
@@ -306,10 +310,12 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "environment", "id": "overture-water"},
             {"source": "county", "upstream_group": "natural-disaster-and-environmental", "id": "flood-hazard",
              "index_id": "stlouis-county-flood-hazard"},
-            # National stub, authored in this product, data hosted elsewhere.
+            # National stubs, authored in this product, data hosted elsewhere.
             # Only emitted with --include-stubs; off by default.
             {"source": "stub", "upstream_group": "environment-and-risk", "id": "fema-nfhl-mo"},
-            # TODO(stubs): fema-nri, usa-structures-mo, fema-disaster-declarations.
+            {"source": "stub", "upstream_group": "environment-and-risk", "id": "fema-nri"},
+            {"source": "stub", "upstream_group": "environment-and-risk", "id": "usa-structures-mo"},
+            {"source": "stub", "upstream_group": "environment-and-risk", "id": "fema-disaster-declarations"},
         ],
     },
     "economy-and-business": {

@@ -2,8 +2,8 @@
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![stac](https://img.shields.io/badge/stac-blue) ![catalog](https://img.shields.io/badge/catalog-blue) ![thin-catalog](https://img.shields.io/badge/thin--catalog-blue) ![geoparquet](https://img.shields.io/badge/geoparquet-blue) ![pmtiles](https://img.shields.io/badge/pmtiles-blue)
 
-A browsable front door to cloud-native open data for the St. Louis region: 80
-collections and about 7.6 million features, organized into ten topic groups,
+A browsable front door to cloud-native open data for the St. Louis region: 81
+collections and about 8.4 million features, organized into ten topic groups,
 drawn from the City of St. Louis and St. Louis County.
 
 Browse it in the [314maps data browser](https://314maps.com/), or query any
@@ -22,7 +22,7 @@ nothing is re-hosted.
 
 | Where the data lives | Collections |
 | --- | --- |
-| [City of St. Louis Open Data (Cloud-Native Mirror)](https://source.coop/tge-labs/st-louis-open-data-mirror) | 67 |
+| [City of St. Louis Open Data (Cloud-Native Mirror)](https://source.coop/tge-labs/st-louis-open-data-mirror) | 68 |
 | [St. Louis County Open Data (Cloud-Native Mirror)](https://source.coop/tge-labs/st-louis-county-open-data-mirror) | 13 |
 
 What 314maps adds is the **arrangement**: a single topic taxonomy spanning both
@@ -51,7 +51,7 @@ one jurisdiction.
 
 ## Groups
 
-- [Property & Land](property-and-land/catalog.json) — 11 collections, 4,009,855 features
+- [Property & Land](property-and-land/catalog.json) — 12 collections, 4,796,014 features
 - [Vacancy & Blight](vacancy-and-blight/catalog.json) — 3 collections, 30,475 features
 - [Housing & Permits](housing-and-permits/catalog.json) — 4 collections, 652,589 features
 - [Safety & Emergency](safety-and-emergency/catalog.json) — 8 collections, 390,127 features
@@ -62,7 +62,7 @@ one jurisdiction.
 - [Civic & Boundaries](civic-and-boundaries/catalog.json) — 14 collections, 25,146 features
 - [Community & Culture](community-and-culture/catalog.json) — 6 collections, 1,044 features
 
-Thirteen of the 80 collections come from the county: four in Safety &
+Thirteen of the 81 collections come from the county: four in Safety &
 Emergency, five in Civic & Boundaries, and one each in Property & Land,
 Services & Infrastructure, Environment & Risk, and Community & Culture.
 

@@ -1,0 +1,460 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "environment-and-risk/fema-disaster-declarations",
+  "title": "FEMA Disaster Declarations",
+  "description": "FEMA's OpenFEMA Disaster Declarations Summaries (v2): 70,702 rows, 5,299 distinct disaster numbers, declaration dates 1953-05-02 to 2026-12-02, one row per designated area of a declaration (major disaster, emergency, or fire-management assistance). Missouri's FIPS state code is 29; St. Louis County is designated area code 189 and the independent city of St. Louis is code 510 (both also take statewide declarations, fips_county_code = '000'). No geometry: join fips_state_code + fips_county_code (county_geoid) to TIGER/Line county boundaries, or read the upstream collection's derived `county-rollup` asset, which already carries that join. 314maps holds no bytes of this data: the file is hosted by Source Cooperative's mirror at data.source.coop/portolan-mirrors/us-federal-data, and read in place over HTTPS; this collection describes that single national table in full, because FEMA does not publish disaster declarations one state at a time. Public domain, FEMA; OpenFEMA citation requested.",
+  "keywords": [
+    "FEMA",
+    "disaster declarations",
+    "OpenFEMA",
+    "emergency management",
+    "hazards",
+    "Stafford Act",
+    "Missouri",
+    "St. Louis"
+  ],
+  "license": "CC-PDM-1.0",
+  "attribution": "Federal Emergency Management Agency (FEMA), OpenFEMA Disaster Declarations Summaries v2",
+  "updated": "2026-12-12T11:54:39Z",
+  "providers": [
+    {
+      "name": "Federal Emergency Management Agency",
+      "description": "Publishes the Disaster Declarations Summaries dataset through the OpenFEMA API and as full-file downloads.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.fema.gov/about/openfema"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open federal statistical and geospatial data as cloud-native GeoParquet and PMTiles with documentation, map styles and GEOID joins to US Census TIGER/Line boundaries. Converts formats, builds geometry where a source ships coordinates or codes, and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions. Replaces a source's suppression codes with NULL plus a reason column; it never substitutes a zero for a withheld value.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/us-federal-data"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.231086,
+          -14.601813,
+          179.859681,
+          71.439786
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1953-05-02T00:00:00Z",
+          "2026-12-02T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "table:row_count": 70702,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "FEMA: \"Unique ID assigned to the record\""
+    },
+    {
+      "name": "disaster_number",
+      "type": "int16",
+      "description": "FEMA: \"Sequentially assigned number used to designate an event or incident declared as a disaster.\" Not unique in this table: one row per designated area."
+    },
+    {
+      "name": "fema_declaration_string",
+      "type": "string",
+      "description": "FEMA: \"Agency standard method for uniquely identifying Stafford Act declarations - Concatenation of declaration type, disaster number and state code. Ex: DR-4393-NC\""
+    },
+    {
+      "name": "declaration_type",
+      "type": "string",
+      "description": "FEMA: \"Two character code that defines if this is a major disaster, fire management, or emergency declaration.\""
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "description": "FEMA: \"The name or phrase describing the U.S. state, district, or territory\" 59 distinct values. The county rollup has no row with geometry for FM, MH, PW."
+    },
+    {
+      "name": "fips_state_code",
+      "type": "string",
+      "description": "FEMA: \"FIPS two-digit numeric code used to identify the United States, the District of Columbia, US territories, outlying areas of the US and freely associated states\""
+    },
+    {
+      "name": "fips_county_code",
+      "type": "string",
+      "description": "FEMA: \"FIPS three-digit numeric code used to identify counties and county equivalents in the United States, the District of Columbia, US territories, outlying areas of the US and freely associated states. Please note that Indian Reservations are not counties and thus will not have a FIPS county code, please utilize the placeCode field instead. If the designation is made for the entire state, this value will be 000 as multiple (all) counties cannot be entered.\" '000' is on statewide rows and on tribal-area rows. See area_scope."
+    },
+    {
+      "name": "place_code",
+      "type": "string",
+      "description": "FEMA: \"A unique code system FEMA uses internally to recognize locations that takes the numbers '99' + the 3-digit county FIPS code. There are some declared locations that dont have recognized FIPS county codes in which case we assigned a unique identifier\" '0' on each statewide row. '99' + fips_county_code on 67,452 of 69,079 county rows."
+    },
+    {
+      "name": "designated_area",
+      "type": "string",
+      "description": "FEMA: \"The name or phrase describing the geographic area that was included in the declaration\""
+    },
+    {
+      "name": "county_geoid",
+      "type": "string",
+      "description": "Derived. fips_state_code + fips_county_code where area_scope = 'county', else NULL. FEMA's code as published: the crosswalk asset is not applied here."
+    },
+    {
+      "name": "area_scope",
+      "type": "string",
+      "description": "Derived. 'county' (fips_county_code is not '000'), 'statewide' (fips_county_code '000' and designated_area 'Statewide') or 'tribal' (fips_county_code '000' and another designated_area)."
+    },
+    {
+      "name": "declaration_date",
+      "type": "date32",
+      "description": "FEMA: \"Date the disaster was declared\""
+    },
+    {
+      "name": "fy_declared",
+      "type": "int16",
+      "description": "FEMA: \"Fiscal year in which the disaster was declared\""
+    },
+    {
+      "name": "incident_type",
+      "type": "string",
+      "description": "FEMA: \"The primary or official type of incident such as fire or flood. Secondary incident types may have been designated. See the designatedIncidentTypes field.\" One value per disaster_number."
+    },
+    {
+      "name": "declaration_title",
+      "type": "string",
+      "description": "FEMA: \"Title for the disaster\""
+    },
+    {
+      "name": "tribal_request",
+      "type": "bool",
+      "description": "FEMA: \"Denotes that a declaration request was submitted directly to the President, independently of a state, by a Tribal Nation.\" Not the test for a tribal area. See area_scope."
+    },
+    {
+      "name": "ih_program_declared",
+      "type": "bool",
+      "description": "FEMA: \"Denotes whether the Individuals and Households program was declared for this disaster.\""
+    },
+    {
+      "name": "ia_program_declared",
+      "type": "bool",
+      "description": "FEMA: \"Denotes whether the Individual Assistance program was declared for this disaster.\""
+    },
+    {
+      "name": "pa_program_declared",
+      "type": "bool",
+      "description": "FEMA: \"Denotes whether the Public Assistance program was declared for this disaster.\""
+    },
+    {
+      "name": "hm_program_declared",
+      "type": "bool",
+      "description": "FEMA: \"Denotes whether the Hazard Mitigation program was declared for this disaster.\""
+    },
+    {
+      "name": "incident_begin_date",
+      "type": "date32",
+      "description": "FEMA: \"Date the incident itself began\""
+    },
+    {
+      "name": "incident_end_date",
+      "type": "date32",
+      "description": "FEMA: \"Date the incident itself ended\""
+    },
+    {
+      "name": "disaster_closeout_date",
+      "type": "date32",
+      "description": "FEMA: \"Date all financial transactions for all programs are completed\""
+    },
+    {
+      "name": "declaration_request_number",
+      "type": "string",
+      "description": "FEMA: \"Number assigned to the declaration request\""
+    },
+    {
+      "name": "declaration_request_date",
+      "type": "date32",
+      "description": "FEMA: \"The date when the declaration request was made\""
+    },
+    {
+      "name": "last_ia_filing_date",
+      "type": "date32",
+      "description": "FEMA: \"Last date when IA requests can be filed. Data available after 1998 only. The date only applies if IA has been approved for the disaster.\""
+    },
+    {
+      "name": "incident_id",
+      "type": "string",
+      "description": "FEMA: \"Unique identifier for an incident. Incidents are events that may or may not become declared disasters.\""
+    },
+    {
+      "name": "region",
+      "type": "int16",
+      "description": "FEMA: \"Number (1-10) used to represent the FEMA region where the disaster occurred.\""
+    },
+    {
+      "name": "designated_incident_types",
+      "type": "string",
+      "description": "FEMA: \"A comma-separated list of incident types designated for the disaster. The primary incident type is described in the incidentType field.\" FEMA's code list gives these meanings for the codes in this table, most frequent first: W: Severe Storm; F: Flood; T: Tornado; M: Mud/Landslide; 2: Straight-Line Winds; H: Hurricane; 4: Tropical Storm; 5: Winter Storm; S: Snowstorm; Z: Other; R: Fire; C: Coastal Storm; 8: Tropical Depression; O: Severe Ice Storm; D: Drought; G: Freezing; Q: Crop Losses; I: Terrorist; K: Dam/Levee Break; J: Typhoon; P: Fishing Losses; Y: Human Cause; 1: Explosion; A: Tsunami; E: Earthquake; V: Volcanic Eruption; L: Chemical. NULL on 47,812 rows."
+    },
+    {
+      "name": "last_refresh",
+      "type": "timestamp",
+      "description": "FEMA: \"Date the record was last updated in the API data store\""
+    },
+    {
+      "name": "hash",
+      "type": "string",
+      "description": "FEMA: \"MD5 Hash of the fields and values of the record\""
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/hazards/fema_disaster_declarations/fema_disaster_declarations.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FEMA disaster declarations, as published (no geometry)",
+      "description": "FEMA's table with snake_case column names and two derived columns, county_geoid and area_scope. No geometry.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3928496,
+      "file:checksum": "122061b532469a0b1f9998bc6a158c388f5f58e96e0c14bac78ec57e8e4e22a6b78b",
+      "checked": "2026-12-12T11:58:00Z"
+    },
+    "county-rollup": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/hazards/fema_disaster_declarations/fema_disaster_declarations_county_rollup.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "County rollup, joined to TIGER county geometry (GeoParquet)",
+      "description": "Derived. One row per county code: counts of distinct disaster numbers (all dates, since 2000, last 365 days), the latest declaration date and the most frequent incident type, each with and without incident_type 'Biological', plus Hurricane and Flood counts. A statewide declaration counts for each TIGER county of the state. Tribal-area rows (area_scope = 'tribal') are not counted. 3,275 rows, 3,235 with TIGER/Line 2026 county geometry. The geometry column declares NAD83 (EPSG:4269). Source of the PMTiles and of the map styles.",
+      "roles": [
+        "data"
+      ],
+      "table:primary_geometry": "geometry",
+      "table:row_count": 3275,
+      "table:columns": [
+        {
+          "name": "county_geoid",
+          "type": "string",
+          "description": "County code, unique in this file. It is the county_geoid of the declarations table, or the tiger_geoid of the crosswalk asset where the crosswalk has one. A statewide declaration adds each TIGER/Line 2026 county GEOID of the state."
+        },
+        {
+          "name": "declarations_total",
+          "type": "int64",
+          "description": "Derived. Count of distinct disaster_number, all dates. A statewide declaration counts for each county of the state. Tribal-area rows are not counted. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "declarations_total_excl_biological",
+          "type": "int64",
+          "description": "Derived. The same count without incident_type 'Biological'. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "declarations_since_2000",
+          "type": "int64",
+          "description": "Derived. Count of distinct disaster_number with declaration_date on or after 2000-01-01. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "declarations_since_2000_excl_biological",
+          "type": "int64",
+          "description": "Derived. The same count without incident_type 'Biological'. The default map style uses this column. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "declarations_last_12mo",
+          "type": "int64",
+          "description": "Derived. Count of distinct disaster_number with declaration_date in the 365 days before fema:as_of (2026-12-08), the latest last_refresh date of the declarations table. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "declarations_last_12mo_excl_biological",
+          "type": "int64",
+          "description": "Derived. The same count without incident_type 'Biological'. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "last_declaration_date",
+          "type": "timestamp",
+          "description": "Derived. Latest declaration_date. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "last_declaration_date_excl_biological",
+          "type": "timestamp",
+          "description": "Derived. Latest declaration_date without incident_type 'Biological'. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "years_since_last_declaration",
+          "type": "float64",
+          "description": "Derived. Days from last_declaration_date to fema:as_of, divided by 365.25, 2 decimals. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "years_since_last_declaration_excl_biological",
+          "type": "float64",
+          "description": "Derived. The same value from last_declaration_date_excl_biological. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "most_frequent_incident_type",
+          "type": "string",
+          "description": "Derived. The incident_type with the most distinct disaster_number values. The first type in alphabetical order wins a tie. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "most_frequent_incident_type_excl_biological",
+          "type": "string",
+          "description": "Derived. The same value without incident_type 'Biological'. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "hurricanes_count",
+          "type": "int64",
+          "description": "Derived. Count of distinct disaster_number with incident_type 'Hurricane'. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "floods_count",
+          "type": "int64",
+          "description": "Derived. Count of distinct disaster_number with incident_type 'Flood'. NULL on the 9 Connecticut planning regions. No legacy Connecticut county code resolves to a planning region, so no count of one is possible."
+        },
+        {
+          "name": "NAMELSAD",
+          "type": "string",
+          "description": "The NAMELSAD of the TIGER/Line 2026 county feature."
+        },
+        {
+          "name": "geometry",
+          "type": "geometry",
+          "description": "Derived. TIGER/Line 2026 county polygon, joined on county_geoid. The file declares the CRS as NAD83 (EPSG:4269). NULL on 40 rows, where TIGER/Line 2026 has no county with the code."
+        },
+        {
+          "name": "bbox",
+          "type": "struct",
+          "description": "Derived. GeoParquet 1.1 bounding-box covering column."
+        }
+      ],
+      "file:size": 44481458,
+      "file:checksum": "122036c66ec2f45e0337555f224a4ce8d2115a3f4ec72a090705cc305b3ec98b3f9e",
+      "checked": "2026-12-12T11:58:00Z"
+    },
+    "crosswalk": {
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/hazards/fema_disaster_declarations/fema_tiger_crosswalk.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Connecticut/Alaska-to-TIGER GEOID crosswalk",
+      "description": "8 Connecticut legacy county codes and 12 combinations of a retired Alaska code and a designated_area. 7 Alaska rows have a tiger_geoid, which the county rollup uses. Each other row has a NULL tiger_geoid.",
+      "roles": [
+        "metadata"
+      ],
+      "table:row_count": 22,
+      "table:columns": [
+        {
+          "name": "fips_state_code",
+          "type": "string",
+          "description": "FEMA's fips_state_code."
+        },
+        {
+          "name": "fips_county_code",
+          "type": "string",
+          "description": "FEMA's fips_county_code: a code that TIGER/Line no longer carries."
+        },
+        {
+          "name": "designated_area",
+          "type": "string",
+          "description": "FEMA's designated_area that the row applies to. NULL on a Connecticut row, which applies to each designated_area of the code."
+        },
+        {
+          "name": "quirk",
+          "type": "string",
+          "description": "The kind of change. The file holds 'absorbed_independent_city', 'ak_retired_code', 'ct_legacy_county', 'renamed_code'."
+        },
+        {
+          "name": "tiger_geoid",
+          "type": "string",
+          "description": "The TIGER/Line county GEOID that the county rollup uses for the row. NULL where the builder sets none."
+        },
+        {
+          "name": "tiger_name",
+          "type": "string",
+          "description": "The name of that TIGER county, or NULL."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "description": "The reason that the builder's author wrote for the row. It is not FEMA text."
+        }
+      ],
+      "file:size": 7842,
+      "file:checksum": "1220c665656953ecfecd280cc63b599b1544a8f5e756fcc7cdf09e8be6845db6fdf1"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps \u2014 St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "US government works are not subject to copyright (17 U.S.C. 105)"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/hazards/fema_disaster_declarations/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection: FEMA disaster declarations"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2",
+      "type": "text/html",
+      "title": "FEMA OpenFEMA Disaster Declarations Summaries v2 (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.fema.gov/about/openfema",
+      "type": "text/html",
+      "title": "About OpenFEMA"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/hazards/catalog.json",
+      "type": "application/json",
+      "title": "Upstream sub-catalog: Hazards"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/hazards/fema_disaster_declarations/README.md",
+      "type": "text/markdown",
+      "title": "Upstream collection README"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/us-federal-data/catalog.json",
+      "type": "application/json",
+      "title": "Upstream catalog: US Federal Data"
+    }
+  ]
+}

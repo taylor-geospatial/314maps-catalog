@@ -8,7 +8,7 @@ Published to `https://data.source.coop/tge-labs/314maps`.
 ## What this is
 
 314maps is a browsable front door to St. Louis regional open data. It presents
-80 collections in ten topic groups, spanning two published Portolan catalogs
+81 collections in ten topic groups, spanning two published Portolan catalogs
 and national federal mirrors.
 
 It is a **thin** catalog. It carries metadata only — **zero data bytes**. Every
@@ -17,9 +17,9 @@ absolute URL:
 
 | Upstream | Collections | Published base |
 | --- | --- | --- |
-| City of St. Louis Open Data (Cloud-Native Mirror) | 67 | `https://data.source.coop/tge-labs/st-louis-open-data-mirror` |
+| City of St. Louis Open Data (Cloud-Native Mirror) | 68 | `https://data.source.coop/tge-labs/st-louis-open-data-mirror` |
 | St. Louis County Open Data (Cloud-Native Mirror) | 13 | `https://data.source.coop/tge-labs/st-louis-county-open-data-mirror` |
-| National federal mirrors (stubs, off by default) | 1 of 6 authored | the host's own catalog, e.g. `https://parquetry.geomermaids.com/nfhl/` |
+| National federal mirrors (stubs, off by default) | 6 of 6 authored | the host's own catalog, e.g. `https://parquetry.geomermaids.com/nfhl/` |
 
 St. Louis City is **not** part of St. Louis County — they separated in 1876 and
 are separate jurisdictions with separate governments and separate open data
@@ -176,7 +176,8 @@ patterns before writing `index.json`, and
 
 Metadata-only national collections (Census ACS, CDC PLACES, FEMA NFHL for
 Missouri, FEMA National Risk Index, USA Structures for Missouri, FEMA disaster
-declarations) are listed in `NATIONAL_STUBS` in `tools/groups.py`.
+declarations) are listed in `NATIONAL_STUBS` in `tools/groups.py`. All six are
+now authored.
 
 The conformance spike settled their format: a stub is a **`collection.json`
 authored in this product** whose `data`-role assets are absolute URLs into the
@@ -186,18 +187,22 @@ catalog that hosts the bytes — not a bare `child` link to a remote
 with the data at `parquetry.geomermaids.com`. It validates: the only finding it
 adds to the catalog is `PTL-VIZ-001`, the missing thumbnail, and
 `rashid check --data` verifies every remote `file:size` and `file:checksum`
-over HTTP range requests. The reasoning, the rules for authoring another one,
-and the findings that stay are in
+over HTTP range requests. The other five follow the same shape — one, two
+(`fema-nri`, `census-acs-national`) are single national files rather than a
+state partition, and `fema-disaster-declarations` is non-spatial by design
+(no `geometry` column in its `data` asset; join by FIPS code instead). The
+reasoning, the rules for authoring one, and the findings that stay are in
 [AGENTS.md § National stubs](AGENTS.md#national-stubs).
 
 Being metadata-only is not optional for them: 314maps stays thin. A stub's data
 assets are remote by definition, and no bytes land here.
 
-`include_stubs` still defaults to `False` everywhere. The FEMA stub is wired
+`include_stubs` still defaults to `False` everywhere. All six stubs are wired
 into `GROUP_MAP` behind that flag, so the committed `catalog/` is built without
-it — the group catalogs and `index.json` carry 80 collections, not 81. It stays
-off until this catalog is published, because a stub's `index.json` `href`
-points into 314maps' own published base and that base does not exist yet.
+it — the group catalogs and `index.json` carry 81 collections, not 87. It
+stays off until this catalog is published, because a stub's `index.json`
+`href` points into 314maps' own published base and that base does not exist
+yet.
 
 ## Publishing
 

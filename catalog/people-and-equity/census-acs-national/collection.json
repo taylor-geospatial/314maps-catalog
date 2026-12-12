@@ -1,0 +1,330 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "people-and-equity/census-acs-national",
+  "title": "American Community Survey (National)",
+  "description": "American Community Survey 2020-2024 5-year estimates for all 85,184 census tracts in the United States, Puerto Rico and the island areas (US Census Bureau), covering the tables the Bureau publishes only at tract level and above: health insurance coverage (B27001), disability (B18101), foreign-born share (B05002), group-quarters population (B26001), median household income by race (B19013B/D/H/I) and the poverty rate of the Black alone population (B17020B). Every estimate carries its 90%-confidence margin of error, and the headline statistics add a coefficient of variation. This is the nationwide counterpart to 314maps' own `acs-tracts` collection, which carries the same subject tables clipped to the 104 census tracts of the City of St. Louis; use this collection for cross-boundary queries that reach past the city line, e.g. a St. Louis tract compared against its county or against national percentiles. Geometry is the cartographic boundary tract polygon, lon/lat (EPSG:4326). 314maps holds no bytes of this data: the file is hosted by Source Cooperative's mirror at data.source.coop/portolan-mirrors/us-census-catalog, and read in place over HTTPS. Public domain, US Census Bureau.",
+  "keywords": [
+    "census",
+    "ACS",
+    "American Community Survey",
+    "demographics",
+    "health insurance",
+    "disability",
+    "foreign-born",
+    "income by race",
+    "group quarters",
+    "equity",
+    "census tracts",
+    "St. Louis"
+  ],
+  "license": "CC0-1.0",
+  "updated": "2026-12-12T11:54:39Z",
+  "providers": [
+    {
+      "name": "U.S. Census Bureau",
+      "description": "Produces the American Community Survey, the Decennial Census, and the TIGER/cartographic boundary geographies this catalog is built from.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.census.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converted the published summary files and boundary files to cloud-native formats and maintains this mirror. Not an official Census Bureau product.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/us-census-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.146711,
+          17.88329,
+          -65.221081,
+          71.387815
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2020-01-01T00:00:00Z",
+          "2024-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "table:row_count": 85184,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "geoid",
+      "type": "string",
+      "description": "11-character census tract GEOID \u2014 state (2) + county (3) + tract (6), e.g. `29510102200`. Joins the block-group collections on `substr(geoid, 1, 11)` and the block collection on `substr(geoid, 1, 11)`. Matches `GEOID` in the 2024 cartographic boundary tract file; the ACS `1400000US` prefix is stripped."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Human-readable name from the cartographic boundary tract file: `NAMELSAD`, `NAMELSADCO`, `STATE_NAME` \u2014 \"Census Tract 34.06, San Joaquin County, California\"."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "description": "Two-letter USPS state or territory code (`MO`, `PR`, `GU`). Carried on every collection from the `STATEFP \u2192 USPS` lookup embedded in `tools/specs.py` rather than read off the boundary files, because the 2024 cartographic boundary block-group file has no `STUSPS` column while the tract, county and state files do."
+    },
+    {
+      "name": "population",
+      "type": "int64",
+      "description": "Total population. Universe: total population. The single line of [B01003](https://data.census.gov/table/ACSDT5Y2024.B01003) (Total Population), published as an integer. Carried on every ACS collection so a rate can be weighted or sanity-checked without a second download. NULL on 0.16% of tracts: 126 island-area tracts plus 14 in Suffolk County, NY."
+    },
+    {
+      "name": "population_moe",
+      "type": "double",
+      "description": "Margin of error for `population` at the 90% confidence level, the level the Census Bureau publishes. Component margins add in quadrature \u2014 `sqrt(\u03a3 moe\u00b2)` \u2014 which is the Census Bureau's formula for the margin of a sum. NULL when every component is a jam value."
+    },
+    {
+      "name": "aland_sqkm",
+      "type": "double",
+      "description": "Land area in square kilometres, rounded to 3 decimals. `ALAND / 1e6` from the cartographic boundary file. Land only: water area is excluded, which is what makes it the right denominator for population density."
+    },
+    {
+      "name": "pop_density",
+      "type": "double",
+      "description": "People per square kilometre of land area, rounded to 1 decimal: `population / aland_sqkm`. NULL where `ALAND` is 0 or `population` is NULL."
+    },
+    {
+      "name": "pct_uninsured",
+      "type": "double",
+      "description": "Percent of the civilian noninstitutionalized population with no health insurance coverage. Universe: civilian noninstitutionalized population \u2014 people on active duty and people in institutions are outside it. The \"No health insurance coverage\" lines of [B27001](https://data.census.gov/table/ACSDT5Y2024.B27001) over line 1, resolved from the table shells by label (9 age groups \u00d7 2 sexes = 18 lines for this vintage) rather than hardcoded. Not published for block groups, which is why there is no block-group twin of this collection. NULL on 0.94% of tracts. Not published for block groups at all."
+    },
+    {
+      "name": "pct_uninsured_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_uninsured` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num\u00b2 \u2212 p\u00b2\u00b7moe_den\u00b2) / den`, falling back to the ratio formula (`+` instead of `\u2212`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_uninsured_cv",
+      "type": "double",
+      "description": "Coefficient of variation for `pct_uninsured`: `moe / 1.645 / estimate`, rounded to 3 decimals \u2014 the standard error as a fraction of the estimate, with 1.645 converting the published 90% margin back to a standard error. A rule of thumb: under 0.12 reliable, 0.12\u20130.40 use with caution, over 0.40 unreliable. NULL when the estimate is NULL or 0, or the margin of error is NULL. Published on the headline statistics so a map can grey out the geographies whose value is swamped by its own error instead of drawing them as if certain."
+    },
+    {
+      "name": "pct_with_disability",
+      "type": "double",
+      "description": "Percent of the civilian noninstitutionalized population with a disability, as the ACS's six-question sequence defines it (hearing, vision, cognitive, ambulatory, self-care, independent living). Universe: civilian noninstitutionalized population. The \"With a disability\" lines of [B18101](https://data.census.gov/table/ACSDT5Y2024.B18101) over line 1, resolved from the shells by label (6 age groups \u00d7 2 sexes = 12 lines for this vintage). NULL on 0.94% of tracts. Not published for block groups at all."
+    },
+    {
+      "name": "pct_with_disability_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_with_disability` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num\u00b2 \u2212 p\u00b2\u00b7moe_den\u00b2) / den`, falling back to the ratio formula (`+` instead of `\u2212`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_with_disability_cv",
+      "type": "double",
+      "description": "Coefficient of variation for `pct_with_disability`: `moe / 1.645 / estimate`, rounded to 3 decimals \u2014 the standard error as a fraction of the estimate, with 1.645 converting the published 90% margin back to a standard error. A rule of thumb: under 0.12 reliable, 0.12\u20130.40 use with caution, over 0.40 unreliable. NULL when the estimate is NULL or 0, or the margin of error is NULL. Published on the headline statistics so a map can grey out the geographies whose value is swamped by its own error instead of drawing them as if certain."
+    },
+    {
+      "name": "pct_foreign_born",
+      "type": "double",
+      "description": "Percent of the population that is foreign-born \u2014 anyone not a U.S. citizen at birth, naturalized citizens included. Universe: total population. Line 13 (\"Foreign-born\") over line 1 of [B05002](https://data.census.gov/table/ACSDT5Y2024.B05002) (Place of Birth by Nativity and Citizenship Status). People born abroad to American parents (line 12) are native-born and are not in this share."
+    },
+    {
+      "name": "pct_foreign_born_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_foreign_born` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num\u00b2 \u2212 p\u00b2\u00b7moe_den\u00b2) / den`, falling back to the ratio formula (`+` instead of `\u2212`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "group_quarters_pop",
+      "type": "int64",
+      "description": "Population living in group quarters \u2014 correctional facilities, nursing facilities, college and university housing, military quarters, group homes, shelters. Universe: population in group quarters. Line 1 of [B26001](https://data.census.gov/table/ACSDT5Y2024.B26001), published as an integer. A large value next to a small household population usually explains an odd median: a prison or a dorm dominates the geography. NULL on 0.16% of tracts \u2014 the island-area and re-delineated geographies, not suppression."
+    },
+    {
+      "name": "group_quarters_pop_moe",
+      "type": "double",
+      "description": "Margin of error for `group_quarters_pop` at the 90% confidence level, the level the Census Bureau publishes. Component margins add in quadrature \u2014 `sqrt(\u03a3 moe\u00b2)` \u2014 which is the Census Bureau's formula for the margin of a sum. NULL when every component is a jam value."
+    },
+    {
+      "name": "median_hh_income_black",
+      "type": "double",
+      "description": "Median household income in the past 12 months (2024 inflation-adjusted dollars) for households whose householder is Black or African American alone. Universe: households with a householder who is Black or African American alone. Line 1 of [B19013B](https://data.census.gov/table/ACSDT5Y2024.B19013B), the B race iteration of [B19013](https://data.census.gov/table/ACSDT5Y2024.B19013). Classified by the householder's race, not by every member's. **NULL on 61.43% of tracts** (39.47% of counties): wherever too few Black-householder households live in the tract for the Census Bureau to publish a median. A map of this column is as much a map of where the group lives as of its income \u2014 read the NULLs as \"not published here\", never as a value."
+    },
+    {
+      "name": "median_hh_income_black_moe",
+      "type": "double",
+      "description": "Margin of error for `median_hh_income_black` at the 90% confidence level, the level the Census Bureau publishes. Published as the Census Bureau publishes it for this line. A median's margin cannot be recomputed from a distribution, so it is passed through untouched."
+    },
+    {
+      "name": "median_hh_income_black_cv",
+      "type": "double",
+      "description": "Coefficient of variation for `median_hh_income_black`: `moe / 1.645 / estimate`, rounded to 3 decimals \u2014 the standard error as a fraction of the estimate, with 1.645 converting the published 90% margin back to a standard error. A rule of thumb: under 0.12 reliable, 0.12\u20130.40 use with caution, over 0.40 unreliable. NULL when the estimate is NULL or 0, or the margin of error is NULL. Published on the headline statistics so a map can grey out the geographies whose value is swamped by its own error instead of drawing them as if certain."
+    },
+    {
+      "name": "median_hh_income_white_nh",
+      "type": "double",
+      "description": "Median household income in the past 12 months (2024 inflation-adjusted dollars) for households whose householder is White alone, not Hispanic or Latino. Universe: households with a householder who is White alone, not Hispanic or Latino. Line 1 of [B19013H](https://data.census.gov/table/ACSDT5Y2024.B19013H) (the H iteration). NULL on 10.04% of tracts (2.38% of counties) \u2014 the least sparse of the four race-iteration medians, which is itself a fact about the distribution of the population."
+    },
+    {
+      "name": "median_hh_income_white_nh_moe",
+      "type": "double",
+      "description": "Margin of error for `median_hh_income_white_nh` at the 90% confidence level, the level the Census Bureau publishes. Published as the Census Bureau publishes it for this line. A median's margin cannot be recomputed from a distribution, so it is passed through untouched."
+    },
+    {
+      "name": "median_hh_income_white_nh_cv",
+      "type": "double",
+      "description": "Coefficient of variation for `median_hh_income_white_nh`: `moe / 1.645 / estimate`, rounded to 3 decimals \u2014 the standard error as a fraction of the estimate, with 1.645 converting the published 90% margin back to a standard error. A rule of thumb: under 0.12 reliable, 0.12\u20130.40 use with caution, over 0.40 unreliable. NULL when the estimate is NULL or 0, or the margin of error is NULL. Published on the headline statistics so a map can grey out the geographies whose value is swamped by its own error instead of drawing them as if certain."
+    },
+    {
+      "name": "median_hh_income_asian",
+      "type": "double",
+      "description": "Median household income in the past 12 months (2024 inflation-adjusted dollars) for households whose householder is Asian alone. Universe: households with a householder who is Asian alone. Line 1 of [B19013D](https://data.census.gov/table/ACSDT5Y2024.B19013D) (the D iteration). **NULL on 71.27% of tracts** (53.63% of counties) \u2014 the sparsest column in the catalog. Present only where the Asian-householder sample supports a median."
+    },
+    {
+      "name": "median_hh_income_asian_moe",
+      "type": "double",
+      "description": "Margin of error for `median_hh_income_asian` at the 90% confidence level, the level the Census Bureau publishes. Published as the Census Bureau publishes it for this line. A median's margin cannot be recomputed from a distribution, so it is passed through untouched."
+    },
+    {
+      "name": "median_hh_income_asian_cv",
+      "type": "double",
+      "description": "Coefficient of variation for `median_hh_income_asian`: `moe / 1.645 / estimate`, rounded to 3 decimals \u2014 the standard error as a fraction of the estimate, with 1.645 converting the published 90% margin back to a standard error. A rule of thumb: under 0.12 reliable, 0.12\u20130.40 use with caution, over 0.40 unreliable. NULL when the estimate is NULL or 0, or the margin of error is NULL. Published on the headline statistics so a map can grey out the geographies whose value is swamped by its own error instead of drawing them as if certain."
+    },
+    {
+      "name": "median_hh_income_hispanic",
+      "type": "double",
+      "description": "Median household income in the past 12 months (2024 inflation-adjusted dollars) for households whose householder is Hispanic or Latino, of any race. Universe: households with a householder who is Hispanic or Latino. Line 1 of [B19013I](https://data.census.gov/table/ACSDT5Y2024.B19013I) (the I iteration). **NULL on 44.43% of tracts** (19.60% of counties)."
+    },
+    {
+      "name": "median_hh_income_hispanic_moe",
+      "type": "double",
+      "description": "Margin of error for `median_hh_income_hispanic` at the 90% confidence level, the level the Census Bureau publishes. Published as the Census Bureau publishes it for this line. A median's margin cannot be recomputed from a distribution, so it is passed through untouched."
+    },
+    {
+      "name": "median_hh_income_hispanic_cv",
+      "type": "double",
+      "description": "Coefficient of variation for `median_hh_income_hispanic`: `moe / 1.645 / estimate`, rounded to 3 decimals \u2014 the standard error as a fraction of the estimate, with 1.645 converting the published 90% margin back to a standard error. A rule of thumb: under 0.12 reliable, 0.12\u20130.40 use with caution, over 0.40 unreliable. NULL when the estimate is NULL or 0, or the margin of error is NULL. Published on the headline statistics so a map can grey out the geographies whose value is swamped by its own error instead of drawing them as if certain."
+    },
+    {
+      "name": "pct_below_poverty_black",
+      "type": "double",
+      "description": "Percent of the Black or African American alone population below the poverty level. Universe: Black or African American alone population for whom poverty status is determined \u2014 a race-specific universe, so this is not comparable to `pct_below_poverty`'s denominator. Line 2 (\"Income in the past 12 months below poverty level\") over line 1 of [B17020B](https://data.census.gov/table/ACSDT5Y2024.B17020B). NULL on 12.84% of tracts (measured): no Black-alone population for whom poverty status is determined, so no rate."
+    },
+    {
+      "name": "pct_below_poverty_black_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_below_poverty_black` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num\u00b2 \u2212 p\u00b2\u00b7moe_den\u00b2) / den`, falling back to the ratio formula (`+` instead of `\u2212`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_below_poverty_black_cv",
+      "type": "double",
+      "description": "Coefficient of variation for `pct_below_poverty_black`: `moe / 1.645 / estimate`, rounded to 3 decimals \u2014 the standard error as a fraction of the estimate, with 1.645 converting the published 90% margin back to a standard error. A rule of thumb: under 0.12 reliable, 0.12\u20130.40 use with caution, over 0.40 unreliable. NULL when the estimate is NULL or 0, or the margin of error is NULL. Published on the headline statistics so a map can grey out the geographies whose value is swamped by its own error instead of drawing them as if certain."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Boundary polygon (Polygon or MultiPolygon), WKB-encoded, in EPSG:4326 / OGC:CRS84 \u2014 the GeoParquet default CRS, written as an omitted `crs` key. From the Census Bureau's 2024 cartographic boundary census tract file (GENZ2024, 1:500,000), which clips to the shoreline \u2014 TIGER/Line would extend the census tract into open water. Generalized for mapping and point-in-polygon work, not for legal-boundary or precise-area work."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "GeoParquet 1.1 covering struct (`xmin`, `ymin`, `xmax`, `ymax`) for the row's geometry, with row-group statistics, so a spatial filter can skip most of the file over the network. Written by geoparquet-io, not by the Census Bureau."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/us-census-catalog/tracts/tract-wellbeing/tract-wellbeing.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Health, Disability & Income by Race \u2014 Census Tracts (GeoParquet, national)",
+      "description": "GeoParquet with the collection's features and attributes. Every column carries a description in this collection's table:columns.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 56402330,
+      "file:checksum": "12202609fdb69f0e78dd9fe285da9ab20c61a9d2ae405558d7f8b6b3a978dc4a1ec0",
+      "checked": "2026-12-12T11:58:00Z"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps \u2014 St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "People & Equity"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.census.gov/about/policies/open-gov/open-data.html",
+      "type": "text/html",
+      "title": "U.S. Census Bureau open data policy \u2014 U.S. Government work, public domain"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/portolan-mirrors/us-census-catalog/tracts/tract-wellbeing/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection: Health, Disability & Income by Race \u2014 Census Tracts"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.census.gov/",
+      "type": "text/html",
+      "title": "data.census.gov \u2014 the authoritative source for this data"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.census.gov/programs-surveys/acs.html",
+      "type": "text/html",
+      "title": "American Community Survey program documentation"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/us-census-catalog/catalog.json",
+      "type": "application/json",
+      "title": "Upstream catalog: US Census Demographics \u2014 Cloud-Native Mirror"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/us-census-catalog/tracts/tract-wellbeing/README.md",
+      "type": "text/markdown",
+      "title": "Upstream collection README"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/census/catalog/tiger-2026-substategeo/tract/collection.json",
+      "type": "application/json",
+      "title": "us-census-tiger \u2014 census tract TIGER/Line geometry (join GEOID to geoid)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/acs-tracts/collection.json",
+      "type": "application/json",
+      "title": "314maps' own acs-tracts collection, the same subject tables clipped to the 104 City of St. Louis tracts"
+    }
+  ]
+}

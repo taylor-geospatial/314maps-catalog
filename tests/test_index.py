@@ -117,7 +117,7 @@ def test_taxonomy_is_valid():
 
 
 def test_every_disk_collection_mapped_exactly_once():
-    """Disk is truth: all 67 city + 13 county collections, each in one group."""
+    """Disk is truth: all 68 city + 13 county collections, each in one group."""
     disk = disk_collections()
     if not disk:
         pytest.skip("no local clones of the upstream catalogs found")
