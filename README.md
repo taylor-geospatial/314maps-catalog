@@ -9,7 +9,7 @@ Published to `https://data.source.coop/tge-labs/314maps`.
 
 314maps is a browsable front door to St. Louis regional open data. It presents
 80 collections in ten topic groups, spanning two published Portolan catalogs
-and (later) national federal mirrors.
+and national federal mirrors.
 
 It is a **thin** catalog. It carries metadata only — **zero data bytes**. Every
 collection physically lives in an upstream catalog, and 314maps links to it by
@@ -19,7 +19,7 @@ absolute URL:
 | --- | --- | --- |
 | City of St. Louis Open Data (Cloud-Native Mirror) | 67 | `https://data.source.coop/tge-labs/st-louis-open-data-mirror` |
 | St. Louis County Open Data (Cloud-Native Mirror) | 13 | `https://data.source.coop/tge-labs/st-louis-county-open-data-mirror` |
-| National federal mirrors | *TODO* | pending a conformance spike |
+| National federal mirrors (stubs, off by default) | 1 of 6 authored | the host's own catalog, e.g. `https://parquetry.geomermaids.com/nfhl/` |
 
 St. Louis City is **not** part of St. Louis County — they separated in 1876 and
 are separate jurisdictions with separate governments and separate open data
@@ -34,7 +34,8 @@ Everything under `catalog/` must be one of:
 - `catalog/<group>/catalog.json` — one per group (ten of them)
 - `catalog/index.json` — the browser's single-request manifest
 - `catalog/README.md`, `catalog/AGENTS.md` — published documentation
-- metadata-only national stub collections (not yet; see below)
+- `catalog/<group>/<slug>/` — a metadata-only national stub collection
+  (`collection.json`, `README.md`, `AGENTS.md`; off by default, see below)
 
 No `.parquet`, `.pmtiles`, `.tif`, or thumbnail ever lands here. If a dataset
 needs bytes, it belongs in the city catalog, the county catalog, or a new
@@ -90,7 +91,7 @@ Useful flags:
 | `build_index.py --concurrency N` | parallel upstream fetches (default 6) |
 | `build_groups.py --offline` | read titles from local clones only, no network |
 | `tests/test_index.py --offline` | skip the live-URL checks |
-| `--include-stubs` (both builds) | include national stubs once they exist |
+| `--include-stubs` (both builds) | include the authored national stubs (off by default) |
 
 `tools/fetchcache.py` caches upstream `collection.json` bodies in `.cache/`
 (gitignored) and revalidates with `If-None-Match` / `If-Modified-Since`. A warm
@@ -171,16 +172,32 @@ DuckDB…". 314maps has its own browser, so `build_index.py` strips those
 patterns before writing `index.json`, and
 `test_index_descriptions_have_no_browser_boilerplate` checks none survive.
 
-## National stubs — not yet
+## National stubs — authored here, data hosted elsewhere
 
 Metadata-only national collections (Census ACS, CDC PLACES, FEMA NFHL for
 Missouri, FEMA National Risk Index, USA Structures for Missouri, FEMA disaster
-declarations) are listed in `NATIONAL_STUBS` in `tools/groups.py` but are
-**not** wired into `GROUP_MAP`. A separate conformance spike decides their
-format — whether a stub links out to a remote `collection.json` or is authored
-here as a metadata-only collection. Until then `include_stubs` defaults to
-`False` everywhere and the stub list is inert. Being metadata-only is not
-optional for them: 314maps stays thin.
+declarations) are listed in `NATIONAL_STUBS` in `tools/groups.py`.
+
+The conformance spike settled their format: a stub is a **`collection.json`
+authored in this product** whose `data`-role assets are absolute URLs into the
+catalog that hosts the bytes — not a bare `child` link to a remote
+`collection.json`. The worked example is
+`catalog/environment-and-risk/fema-nfhl-mo/`, FEMA's flood zones for Missouri,
+with the data at `parquetry.geomermaids.com`. It validates: the only finding it
+adds to the catalog is `PTL-VIZ-001`, the missing thumbnail, and
+`rashid check --data` verifies every remote `file:size` and `file:checksum`
+over HTTP range requests. The reasoning, the rules for authoring another one,
+and the findings that stay are in
+[AGENTS.md § National stubs](AGENTS.md#national-stubs).
+
+Being metadata-only is not optional for them: 314maps stays thin. A stub's data
+assets are remote by definition, and no bytes land here.
+
+`include_stubs` still defaults to `False` everywhere. The FEMA stub is wired
+into `GROUP_MAP` behind that flag, so the committed `catalog/` is built without
+it — the group catalogs and `index.json` carry 80 collections, not 81. It stays
+off until this catalog is published, because a stub's `index.json` `href`
+points into 314maps' own published base and that base does not exist yet.
 
 ## Publishing
 

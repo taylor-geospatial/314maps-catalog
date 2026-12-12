@@ -1,0 +1,357 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://schemas.portolan-sdi.org/incubating/partition/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json"
+  ],
+  "id": "environment-and-risk/fema-nfhl-mo",
+  "title": "FEMA National Flood Hazard Layer (Missouri)",
+  "description": "FEMA's flood zones (National Flood Hazard Layer layer S_FLD_HAZ_AR) for Missouri: 220,053 zones in 3,529,407 pieces, from the 97 county-wide deliveries FEMA publishes for the state, as GeoParquet 2.0 with a bbox covering. A row is a piece of a zone, cut to at most 100 vertices so a point lookup tests a small polygon, not a whole zone — `piece_id = 0` counts zones. FEMA's attributes are kept (flood_zone, zone_subtype, sfha, static_bfe, dual_zone) and a plain-language `risk` reading of the zone and subtype is added. Geometry is NAD83 lon/lat (EPSG:4269), as FEMA delivers it. 314maps holds no bytes of this data. The files are hosted by Geomermaids at parquetry.geomermaids.com and are read in place over HTTPS or through the anonymous S3 endpoint s3.geomermaids.com; this collection is metadata only, describing the `state=MO` partition of the upstream national collection. The five deliveries that cover the St. Louis region — St. Louis, St. Charles, Jefferson, Franklin and Lincoln counties — are listed as data assets; `partition:glob` and the `index` asset reach all 97. Public domain, FEMA. Not a FEMA product and not the effective Flood Insurance Rate Map: do not use it for flood zone determinations, insurance rating, regulatory or legal purposes; use the FEMA Flood Map Service Center for those. FEMA has not reviewed, approved or endorsed this redistribution.",
+  "keywords": [
+    "NFHL",
+    "FEMA",
+    "flood",
+    "flood zones",
+    "FIRM",
+    "flood hazard",
+    "floodplain",
+    "GeoParquet",
+    "Missouri",
+    "St. Louis"
+  ],
+  "license": "CC-PDM-1.0",
+  "attribution": "FEMA National Flood Hazard Layer",
+  "version": "2026-12-11",
+  "updated": "2026-12-12T11:33:56Z",
+  "providers": [
+    {
+      "name": "Federal Emergency Management Agency (FEMA)",
+      "description": "Produces the National Flood Hazard Layer, the digital Flood Insurance Rate Map data, and publishes it county by county.",
+      "url": "https://msc.fema.gov/portal/home",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Geomermaids",
+      "description": "Assembled the county deliveries, cut the zones into pieces, converted them to GeoParquet, and maintains and hosts this catalog and its data.",
+      "url": "https://geoparquet.geomermaids.com/",
+      "email": "gsueur@geomermaids.com",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -95.202385,
+          36.497053,
+          -89.3125,
+          40.61364
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2003-09-03T00:00:00Z",
+          "2026-11-12T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "partition:scheme": "hive",
+  "partition:strategy": "attribute",
+  "partition:keys": [
+    {
+      "name": "state",
+      "type": "string",
+      "description": "US postal code of the state or territory of the county delivery. The same value as the state column in the files. This collection is scoped to the Missouri partition, so the key is fixed at MO; inside it there is one file per FEMA delivery, named by its dfirm_id."
+    }
+  ],
+  "partition:file_count": 97,
+  "partition:glob": "s3://parquetry/nfhl/latest/state=MO/*.parquet",
+  "table:row_count": 3529407,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "state",
+      "type": "VARCHAR",
+      "description": "US postal code of the state or territory of the county delivery (LA, PR...). Also the partition key."
+    },
+    {
+      "name": "county",
+      "type": "VARCHAR",
+      "description": "County (parish, borough...) of the delivery, title case, without the COUNTY / PARISH suffix."
+    },
+    {
+      "name": "dfirm_id",
+      "type": "VARCHAR",
+      "description": "FEMA DFIRM_ID of the delivery: the county FIPS code and C for county-wide (22071C). Also the file name."
+    },
+    {
+      "name": "fema_update_date",
+      "type": "DATE",
+      "description": "Date of the county delivery on the FEMA portal, from its file name. Counties are updated independently."
+    },
+    {
+      "name": "source_feature_id",
+      "type": "VARCHAR",
+      "description": "FEMA's FLD_AR_ID of the zone the piece comes from. Not unique inside every county: see the collection README."
+    },
+    {
+      "name": "piece_id",
+      "type": "INTEGER",
+      "description": "Number of the piece inside its zone, from 0. `piece_id = 0` counts zones."
+    },
+    {
+      "name": "flood_zone",
+      "type": "VARCHAR",
+      "description": "FEMA flood zone (FLD_ZONE), upper case: A, AE, AH, AO, VE, X, D, OPEN WATER, AREA NOT INCLUDED..."
+    },
+    {
+      "name": "zone_subtype",
+      "type": "VARCHAR",
+      "description": "FEMA zone subtype (ZONE_SUBTY), e.g. FLOODWAY, 0.2 PCT ANNUAL CHANCE FLOOD HAZARD, AREA OF MINIMAL FLOOD HAZARD. NULL when blank."
+    },
+    {
+      "name": "sfha",
+      "type": "BOOLEAN",
+      "description": "FEMA SFHA_TF: true inside the Special Flood Hazard Area (1 percent annual chance)."
+    },
+    {
+      "name": "static_bfe",
+      "type": "DOUBLE",
+      "description": "FEMA STATIC_BFE: base flood elevation in the zone's vertical datum, feet. NULL where FEMA writes -9999."
+    },
+    {
+      "name": "dual_zone",
+      "type": "BOOLEAN",
+      "description": "FEMA DUAL_ZONE: true where two zones overlap (AR/A...)."
+    },
+    {
+      "name": "risk",
+      "type": "VARCHAR",
+      "description": "Geomermaids reading of flood_zone and zone_subtype, not FEMA's: 1 percent flood zone, 0.2 percent flood zone (shaded X, B), minimal, undetermined (D), water, unmapped (AREA NOT INCLUDED)."
+    },
+    {
+      "name": "floodplain",
+      "type": "BOOLEAN",
+      "description": "Geomermaids: the same as sfha, under a plain name."
+    },
+    {
+      "name": "subzone",
+      "type": "VARCHAR",
+      "description": "Geomermaids: the zone of a dual or AR zone, NULL otherwise."
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY",
+      "description": "Piece outline as native Parquet GEOMETRY (WKB), NAD83 lon/lat (EPSG:4269) as FEMA delivers it, Polygon, at most 100 vertices."
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)",
+      "description": "Per-row bounding box (xmin, ymin, xmax, ymax), declared as the GeoParquet covering. Filter on it to prune row groups before touching geometry."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://parquetry.geomermaids.com/nfhl/latest/state=MO/29189C.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "St. Louis, Missouri (29189C)",
+      "description": "FEMA delivery 29189C, updated 2025-08-10: 94,221 pieces of 5,740 zones. One of the 97 Missouri deliveries, and the one 314maps shows as the collection's data file: it covers St. Louis County and the city of St. Louis, the core of the region this catalog serves",
+      "roles": [
+        "data"
+      ],
+      "file:size": 36733578,
+      "file:checksum": "12207f9805827c6560a3cd4e609266de15b865ac5e7e1a741feba001383a9df8e019",
+      "alternate": {
+        "s3": {
+          "href": "s3://parquetry/nfhl/latest/state=MO/29189C.parquet",
+          "title": "S3 endpoint s3.geomermaids.com, path style"
+        }
+      },
+      "updated": "2025-08-10T00:00:00Z",
+      "checked": "2026-11-12T22:21:25Z"
+    },
+    "data-29183c": {
+      "href": "https://parquetry.geomermaids.com/nfhl/latest/state=MO/29183C.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "St. Charles, Missouri (29183C)",
+      "description": "FEMA delivery 29183C, updated 2024-08-25: 86,213 pieces of 7,142 zones. One of the 97 Missouri deliveries, listed here because it covers part of the St. Louis region",
+      "roles": [
+        "data"
+      ],
+      "file:size": 33079027,
+      "file:checksum": "1220ca43f5546a6ae1069a37bf2b5d96f067f87c0c68ce5f7c39ecf71fc7344beff3",
+      "alternate": {
+        "s3": {
+          "href": "s3://parquetry/nfhl/latest/state=MO/29183C.parquet",
+          "title": "S3 endpoint s3.geomermaids.com, path style"
+        }
+      },
+      "updated": "2024-08-25T00:00:00Z",
+      "checked": "2026-11-12T22:21:25Z"
+    },
+    "data-29099c": {
+      "href": "https://parquetry.geomermaids.com/nfhl/latest/state=MO/29099C.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Jefferson, Missouri (29099C)",
+      "description": "FEMA delivery 29099C, updated 2025-10-02: 49,144 pieces of 6,527 zones. One of the 97 Missouri deliveries, listed here because it covers part of the St. Louis region",
+      "roles": [
+        "data"
+      ],
+      "file:size": 19331615,
+      "file:checksum": "1220955c8e53919269e5d5eaf80179de4b3596a4c1ffa5ba0d59f1b744d1e9f867ae",
+      "alternate": {
+        "s3": {
+          "href": "s3://parquetry/nfhl/latest/state=MO/29099C.parquet",
+          "title": "S3 endpoint s3.geomermaids.com, path style"
+        }
+      },
+      "updated": "2025-10-02T00:00:00Z",
+      "checked": "2026-11-12T22:21:25Z"
+    },
+    "data-29071c": {
+      "href": "https://parquetry.geomermaids.com/nfhl/latest/state=MO/29071C.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Franklin, Missouri (29071C)",
+      "description": "FEMA delivery 29071C, updated 2020-06-04: 50,730 pieces of 3,300 zones. One of the 97 Missouri deliveries, listed here because it covers part of the St. Louis region",
+      "roles": [
+        "data"
+      ],
+      "file:size": 20586852,
+      "file:checksum": "1220735d4d760567dcd1d25c0136f795014125157585245431ea4c348dd65fa9f10c",
+      "alternate": {
+        "s3": {
+          "href": "s3://parquetry/nfhl/latest/state=MO/29071C.parquet",
+          "title": "S3 endpoint s3.geomermaids.com, path style"
+        }
+      },
+      "updated": "2020-06-04T00:00:00Z",
+      "checked": "2026-11-12T22:21:25Z"
+    },
+    "data-29113c": {
+      "href": "https://parquetry.geomermaids.com/nfhl/latest/state=MO/29113C.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Lincoln, Missouri (29113C)",
+      "description": "FEMA delivery 29113C, updated 2018-10-05: 24,710 pieces of 1,668 zones. One of the 97 Missouri deliveries, listed here because it covers part of the St. Louis region",
+      "roles": [
+        "data"
+      ],
+      "file:size": 9331322,
+      "file:checksum": "1220b7a2d8836d9f629e9de141d9e927001b99287e86ad412463ec640b2bddf3b68a",
+      "alternate": {
+        "s3": {
+          "href": "s3://parquetry/nfhl/latest/state=MO/29113C.parquet",
+          "title": "S3 endpoint s3.geomermaids.com, path style"
+        }
+      },
+      "updated": "2018-10-05T00:00:00Z",
+      "checked": "2026-11-12T22:21:25Z"
+    },
+    "index": {
+      "href": "https://parquetry.geomermaids.com/nfhl/latest/counties.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Index of the FEMA delivery files",
+      "description": "2,510 rows, one per delivery file across the whole United States, 97 of them Missouri: state, county, dfirm_id, fema_update_date, zip_name, path (relative to latest/), features, zones, bytes, sha256, and the file's bbox as geometry and bbox columns. Filter it on state = 'MO', then read the files it names. This is how to reach the 92 Missouri deliveries this collection does not list as assets.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 402866,
+      "file:checksum": "12201dd02a66b36cf30f85273962baf203a7fadf45ab091677ee98fc8dc187f0c555",
+      "alternate": {
+        "s3": {
+          "href": "s3://parquetry/nfhl/latest/counties.parquet",
+          "title": "S3 endpoint s3.geomermaids.com, path style"
+        }
+      },
+      "updated": "2026-12-11T22:36:59Z",
+      "checked": "2026-12-11T22:36:59Z"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "US government works are not subject to copyright (17 U.S.C. 105)"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://parquetry.geomermaids.com/nfhl/catalog/flood-hazard-areas/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection: FEMA NFHL flood hazard areas, United States"
+    },
+    {
+      "rel": "via",
+      "href": "https://hazards.fema.gov/femaportal/NFHL/searchResult",
+      "type": "text/html",
+      "title": "FEMA Flood Map Service Center, NFHL downloads by county"
+    },
+    {
+      "rel": "via",
+      "href": "https://geoparquet.geomermaids.com/",
+      "type": "text/html",
+      "title": "Geomermaids GeoParquet catalogs, the upstream catalog's project site"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/nfhl/catalog/catalog.json",
+      "type": "application/json",
+      "title": "Upstream catalog: FEMA National Flood Hazard Layer"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/nfhl/catalog/flood-hazard-areas/README.md",
+      "type": "text/markdown",
+      "title": "Upstream collection README"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/nfhl/latest/ATTRIBUTION.txt",
+      "type": "text/plain",
+      "title": "Attribution, what was changed, and the not-for-official-use notice"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/nfhl/latest/changes.json",
+      "type": "application/json",
+      "title": "Deliveries replaced, added or skipped, by day"
+    }
+  ]
+}
