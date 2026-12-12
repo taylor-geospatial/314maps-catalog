@@ -33,6 +33,18 @@
     },
     {
       "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/collection.json",
+      "type": "application/json",
+      "title": "Metro Transit Stops"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/collection.json",
+      "type": "application/json",
+      "title": "Metro Transit Routes"
+    },
+    {
+      "rel": "child",
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/streets/collection.json",
       "type": "application/json",
       "title": "City Streets"
@@ -86,6 +98,6 @@
       "title": "Street Centerlines"
     }
   ],
-  "portolan:collection_count": 10,
-  "updated": "2026-12-12T12:11:27Z"
+  "portolan:collection_count": 12,
+  "updated": "2026-12-12T13:14:49Z"
 }

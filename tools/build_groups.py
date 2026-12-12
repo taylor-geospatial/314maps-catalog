@@ -159,8 +159,8 @@ def write_json(path, doc):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--catalog-root", type=Path, default=DEFAULT_CATALOG)
-    parser.add_argument("--include-stubs", action="store_true",
-                        help="Include source='stub' national collections (not ready yet).")
+    parser.add_argument("--include-stubs", action=argparse.BooleanOptionalAction, default=True,
+                        help="Include source='stub' national collections (published 2026-12-12).")
     parser.add_argument("--offline", action="store_true",
                         help="Only read local clones; do not fetch upstream titles.")
     parser.add_argument("--refresh", action="store_true",

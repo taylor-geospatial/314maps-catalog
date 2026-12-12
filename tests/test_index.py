@@ -122,7 +122,8 @@ def test_every_disk_collection_mapped_exactly_once():
     if not disk:
         pytest.skip("no local clones of the upstream catalogs found")
     mapped = []
-    for _group_id, entry in G.iter_collections():
+    # Stubs live in THIS product, not in the upstream clones this test walks.
+    for _group_id, entry in G.iter_collections(include_stubs=False):
         mapped.append((entry["source"], G.upstream_path(entry)))
     assert sorted(mapped) == sorted(set(mapped)), "a collection is mapped more than once"
     assert set(mapped) == disk, (
@@ -182,12 +183,12 @@ def test_group_catalog_children_are_absolute_upstream_urls():
                     f"{group_id} {lnk['rel']} link should be relative: {lnk['href']}"
                 )
         n_children = sum(1 for lnk in doc["links"] if lnk.get("rel") == "child")
-        # The committed catalog is built without --include-stubs, so a stub
-        # entry in GROUP_MAP contributes no child link. Count what the default
-        # build is expected to emit, not every entry in the dict.
-        expected = sum(1 for e in group["collections"] if e["source"] != "stub")
+        # Since 2026-12-12 the product is published and stubs are enabled by
+        # default, so every GROUP_MAP entry contributes a child link (stubs
+        # point at this product's own base, which is live).
+        expected = len(group["collections"])
         assert n_children == expected, (
-            f"{group_id}: {n_children} child links, {expected} non-stub entries in GROUP_MAP"
+            f"{group_id}: {n_children} child links, {expected} entries in GROUP_MAP"
         )
 
 

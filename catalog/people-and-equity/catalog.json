@@ -66,8 +66,20 @@
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/collection.json",
       "type": "application/json",
       "title": "Animal Bites"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/census-acs-national/collection.json",
+      "type": "application/json",
+      "title": "American Community Survey (National)"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/cdc-places-national/collection.json",
+      "type": "application/json",
+      "title": "CDC PLACES (National)"
     }
   ],
-  "portolan:collection_count": 7,
-  "updated": "2026-12-12T12:11:27Z"
+  "portolan:collection_count": 9,
+  "updated": "2026-12-12T13:14:49Z"
 }

@@ -255,6 +255,8 @@ GROUP_MAP = {
         ),
         "collections": [
             {"source": "city", "upstream_group": "government", "id": "csb-311-requests"},
+            {"source": "city", "upstream_group": "transportation-infrastructure-and-utilities", "id": "transit-stops"},
+            {"source": "city", "upstream_group": "transportation-infrastructure-and-utilities", "id": "transit-routes"},
             {"source": "city", "upstream_group": "transportation-infrastructure-and-utilities", "id": "streets"},
             {"source": "city", "upstream_group": "transportation-infrastructure-and-utilities", "id": "street-permits"},
             {"source": "city", "upstream_group": "transportation-infrastructure-and-utilities", "id": "street-sweeping"},
@@ -427,7 +429,7 @@ def local_collection_path(entry: dict):
     return local / entry["upstream_group"] / entry["id"] / "collection.json"
 
 
-def iter_collections(include_stubs: bool = False):
+def iter_collections(include_stubs: bool = True):
     """Yield ``(group_id, entry)`` for every mapped collection, in order."""
     for group_id, group in GROUP_MAP.items():
         for entry in group["collections"]:
@@ -440,7 +442,7 @@ def group_ids() -> list:
     return list(GROUP_MAP)
 
 
-def expected_counts(include_stubs: bool = False) -> dict:
+def expected_counts(include_stubs: bool = True) -> dict:
     """Collections per group, as the taxonomy declares them."""
     counts = {g: 0 for g in GROUP_MAP}
     for group_id, _entry in iter_collections(include_stubs=include_stubs):

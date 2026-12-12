@@ -78,8 +78,32 @@
       "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/collection.json",
       "type": "application/json",
       "title": "FEMA Flood Hazard Areas"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/fema-nfhl-mo/collection.json",
+      "type": "application/json",
+      "title": "FEMA National Flood Hazard Layer (Missouri)"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/fema-nri/collection.json",
+      "type": "application/json",
+      "title": "FEMA National Risk Index (Counties)"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/usa-structures-mo/collection.json",
+      "type": "application/json",
+      "title": "USA Structures (Missouri)"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/fema-disaster-declarations/collection.json",
+      "type": "application/json",
+      "title": "FEMA Disaster Declarations"
     }
   ],
-  "portolan:collection_count": 9,
-  "updated": "2026-12-12T12:11:27Z"
+  "portolan:collection_count": 13,
+  "updated": "2026-12-12T13:14:49Z"
 }
