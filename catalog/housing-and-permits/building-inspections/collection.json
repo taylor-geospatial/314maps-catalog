@@ -264,6 +264,17 @@
       "file:size": 2479,
       "file:checksum": "1220ed18b67124bb2b702e049ed1a70c767920d15ed834b1f6f5bb6aaee895998abf"
     },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/building-inspections.thumb.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 116938,
+      "file:checksum": "12206b2ed768577ee1190c0248b5f3b6d3871617fc0968e9f79b4c5957334a1dfbeb",
+      "title": "Building Inspections - Existing Structures rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
     "styles/style-solid": {
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/styles/style-solid.json",
       "type": "application/vnd.mapbox.style+json",

@@ -74,7 +74,7 @@ WHERE county_geoid IN ('29189', '29510');
 - `bbox` — the national extent, `[-179.231086, -14.601813, 179.859681,
   71.439786]` (Guam to the Virgin Islands); not a Missouri or St. Louis
   bbox, because the `data` asset really is the whole country.
-- `thumbnail` — `null`; see [No thumbnail](#no-thumbnail).
+- `thumbnail` — the St. Louis region thumbnail; see [Thumbnail](#thumbnail).
 
 ## Gotchas
 
@@ -125,17 +125,19 @@ the table is per-row), and copy `file:size`, `file:checksum`,
 `table:row_count`, `updated` and the extent straight across for the three
 mirrored assets.
 
-## No thumbnail
+## Thumbnail
 
-This collection has no `thumbnail` asset, and `rashid` reports that:
+This collection carries a `thumbnail` asset: a choropleth of
+`declarations_since_2000_excl_biological` for the St. Louis metro's 11
+counties, from the `county-rollup` asset (already joined to TIGER county
+geometry), with faint St. Louis County/City outlines for context. Rendered
+by `tools/make_stub_thumbnails.py` (`render_fema_disaster_declarations`) in
+this repository and uploaded directly to this product's own publish base —
+never committed as bytes under `catalog/`
+(`tests/test_index.py::test_catalog_holds_no_data_bytes` still forbids
+`.jpg`/`.png` there; the image lives only in the published S3 tree, at the
+path its `href` names).
 
-```
-error  PTL-VIZ-001  geospatial collection has no asset with the 'thumbnail' role
-```
-
-That is a known, accepted gap, not an oversight — see
-[AGENTS.md § National stubs](../../AGENTS.md#national-stubs) for why. The
-upstream collection does publish a thumbnail rendered from the
+The upstream collection also publishes a thumbnail rendered from the
 `county-rollup` asset's default style, but it is a national choropleth, not
-a St. Louis-framed one, so pointing at it would put the whole country on a
-regional card. The real fix belongs upstream.
+a St. Louis-framed one, so this stub does not point at it.

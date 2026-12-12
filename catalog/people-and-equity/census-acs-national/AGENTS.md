@@ -78,7 +78,7 @@ WHERE geoid LIKE '29189%' OR geoid LIKE '29510%';
 - `bbox` — the national extent, `[-179.146711, 17.88329, -65.221081,
   71.387815]`, not a St. Louis bbox, because the `data` asset really is the
   whole country. Filter `geoid` as shown above to reach St. Louis.
-- `thumbnail` — `null`; see [No thumbnail](#no-thumbnail).
+- `thumbnail` — the St. Louis region thumbnail; see [Thumbnail](#thumbnail).
 
 ## Gotchas
 
@@ -119,17 +119,19 @@ collection whenever the Census Bureau releases a new ACS 5-year vintage, and
 copy `file:size`, `file:checksum`, `table:row_count`, `updated` and the
 extent straight across.
 
-## No thumbnail
+## Thumbnail
 
-This collection has no `thumbnail` asset, and `rashid` reports that:
+This collection carries a `thumbnail` asset: a tract-level choropleth of
+`pct_uninsured` for the tracts whose GEOID starts with `29189`, `29510`,
+`29183`, `29099`, `17119` or `17163` (the St. Louis metro's core counties),
+using this collection's own tract `geometry` column, with faint St. Louis
+County/City outlines for context. Rendered by
+`tools/make_stub_thumbnails.py` (`render_census_acs_national`) in this
+repository and uploaded directly to this product's own publish base — never
+committed as bytes under `catalog/`
+(`tests/test_index.py::test_catalog_holds_no_data_bytes` still forbids
+`.jpg`/`.png` there; the image lives only in the published S3 tree, at the
+path its `href` names).
 
-```
-error  PTL-VIZ-001  geospatial collection has no asset with the 'thumbnail' role
-```
-
-That is a known, accepted gap, not an oversight — see
-[AGENTS.md § National stubs](../../AGENTS.md#national-stubs) for why. The
-upstream collection does publish a thumbnail, but it renders every tract in
-the country, not St. Louis, so pointing at it would put a national map on a
-regional card. The real fix belongs upstream: a St. Louis-framed thumbnail
-in the catalog that hosts the data.
+The upstream collection also publishes a thumbnail, but it renders every
+tract in the country, not St. Louis, so this stub does not point at it.

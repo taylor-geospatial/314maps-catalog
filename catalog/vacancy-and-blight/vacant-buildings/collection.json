@@ -99,6 +99,17 @@
       "file:size": 1490,
       "file:checksum": "12202b6a3ff85eae0358ac2456f42e5d89a319ff55e66c6ae37585f63809f5b2c2ed"
     },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/vacant-buildings.thumb.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 137223,
+      "file:checksum": "1220a6ed224a909bea7092e913c88bcda015dcd8ea45c6e23a1afd439d3dba4ec0ee",
+      "title": "Vacant Buildings rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
     "styles/style-solid": {
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/styles/style-solid.json",
       "type": "application/vnd.mapbox.style+json",

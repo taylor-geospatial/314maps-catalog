@@ -90,7 +90,7 @@ collection's `[144.6134, -14.367669, -64.5773, 71.374685]`.
   `EPSG:\d+` regex finds nothing — this is the upstream's own notation, not a
   gap this product introduces (`AGENTS.md`'s "Upstream metadata gaps" policy
   for the city catalog applies the same way here).
-- `thumbnail` — `null`; see [No thumbnail](#no-thumbnail).
+- `thumbnail` — the St. Louis region thumbnail; see [Thumbnail](#thumbnail).
 
 ## Reaching the rest of the country
 
@@ -153,17 +153,18 @@ the vintage date straight across. Do not compute the checksum here — the
 upstream already publishes it, and recomputing means downloading 477 MB that
 314maps does not host.
 
-## No thumbnail
+## Thumbnail
 
-This collection has no `thumbnail` asset, and `rashid` reports that:
-
-```
-error  PTL-VIZ-001  geospatial collection has no asset with the 'thumbnail' role
-```
-
-That is a known, accepted gap, not an oversight — see
-[AGENTS.md § National stubs](../../AGENTS.md#national-stubs) for why. A
-region-framed thumbnail belongs upstream, in the catalog that hosts the data.
+This collection carries a `thumbnail` asset: a hexbin density plot of the
+~679,000 region structure footprints (bbox centers only, not full
+geometry — too many to draw individually), sequential yellow-orange-red
+ramp, with faint St. Louis County/City outlines for context. Rendered by
+`tools/make_stub_thumbnails.py` (`render_usa_structures_mo`) in this
+repository and uploaded directly to this product's own publish base — never
+committed as bytes under `catalog/`
+(`tests/test_index.py::test_catalog_holds_no_data_bytes` still forbids
+`.jpg`/`.png` there; the image lives only in the published S3 tree, at the
+path its `href` names).
 
 A PMTiles asset exists upstream
 (`state=MO/structures.pmtiles`) but is deliberately **not** mirrored as an

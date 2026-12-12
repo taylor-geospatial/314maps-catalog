@@ -2,7 +2,7 @@
   "type": "Collection",
   "id": "property-and-land/overture-addresses",
   "stac_version": "1.1.0",
-  "description": "Address points from the Overture addresses theme (currently in Alpha). An address represents a physical place through a series of attributes — street number, street name, unit, address levels, postal code, and/or country — together with a point geometry giving the approximate location most commonly associated with it. The theme aggregates open government address datasets, each carrying its own permissive open license, recorded per feature in the `sources` column. Useful for geocoding, validation, and conflation with buildings and places. Overture documents this data well: the [addresses theme guide](https://docs.overturemaps.org/guides/addresses/) covers what the theme models, how Overture builds it, and how to query it, and the schema reference gives every field of its feature type — [`address`](https://docs.overturemaps.org/schema/reference/addresses/address/).\n\nUnlike everything else in this catalog, this is **not** City of St. Louis data: it comes from the [Overture Maps Foundation](https://overturemaps.org/), a collaborative project building open, interoperable map data for the world. This collection is a St. Louis extract of that global dataset — everything inside the city's bounding box, which also takes in the Illinois shore of the Mississippi (East St. Louis, Cahokia Heights) — included here to demonstrate how a city's open-data catalog can blend in other St. Louis-relevant open data alongside the city's own. The GeoParquet was extracted from Overture release 2026-07-22.0. **Coverage caveat:** the theme's aggregated government datasets do not yet include the City of St. Louis itself — the ~99,000 points here are the St. Louis County and Illinois fringe that falls inside the bounding box (Wellston, Ferguson, Jennings, Cahokia, and neighbors), with almost nothing between the city limits. Uniquely among the Overture collections here, the map tiles are built locally from this extract: Overture's own global address tiles are just as empty for St. Louis, and only exist at z14.",
+  "description": "Address points from the Overture addresses theme (currently in Alpha). An address represents a physical place through a series of attributes — street number, street name, unit, address levels, postal code, and/or country — together with a point geometry giving the approximate location most commonly associated with it. The theme aggregates open government address datasets, each carrying its own permissive open license, recorded per feature in the `sources` column. Useful for geocoding, validation, and conflation with buildings and places. Overture documents this data well: the [addresses theme guide](https://docs.overturemaps.org/guides/addresses/) covers what the theme models, how Overture builds it, and how to query it, and the schema reference gives every field of its feature type — [`address`](https://docs.overturemaps.org/schema/reference/addresses/address/).\n\nUnlike everything else in this catalog, this is **not** City of St. Louis data: it comes from the [Overture Maps Foundation](https://overturemaps.org/), a collaborative project building open, interoperable map data for the world. This collection is a St. Louis extract of that global dataset — everything inside the city's bounding box, which also takes in the Illinois shore of the Mississippi (East St. Louis, Cahokia Heights) — included here to demonstrate how a city's open-data catalog can blend in other St. Louis-relevant open data alongside the city's own. The GeoParquet was extracted from Overture release 2026-11-18.0. **Coverage caveat:** the theme's aggregated government datasets do not yet include the City of St. Louis itself — the ~99,000 points here are the St. Louis County and Illinois fringe that falls inside the bounding box (Wellston, Ferguson, Jennings, Cahokia, and neighbors), with almost nothing between the city limits. Uniquely among the Overture collections here, the map tiles are built locally from this extract: Overture's own global address tiles are just as empty for St. Louis, and only exist at z14.",
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
@@ -57,7 +57,7 @@
     },
     {
       "name": "sources",
-      "type": "list<element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, confidence: double, between: list<element: double>>>",
+      "type": "list<element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, confidence: double, between: list<element: double>, provider: string, resource: string, version: string>>",
       "description": "Per-property provenance, and the place to look for this collection's licensing: the addresses theme aggregates over 175 independent open datasets, each keeping its own license, so the applicable terms are the `license` recorded here per feature rather than one license for the collection. Each record also names the `property` it covers in JSON Pointer notation, the source `dataset`, the `record_id` used and an `update_time`."
     },
     {
@@ -78,87 +78,7 @@
   ],
   "portolan:total_size_bytes": 7293315,
   "portolan:asset_count": 1,
-  "title": "Overture Addresses",
-  "extent": {
-    "spatial": {
-      "bbox": [
-        [
-          -90.3205182695672,
-          38.53199954005468,
-          -90.16631356713408,
-          38.774346652337805
-        ]
-      ]
-    },
-    "temporal": {
-      "interval": [
-        [
-          "2026-07-22T00:00:00Z",
-          "2026-07-22T00:00:00Z"
-        ]
-      ]
-    }
-  },
-  "license": "other",
-  "assets": {
-    "overture-addresses": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/overture-addresses.parquet",
-      "type": "application/vnd.apache.parquet",
-      "file:size": 7293315,
-      "file:checksum": "1220cd113806a4f54ecec5f8f4f4f19dc3fdfd3fbf9f110631c54a0b963b185bdba2",
-      "roles": [
-        "data"
-      ],
-      "title": "Overture Addresses (GeoParquet)",
-      "description": "St. Louis bounding-box extract of this Overture theme's release GeoParquet, geometries clipped to the box."
-    },
-    "overture-addresses-tiles": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/overture-addresses.pmtiles",
-      "type": "application/vnd.pmtiles",
-      "roles": [
-        "visual"
-      ],
-      "title": "Overture Addresses (PMTiles)",
-      "description": "Vector tiles built from this collection's own clipped GeoParquet — Overture's global addresses tileset has no St. Louis coverage, so this mirror tiles the theme locally.",
-      "file:size": 1747627,
-      "file:checksum": "1220ffdb0c489244ed8e21fbebbba68c09ae2b012e8b5f242d40b447c4f6ba52bb74"
-    },
-    "styles/default": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/styles/default.json",
-      "type": "application/vnd.mapbox.style+json",
-      "roles": [
-        "default",
-        "style"
-      ],
-      "title": "Address points",
-      "description": "Every address point in the box, in the catalog blue. Overture has no address data for the city proper yet, so the points ring it — the county and Illinois fringe. Thinned at overview zooms, complete from z14.",
-      "file:size": 990,
-      "file:checksum": "12205e647e079790d664bde6e874f5ed310090b189563f8158afc533ec226f1bb5af"
-    },
-    "styles/style-postcode": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/styles/style-postcode.json",
-      "type": "application/vnd.mapbox.style+json",
-      "roles": [
-        "style"
-      ],
-      "title": "Postcode mosaic",
-      "description": "Repeating colors keyed on ZIP code, so postal boundaries emerge from the address points themselves. Colors are arbitrary.",
-      "file:size": 2223,
-      "file:checksum": "12205232b85108e1c9e582faba05786399f8b93f21a118ca9c69cd70041d72fea526"
-    },
-    "thumbnail": {
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/thumbnail.png",
-      "type": "image/png",
-      "roles": [
-        "thumbnail"
-      ],
-      "title": "Overture Addresses rendered with the default style",
-      "file:size": 332756,
-      "file:checksum": "1220eba27dfaf6416e1b376b55365cb3a9ac8d5a100fd9fd9f6b6ab44267257b65de",
-      "description": "The default style rendered over the collection's extent, for catalog browsing."
-    }
-  },
-  "updated": "2026-08-14T11:21:05+00:00",
+  "updated": "2026-12-12T14:47:51+00:00",
   "themes": [
     {
       "scheme": "https://www.stlouis-mo.gov/data/topics/",
@@ -179,6 +99,28 @@
       ]
     }
   ],
+  "title": "Overture Addresses",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.3205182695672,
+          38.53199954005468,
+          -90.16631356713408,
+          38.774346652337805
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-18T00:00:00Z",
+          "2026-11-18T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "license": "other",
   "keywords": [
     "overture",
     "Overture Maps Foundation",
@@ -202,6 +144,64 @@
       "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
     }
   ],
+  "assets": {
+    "overture-addresses": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/overture-addresses.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Overture Addresses (GeoParquet)",
+      "description": "St. Louis bounding-box extract of this Overture theme's release GeoParquet, geometries clipped to the box.",
+      "file:size": 9441149,
+      "file:checksum": "12200ea7ed57312d67d41e13f7169b9b3bc9d0f6145909c597f756548b0bce550e89",
+      "roles": [
+        "data"
+      ]
+    },
+    "overture-addresses-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/overture-addresses.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Overture Addresses (PMTiles)",
+      "description": "Vector tiles built from this collection's own clipped GeoParquet — Overture's global addresses tileset has no St. Louis coverage, so this mirror tiles the theme locally.",
+      "file:size": 1749898,
+      "file:checksum": "122024df578cf655a6c1b56fbedb8dfc74dfe9e913269e25fb6e4d3110103812f775"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Address points",
+      "description": "Every address point in the box, in the catalog blue. Overture has no address data for the city proper yet, so the points ring it — the county and Illinois fringe. Thinned at overview zooms, complete from z14.",
+      "file:size": 990,
+      "file:checksum": "12205e647e079790d664bde6e874f5ed310090b189563f8158afc533ec226f1bb5af",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-postcode": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/styles/style-postcode.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Postcode mosaic",
+      "description": "Repeating colors keyed on ZIP code, so postal boundaries emerge from the address points themselves. Colors are arbitrary.",
+      "file:size": 2223,
+      "file:checksum": "12205232b85108e1c9e582faba05786399f8b93f21a118ca9c69cd70041d72fea526",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/thumbnail.png",
+      "type": "image/png",
+      "title": "Overture Addresses rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing.",
+      "file:size": 332756,
+      "file:checksum": "1220eba27dfaf6416e1b376b55365cb3a9ac8d5a100fd9fd9f6b6ab44267257b65de",
+      "roles": [
+        "thumbnail"
+      ]
+    }
+  },
   "links": [
     {
       "rel": "self",
@@ -246,9 +246,9 @@
     },
     {
       "rel": "via",
-      "href": "s3://overturemaps-us-west-2/release/2026-07-22.0/theme=addresses/",
+      "href": "s3://overturemaps-us-west-2/release/2026-11-18.0/theme=addresses/",
       "type": "text/html",
-      "title": "Overture release 2026-07-22.0 GeoParquet (theme=addresses) on S3"
+      "title": "Overture release 2026-11-18.0 GeoParquet (theme=addresses) on S3"
     },
     {
       "rel": "pmtiles",

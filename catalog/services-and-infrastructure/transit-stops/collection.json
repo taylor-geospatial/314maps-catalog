@@ -160,6 +160,17 @@
       "file:checksum": "122061a19a1427312eb188578c6dc988868ca34c59803ae26964b9130516775b5f89",
       "description": "Every Metro Transit stop, sized and colored by the number of trips scheduled to call there on a reference weekday. The transit centers (North Hanley, Central West End, 5th & Missouri, Fairview Heights) carry 300+ trips a day; the pale single-route flag stops are 4,672 of the 5,215."
     },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/transit-stops.thumb.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 132504,
+      "file:checksum": "1220a5ad1d04f9f9a9e3e7e83c27629bfa38e87adae94f3f2fd4e394fe437289977a",
+      "title": "Metro Transit Stops rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
     "styles/style-interchanges": {
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/styles/style-interchanges.json",
       "type": "application/vnd.mapbox.style+json",

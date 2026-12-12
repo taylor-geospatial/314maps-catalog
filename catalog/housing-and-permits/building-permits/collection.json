@@ -89,6 +89,17 @@
       "file:size": 1663,
       "file:checksum": "1220975af5d4247c8cd8d96c5520398d0fd097c5db43ec77905e5fae5a2766f586f7"
     },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/building-permits.thumb.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 92635,
+      "file:checksum": "1220f647a9451a075f835f4c548f7be0d6681d5a39edc41c07a749558c95640e3a64",
+      "title": "Building Permits rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
     "styles/style-days-to-issue": {
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/styles/style-days-to-issue.json",
       "type": "application/vnd.mapbox.style+json",

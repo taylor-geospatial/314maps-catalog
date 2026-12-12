@@ -115,7 +115,7 @@ of its fields are about the `data` asset alone, not about Missouri:
   are 1,367,128,141 bytes. Do not read `bytes` as the size of the collection.
 - `rows` — 3,529,407, which *is* all of Missouri, from `table:row_count`.
 - `crs` — `EPSG:4269`, read out of the `geometry` column description.
-- `thumbnail` — `null`; see [No thumbnail](#no-thumbnail).
+- `thumbnail` — the St. Louis region thumbnail; see [Thumbnail](#thumbnail).
 
 ## Gotchas
 
@@ -154,19 +154,19 @@ So the refresh procedure is: re-fetch the upstream `collection.json`, and copy
 not compute them here — the upstream already publishes them, and recomputing
 means downloading 1.37 GB that 314maps does not host.
 
-## No thumbnail
+## Thumbnail
 
-This collection has no `thumbnail` asset, and `rashid` reports that:
+This collection carries a `thumbnail` asset: flood zones in the St. Louis
+region window (`[-90.75, 38.35, -89.95, 38.95]`), colored by risk class (1%
+annual chance, 0.2% annual chance, floodway), with faint St. Louis
+County/City outlines for context. It is rendered by
+`tools/make_stub_thumbnails.py` (`render_fema_nfhl_mo`) in this repository
+and uploaded directly to this product's own publish base — never committed
+as bytes under `catalog/` (`tests/test_index.py::test_catalog_holds_no_data_bytes`
+still forbids `.jpg`/`.png` there; the image lives only in the published S3
+tree, at the path its `href` names).
 
-```
-error  PTL-VIZ-001  geospatial collection has no asset with the 'thumbnail' role
-```
-
-That is a known, accepted gap, not an oversight. A thumbnail is an image file,
-and `tests/test_index.py::test_catalog_holds_no_data_bytes` forbids `.png` and
-`.jpg` anywhere under `catalog/` — 314maps carries no bytes. The upstream
-collection does publish
+The upstream collection also publishes its own
 [`thumbnail.png`](https://parquetry.geomermaids.com/nfhl/catalog/flood-hazard-areas/thumbnail.png),
-but it renders the contiguous United States, not Missouri, so pointing at it
-would put a national map on a Missouri card. The real fix belongs upstream: a
-Missouri-framed thumbnail in the catalog that hosts the data.
+but it renders the contiguous United States, not Missouri, so this stub does
+not point at it — it would put a national map on a Missouri card.

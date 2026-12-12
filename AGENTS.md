@@ -249,7 +249,7 @@ transform itself.
 | `PTL-FIL-001` directory missing README.md / AGENTS.md | error | 198 → 0 | **Fixed.** Mirrored per projection. |
 | `PTL-FIL-002`/`003` `agents`/`describedby` href must be relative | error | 99 / 99 → 0 / 0 | **Fixed.** Point at the local mirror. |
 | `PTL-SCH-001` no entry has `rel: agents` | error | 10 → 0 | **Fixed**, as a side effect of mirroring. |
-| `PTL-VIZ-001` no thumbnail asset | error | 13 → 13 | **Upstream's**, unchanged. 7 projections (`building-permits`, `building-inspections`, `housing-conservation-inspections`, `vacant-buildings`, `transit-routes`, `transit-stops`, `demolition-permits`) plus the 6 national stubs publish none. A thumbnail is an image, so it can never be fixed here (see the stub table below). |
+| `PTL-VIZ-001` no thumbnail asset | error | 13 → 0 | **Fixed**, as of the stub-thumbnails change: the 7 projections (`building-permits`, `building-inspections`, `housing-conservation-inspections`, `vacant-buildings`, `transit-routes`, `transit-stops`, `demolition-permits`) now publish a thumbnail upstream in the city mirror, and the 6 national stubs each carry a St. Louis-region thumbnail rendered by `tools/make_stub_thumbnails.py` and uploaded to this product's own publish base (see [National stubs § Thumbnail](#rules-for-authoring-one)). |
 | `PTL-DAT-020` `table:columns` entries carry no description | warning | 58 → 58 | **Upstream's** column docs, unchanged. |
 | `PTL-AST-003` asset has no `file:size`/`file:checksum` | warning | 18 → 18 | **Upstream's.** The nine Overture `*-tiles` assets, unchanged. |
 | `PTL-VIZ-004` large vector asset with no visual derivative | info | 2 → 2 | **Upstream's**, unchanged; unrelated to the docs. |
@@ -352,6 +352,21 @@ region, and already named `data` — none of the six `NATIONAL_STUBS` are.
    `rel: via` to the original producer, `PTL-PRO-002` a `rel: canonical` to the
    upstream STAC collection, `PTL-PRO-003` a top-level `updated`. Mirror the
    upstream's `rel: license` too.
+7. **Give it a region-framed thumbnail.** `tools/make_stub_thumbnails.py`
+   renders a St. Louis-region view of each stub's own data (never the whole
+   country) with DuckDB + GeoPandas/matplotlib, reusing the exact access
+   pattern documented in the stub's own AGENTS.md, and writes it to
+   `--out-dir` (default `build/thumbnails/`, gitignored, **outside**
+   `catalog/`) — never into the git-tracked tree, since
+   `test_catalog_holds_no_data_bytes` forbids `.jpg`/`.png` there regardless
+   of what git tracks. Upload the rendered file directly to
+   `s3://tge-labs/314maps/<group>/<id>/thumbnail.jpg`, then add a matching
+   `thumbnail` asset entry to the stub's `collection.json` (`file:size` /
+   `file:checksum` computed from the rendered file, the same multihash
+   `1220<sha256 hex>` format every other thumbnail asset in this catalog
+   uses). This clears `PTL-VIZ-001` honestly: the published bucket, not git,
+   is what gains the few extra image bytes, and the image is the St. Louis
+   view the upstream catalog does not publish.
 
 ### Findings that stay, and why
 

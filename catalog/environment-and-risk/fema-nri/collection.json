@@ -2447,6 +2447,17 @@
       ],
       "file:size": 61179,
       "file:checksum": "1220fd613c89e547b852666ab8fe5c64fc7980c5da7654a90a305f6f40af31236311"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/fema-nri/thumbnail.jpg",
+      "type": "image/jpeg",
+      "title": "FEMA National Risk Index (Counties) — St. Louis region thumbnail",
+      "description": "RISK_SCORE choropleth for the Missouri and Illinois counties of the St. Louis metro, rendered from this national dataset.",
+      "file:size": 30411,
+      "file:checksum": "12203dd50032e60b83880cc518025469fe13d321415e997c49d9609bf2ed9f9d262d",
+      "roles": [
+        "thumbnail"
+      ]
     }
   },
   "links": [

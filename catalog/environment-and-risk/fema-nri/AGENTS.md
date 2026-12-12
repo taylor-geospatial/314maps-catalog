@@ -80,7 +80,7 @@ WHERE STCOFIPS = '29510';
   `lon/lat (OGC:CRS84), reprojected from FEMA's Web Mercator` in prose, not
   `EPSG:4326`, so `extract_crs`'s `EPSG:\d+` regex finds nothing — the
   upstream's own notation, not a gap introduced here.
-- `thumbnail` — `null`; see [No thumbnail](#no-thumbnail).
+- `thumbnail` — the St. Louis region thumbnail; see [Thumbnail](#thumbnail).
 
 ## Gotchas
 
@@ -127,19 +127,19 @@ copy `file:size`, `file:checksum`, `table:row_count`, `version`, `updated`
 and the extent straight across whenever FEMA republishes a National Risk
 Index version.
 
-## No thumbnail
+## Thumbnail
 
-This collection has no `thumbnail` asset, and `rashid` reports that:
+This collection carries a `thumbnail` asset: a `RISK_SCORE` choropleth for
+the 11 Missouri and Illinois counties of the St. Louis metro (its own
+`geometry` column, no TIGER join needed), with faint St. Louis County/City
+outlines for context. Rendered by `tools/make_stub_thumbnails.py`
+(`render_fema_nri`) in this repository and uploaded directly to this
+product's own publish base — never committed as bytes under `catalog/`
+(`tests/test_index.py::test_catalog_holds_no_data_bytes` still forbids
+`.jpg`/`.png` there; the image lives only in the published S3 tree, at the
+path its `href` names).
 
-```
-error  PTL-VIZ-001  geospatial collection has no asset with the 'thumbnail' role
-```
-
-That is a known, accepted gap, not an oversight — see
-[AGENTS.md § National stubs](../../AGENTS.md#national-stubs) for why. The
-upstream collection does publish a thumbnail
-([`thumbnail.png`](https://parquetry.geomermaids.com/nri/v1.20/thumbnail.png)),
+The upstream collection also publishes its own
+[`thumbnail.png`](https://parquetry.geomermaids.com/nri/v1.20/thumbnail.png),
 but it renders every county in the country by `RISK_RATNG`, not St. Louis, so
-pointing at it would put a national choropleth on a regional card. The real
-fix belongs upstream: a St. Louis-framed thumbnail in the catalog that hosts
-the data.
+this stub does not point at it.

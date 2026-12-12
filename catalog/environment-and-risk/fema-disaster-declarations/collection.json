@@ -387,6 +387,17 @@
       ],
       "file:size": 7842,
       "file:checksum": "1220c665656953ecfecd280cc63b599b1544a8f5e756fcc7cdf09e8be6845db6fdf1"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/fema-disaster-declarations/thumbnail.jpg",
+      "type": "image/jpeg",
+      "title": "FEMA Disaster Declarations — St. Louis region thumbnail",
+      "description": "Declaration counts since 2000 for the St. Louis metro's counties, rendered from this national dataset's county-rollup asset.",
+      "file:size": 26306,
+      "file:checksum": "1220d20bdd2aae144dc82b8793b2eb27e27a0cd3cd1707327cdeb544660a2ab6b3d8",
+      "roles": [
+        "thumbnail"
+      ]
     }
   },
   "links": [

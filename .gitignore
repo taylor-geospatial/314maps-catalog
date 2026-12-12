@@ -19,6 +19,13 @@ venv/
 *.fgb
 *.gpkg
 *.zip
+*.png
+*.jpg
+*.jpeg
+
+# tools/make_stub_thumbnails.py renders here by default: generated national-
+# stub thumbnails, uploaded directly to Source Cooperative, never committed.
+/build/
 
 # Editor / OS
 .DS_Store
