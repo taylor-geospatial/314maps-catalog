@@ -11,8 +11,9 @@ pmtiles file, a GeoTIFF, or a thumbnail to `catalog/`, the task is wrong or it
 belongs in an upstream catalog. Stop and say so.
 
 Permitted under `catalog/`: `catalog.json`, `<group>/catalog.json`,
-`index.json`, `README.md`, `AGENTS.md`, and (later) metadata-only national
-stub collections. Nothing else.
+`index.json`, `README.md`, `AGENTS.md`, and metadata-only national stub
+collections (`<group>/<slug>/collection.json` + `README.md` + `AGENTS.md`; see
+[National stubs](#national-stubs)). Nothing else.
 
 ## Single source of truth
 
@@ -113,6 +114,142 @@ inside the city. It is mirrored as published rather than clipped, which is why
   nothing: no published collection description carries the trailing browser
   blurb today, though the root catalogs do. They are kept as a defensive
   guard, because the upstream generators do emit that text.
+
+## National stubs
+
+A **stub** is a collection authored in this product whose data lives in
+somebody else's catalog. `catalog/environment-and-risk/fema-nfhl-mo/` is the
+worked example: FEMA's National Flood Hazard Layer for Missouri, with every
+`data`-role asset an absolute `https://` URL into
+`parquetry.geomermaids.com`. Stubs are listed in `NATIONAL_STUBS` in
+`tools/groups.py` and stay behind `--include-stubs` (default **off**) until
+the publish step exists — see [Before turning stubs on](#before-turning-stubs-on).
+
+### Decision: author a stub, do not link out
+
+A stub collection whose `data` asset is a remote absolute URL **conforms**.
+Measured with `portolan` 0.10.0 / `rashid` 0.5.2 on 2026-12-12, the stub adds
+exactly **one** error to the catalog — `PTL-VIZ-001`, the missing thumbnail —
+and nothing else. The metadata, structural, Portolan-profile-schema and
+extension passes are clean, and `rashid check --data` reads the remote bytes
+over HTTP range requests and confirms every `file:size` and `file:checksum`
+in 6.4 s. `PTL-AST-003` is explicit that this shape is intended: "a catalog
+that describes data it does not host cannot checksum bytes it never touches",
+so a missing `file:size`/`file:checksum` is a warning, not an error — and here
+they are not even missing, because the upstream publishes them and the stub
+mirrors them.
+
+The rejected alternative was a group `catalog.json` carrying a plain
+`rel: child` link to the upstream `collection.json` URL, with no stub file at
+all. It is cheaper, and the index builder already handles remote collections
+(`build_index.py` fetches each child over HTTP whatever host it is on), but it
+loses on the app contract:
+
+- **`collections[].data` comes out wrong.** `build_index.py` picks
+  `assets["data"]`, falling back to the first asset whose roles contain
+  `data`. The upstream NFHL collection is partitioned and keys its assets
+  `data-<dfirm_id>`, 2,510 of them covering the whole United States. The
+  fallback would hand the app `data-02090c` — an *Alaska* delivery — as the
+  data file for a St. Louis product. A stub names one asset `data` and settles
+  it.
+- **Nothing would be scoped to Missouri.** `title`, `description`, `bbox`,
+  `rows` and `keywords` would all be the national collection's: a 97.8-million
+  row dataset with a `[-158.9, 17.9, -65.2, 64.9]` bbox on an Environment &
+  Risk card. The stub declares Missouri — 3,529,407 rows, the state bbox —
+  and says in its description which five deliveries it enumerates.
+- **A 1.9 MB `collection.json` on every build.** The upstream collection is
+  1,864,550 bytes because it lists 2,510 assets. `build_index.py` would fetch
+  and parse it on every run. The stub is 15 KB.
+- **No place for 314maps' own words.** A stub carries a `README.md` and an
+  `AGENTS.md` with a DuckDB query scoped to this region. A bare child link
+  carries nothing, and `PTL-FIL-001` wants those files beside every collection
+  anyway.
+
+So: **author the stub**. Linking out stays the right answer only for an
+upstream collection that is already single-file, already scoped to this
+region, and already named `data` — none of the six `NATIONAL_STUBS` are.
+
+### Rules for authoring one
+
+1. **Mirror, never recompute.** Copy `file:size`, `file:checksum`, `updated`,
+   `checked`, `table:columns`, `providers`, `license`, `attribution` and
+   `version` from the upstream `collection.json`. Both values were verified
+   independently once (HTTP `Content-Length` and a streamed `sha256sum`) and
+   matched; doing that for all of Missouri would mean downloading 1.37 GB of
+   data this product does not host. Record the spot check, do not repeat it.
+2. **Enumerate only what this region needs.** The FEMA stub lists the 5 of 97
+   Missouri deliveries whose footprint touches the St. Louis region, and
+   reaches the other 92 through `partition:glob` and the upstream `index`
+   asset. Mirroring all 97 would put 97 checksums in this repository that go
+   stale whenever FEMA republishes any Missouri county.
+3. **Name the primary asset `data`.** `build_index.py` reads it by that exact
+   key first. Do not leave it to dict order.
+4. **Keep the group child link absolute.** `collection_url()` resolves a stub
+   against `CATALOG_BASE`, so the child link is
+   `https://data.source.coop/tge-labs/314maps/<group>/<slug>/collection.json`.
+   The "absolute upstream, relative local" invariant holds unchanged, and
+   rashid is equally happy with the absolute and the relative form (both
+   measured: 41 errors either way). Absolute keeps one rule instead of two.
+5. **Write the README and AGENTS.** `PTL-FIL-001/002/003` require both files
+   and their `rel: describedby` / `rel: agents` links; `PTL-FIL-005` wants the
+   README to name the license and the provenance. Put a *run* DuckDB query in
+   the AGENTS.md, with its row count and timing.
+6. **Provenance links are not optional.** `PTL-PRO-001` needs an HTML
+   `rel: via` to the original producer, `PTL-PRO-002` a `rel: canonical` to the
+   upstream STAC collection, `PTL-PRO-003` a top-level `updated`. Mirror the
+   upstream's `rel: license` too.
+
+### Findings that stay, and why
+
+| Finding | Severity | Status |
+| --- | --- | --- |
+| `PTL-VIZ-001` no thumbnail asset | error | **Structural.** A thumbnail is an image, and `test_catalog_holds_no_data_bytes` forbids `.png`/`.jpg` under `catalog/`. Pointing at the upstream's remote `thumbnail.png` clears the error (measured), but that image renders the contiguous United States, so it would put a national map on a Missouri card. The honest fix is a region-framed thumbnail in the catalog that hosts the data. |
+| `PTL-DAT-005` declared bbox inconsistent with asset union | warning | **Structural.** rashid derives the union from the assets it can read — 5 counties, plus the national `index` asset. Declaring Missouri always contradicts it. Measured both ways: shrinking the extent to the 5-county union *and* dropping the `index` asset clears the warning, at the cost of a Missouri collection that claims five counties. Honesty wins. |
+| `PTL-DAT-000` listing `partition:glob` failed: no S3 region found | warning | **Structural.** The glob is `s3://parquetry/…` behind the anonymous endpoint `s3.geomermaids.com`, which rashid has no way to learn. The upstream catalog carries the same warning. |
+| `PTL-DAT-006` `index` rows are not spatially ordered | warning | **Upstream's.** `counties.parquet` is not Hilbert-sorted. Describing someone else's data means inheriting their data-pass findings; do not try to fix it here. |
+| `PTL-LIV-006` 404 on `./README.md`, `./AGENTS.md` | error | **Not yet published.** Every link in this catalog 404s under `--live` today, the pre-existing ten group catalogs included, because `https://data.source.coop/tge-labs/314maps/` does not exist yet. |
+
+Two gaps the validators do **not** cover, so hold them in your head:
+
+- **`--live` never probes the host that has the data.** It reported
+  `PTL-LIV-000 asset probes skipped: no probeable asset hrefs`: rashid skips a
+  host outside the publish base, so HTTP Range and CORS on
+  `parquetry.geomermaids.com` go unchecked. Verified by hand instead —
+  `Accept-Ranges: bytes`, `Access-Control-Allow-Origin: *` — and recorded in
+  the stub's AGENTS.md. Re-check it when a stub's host changes.
+- **Reachability is never verified.** `PTL-LNK-002` returns early when a
+  catalog has an absolute `child` link it cannot map onto the file tree, which
+  is every group catalog in this product. So an unlinked `collection.json`
+  sitting under `catalog/` draws no finding. That is why the FEMA stub can be
+  committed while `include_stubs` is off — but it also means nothing will tell
+  you about a stub directory you forgot to wire up.
+
+### Before turning stubs on
+
+`--include-stubs` is off by default and should stay off until all three hold:
+
+1. **314maps is published.** A stub's `index.json` `href` points into this
+   catalog's own base, and `https://data.source.coop/tge-labs/314maps/…`
+   returns 404 today, so `test_all_index_urls_return_200` fails for any
+   enabled stub. Publishing is the blocker, not the stub format.
+2. **The thumbnail question is answered** — a region-framed image upstream, or
+   an accepted `PTL-VIZ-001`.
+3. **`bytes` is understood by whoever reads the card.** `collections[].bytes`
+   is the `data` asset's size (36.7 MB), not the collection's (1.37 GB for
+   Missouri). `rows` *is* the whole partition. Either document it in the app or
+   change `build_index.py` deliberately.
+
+Proof that the switch works, with the committed `catalog/` untouched:
+
+```bash
+python3 tools/build_groups.py --catalog-root /tmp/stubs --include-stubs
+python3 tools/build_index.py  --catalog-root /tmp/stubs --include-stubs
+# 81 collections, 10 subcatalogs; environment-and-risk goes 9 -> 10
+# fema-nfhl-mo: href absolute in this base, data absolute into
+# parquetry.geomermaids.com, crs EPSG:4269, rows 3529407, thumbnail null
+python3 tools/build_groups.py && python3 tools/build_index.py
+git diff --stat -- catalog/     # only the `updated` stamps move
+```
 
 ## Style
 

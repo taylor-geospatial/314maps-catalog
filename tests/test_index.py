@@ -182,9 +182,12 @@ def test_group_catalog_children_are_absolute_upstream_urls():
                     f"{group_id} {lnk['rel']} link should be relative: {lnk['href']}"
                 )
         n_children = sum(1 for lnk in doc["links"] if lnk.get("rel") == "child")
-        assert n_children == len(group["collections"]), (
-            f"{group_id}: {n_children} child links, "
-            f"{len(group['collections'])} in GROUP_MAP"
+        # The committed catalog is built without --include-stubs, so a stub
+        # entry in GROUP_MAP contributes no child link. Count what the default
+        # build is expected to emit, not every entry in the dict.
+        expected = sum(1 for e in group["collections"] if e["source"] != "stub")
+        assert n_children == expected, (
+            f"{group_id}: {n_children} child links, {expected} non-stub entries in GROUP_MAP"
         )
 
 

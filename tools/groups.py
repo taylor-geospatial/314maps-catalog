@@ -108,42 +108,51 @@ SOURCES = {
         "local": _find_local("portolan-catalog-stlouis-county"),
         "producer_fallback": "St. Louis County",
     },
-    # TODO(stubs): national mirrors. A separate conformance spike decides the
-    # metadata-only stub format (whether a stub is a real remote collection.json
-    # we link to, or a locally authored metadata-only collection.json that lives
-    # in this product). Until then NATIONAL_STUBS is not wired into GROUP_MAP
-    # and include_stubs defaults to False everywhere.
+    # National mirrors. The conformance spike (see AGENTS.md, "National stubs")
+    # settled the format: a stub is a metadata-only collection.json authored in
+    # THIS product, whose data-role assets are absolute URLs into the catalog
+    # that actually hosts the bytes. So a stub's `base` is this catalog's own
+    # published base, and its "local clone" is this repository's catalog/ tree.
+    # Stubs stay behind include_stubs (default False) until the taxonomy owner
+    # turns them on.
     "stub": {
         "title": "National open data mirrors",
-        "base": None,
-        "local": None,
+        "base": CATALOG_BASE,
+        "local": REPO_ROOT / "catalog",
         "producer_fallback": "United States federal government",
     },
 }
 
 # ---------------------------------------------------------------------------
-# TODO(stubs): national metadata-only stub collections, DISABLED.
+# National metadata-only stub collections.
 #
-# These are *not* in GROUP_MAP yet. When the conformance spike lands, move each
-# entry into the `collections` list of the group named by `group`, give it
-# whatever keys the chosen stub format needs (at minimum a resolvable
-# collection.json URL), and flip include_stubs=True in the build scripts.
+# `authored` entries have a hand-written collection.json under
+# `catalog/<group>/<id>/` and are wired into GROUP_MAP below, gated on
+# include_stubs. The rest are still TODO: author the collection the same way
+# (see `catalog/environment-and-risk/fema-nfhl-mo/` for the worked example and
+# AGENTS.md, "National stubs", for the rules), then add the GROUP_MAP entry.
+#
+# A stub's `upstream_group` is the directory it sits in, which for a stub is
+# this catalog's own group id — that is what makes upstream_path() and
+# collection_url() work for stubs unchanged.
+#
 # They are metadata-only by definition: 314maps stays thin, so a stub must
-# never carry data bytes in this product.
+# never carry data bytes in this product. Its data-role assets are absolute
+# URLs into the catalog that hosts them.
 # ---------------------------------------------------------------------------
 NATIONAL_STUBS = [
     {"source": "stub", "group": "people-and-equity", "id": "census-acs-national",
-     "title": "American Community Survey (National)", "upstream_group": None},
+     "title": "American Community Survey (National)", "authored": False},
     {"source": "stub", "group": "people-and-equity", "id": "cdc-places-national",
-     "title": "CDC PLACES (National)", "upstream_group": None},
+     "title": "CDC PLACES (National)", "authored": False},
     {"source": "stub", "group": "environment-and-risk", "id": "fema-nfhl-mo",
-     "title": "FEMA National Flood Hazard Layer (Missouri)", "upstream_group": None},
+     "title": "FEMA National Flood Hazard Layer (Missouri)", "authored": True},
     {"source": "stub", "group": "environment-and-risk", "id": "fema-nri",
-     "title": "FEMA National Risk Index", "upstream_group": None},
+     "title": "FEMA National Risk Index", "authored": False},
     {"source": "stub", "group": "environment-and-risk", "id": "usa-structures-mo",
-     "title": "USA Structures (Missouri)", "upstream_group": None},
+     "title": "USA Structures (Missouri)", "authored": False},
     {"source": "stub", "group": "environment-and-risk", "id": "fema-disaster-declarations",
-     "title": "FEMA Disaster Declarations", "upstream_group": None},
+     "title": "FEMA Disaster Declarations", "authored": False},
 ]
 
 # --- the taxonomy -----------------------------------------------------------
@@ -297,8 +306,10 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "environment", "id": "overture-water"},
             {"source": "county", "upstream_group": "natural-disaster-and-environmental", "id": "flood-hazard",
              "index_id": "stlouis-county-flood-hazard"},
-            # TODO(stubs): fema-nfhl-mo, fema-nri, usa-structures-mo,
-            # fema-disaster-declarations.
+            # National stub, authored in this product, data hosted elsewhere.
+            # Only emitted with --include-stubs; off by default.
+            {"source": "stub", "upstream_group": "environment-and-risk", "id": "fema-nfhl-mo"},
+            # TODO(stubs): fema-nri, usa-structures-mo, fema-disaster-declarations.
         ],
     },
     "economy-and-business": {
@@ -432,11 +443,25 @@ def expected_counts(include_stubs: bool = False) -> dict:
 
 
 def validate() -> list:
-    """Return a list of problems with the taxonomy (empty list means OK)."""
+    """Return a list of problems with the taxonomy (empty list means OK).
+
+    Index ids and upstream paths are checked across *every* entry, stubs
+    included: a stub is off by default but still owns its slug, and a
+    collision that only appears under --include-stubs is still a defect. A
+    stub is additionally required to have its hand-authored collection.json on
+    disk in this product, since that file is what the build links to.
+    """
     problems = []
     seen_index_ids = {}
     seen_upstream = {}
-    for group_id, entry in iter_collections(include_stubs=False):
+    for group_id, entry in iter_collections(include_stubs=True):
+        if entry["source"] == "stub":
+            path = local_collection_path(entry)
+            if path is None or not path.exists():
+                problems.append(
+                    f"{group_id}/{entry['id']}: stub has no authored collection.json "
+                    f"at {path}; author it or drop the GROUP_MAP entry"
+                )
         if entry["source"] not in SOURCES:
             problems.append(f"{group_id}/{entry['id']}: unknown source {entry['source']!r}")
         iid = index_id(entry)
