@@ -11,16 +11,24 @@ pmtiles file, a GeoTIFF, or a thumbnail to `catalog/`, the task is wrong or it
 belongs in an upstream catalog. Stop and say so.
 
 Permitted under `catalog/`: `catalog.json`, `<group>/catalog.json`,
-`index.json`, `README.md`, `AGENTS.md`, and metadata-only national stub
-collections (`<group>/<slug>/collection.json` + `README.md` + `AGENTS.md`; see
-[National stubs](#national-stubs)). Nothing else.
+`index.json`, `README.md`, `AGENTS.md`, and metadata-only collections at
+`<group>/<index_id>/collection.json` — either a generated projection of an
+upstream collection (see
+[Nested collection projections](#nested-collection-projections)) or a
+hand-authored national stub, which also carries its own `README.md` and
+`AGENTS.md` (see [National stubs](#national-stubs)). Nothing else.
+
+Metadata is not bytes: 95 `collection.json` files total about 1.4 MB and no
+`.parquet`, `.pmtiles`, `.tif` or image ever lands here.
 
 ## Single source of truth
 
 `tools/groups.py` holds `GROUP_MAP`. It drives the root catalog, the ten group
-catalogs, `index.json`, and the tests. Never hand-edit a generated file under
-`catalog/` — edit `GROUP_MAP` and rebuild. Everything in `catalog/` except the
-two Markdown files is generated output.
+catalogs, the 89 nested collection projections, `index.json`, and the tests.
+Never hand-edit a generated file under `catalog/` — edit `GROUP_MAP` and
+rebuild, or fix the upstream catalog a projection is derived from. Everything
+in `catalog/` is generated output except `catalog/README.md`,
+`catalog/AGENTS.md`, and the six national stub directories.
 
 Each collection entry is `{source, upstream_group, id}`, plus `index_id` when
 the slug needs qualifying. `source` names an entry in `SOURCES`;
@@ -34,14 +42,28 @@ come from the slug in `GROUP_MAP`, never copied from upstream metadata.
 ## Workflow
 
 ```bash
-python3 tools/groups.py          # validate + print the taxonomy
-python3 tools/build_groups.py    # root + ten group catalogs
-python3 tools/build_index.py     # index.json (~80 upstream fetches, cached)
-python3 tests/test_index.py      # everything, incl. 239 live URL checks
+python3 tools/groups.py             # validate + print the taxonomy
+python3 tools/build_collections.py  # the 89 nested projections
+python3 tools/build_groups.py       # root + ten group catalogs
+python3 tools/build_index.py        # index.json (~95 upstream fetches, cached)
+python3 tests/test_index.py --offline   # everything but the live-URL checks
+#   ... publish (see README.md, "Publishing") ...
+python3 tests/test_index.py         # everything, incl. the live URL checks
 ```
 
-Run all four before committing. `build_index.py` depends on the group catalogs
-existing on disk, so never run it without `build_groups.py` first.
+Order is load-bearing in both directions:
+
+- `build_groups.py` links each group's children at the nested copies, and
+  `build_index.py` points `collections[].href` at them, so
+  `build_collections.py` runs first. Neither of them checks; the tests do.
+- `build_index.py` reads each group's title and description off disk, so never
+  run it without `build_groups.py` first.
+- The live-URL checks run **after** publishing. `collections[].href`, every
+  group `child` link and every nested `self` link are URLs in this product's
+  own published base; they answer 200 only once `catalog/` is uploaded. Use
+  `--offline` (or `314MAPS_SKIP_NETWORK=1` under pytest) before the upload —
+  `test_every_mapped_collection_exists_locally` is what makes that safe — and
+  the full suite after.
 
 ## Hard constraints to preserve
 
@@ -50,16 +72,31 @@ existing on disk, so never run it without `build_groups.py` first.
   group id in `index.json`. Every group id must therefore have a real file at
   `catalog/<group>/catalog.json` *in this product*. Never satisfy a group with
   an `index.json` entry alone, and never point a group at an upstream URL.
-- **Absolute upstream, relative local.** Group `child` links and every
-  `collections[].href`/`.data`/`.thumbnail` are absolute upstream URLs. Root
-  `child` links, group `root`/`parent` links, and `subcatalogs[].href` stay
-  relative. The app's `resolveRel` passes absolutes through and prefixes
-  relatives with the catalog base; both behaviours are load-bearing.
+- **F6 for datasets.** The app does the same one level down —
+  `` `/${subcatalog}/${datasetId}/collection.json` `` in
+  `src/data/saAgentQuestions.js`, the same shape in the prerendered SEO pages
+  and the hardcoded report links — and `store/index.js::isExternalUrl` refuses
+  any URL that is not path-nested under `catalogUrl`, asked with the
+  `allowedDomains` whitelist *disabled*. So every mapped collection needs a
+  real `collection.json` at `catalog/<group>/<index_id>/collection.json` *in
+  this product*. A collection represented only by an absolute link into the
+  upstream mirror has no page: the route 404s and the index-driven card is
+  blocked as external. Never "fix" that in the app.
+- **Three URL classes, not two.** (1) Relative, resolved inside this product:
+  root `child` links, group and nested-collection `root`/`parent` links,
+  `subcatalogs[].href`. (2) Absolute into *this* product's base: group `child`
+  links, every nested collection's `self` link, `collections[].href` — these
+  must be nested under `catalogUrl` or the app blocks them. (3) Absolute
+  upstream: every asset href, a nested collection's
+  `canonical`/`describedby`/`agents`/`license`/`via` links, and
+  `collections[].data`/`.thumbnail` — this is where the bytes are. The app's
+  `resolveRel` passes absolutes through and prefixes relatives with the
+  catalog base; all three behaviours are load-bearing.
 - **Globally unique index ids.** The app keys datasets by `collections[].id`.
   City and county both ship `zip-codes`, `streets`, and `zoning`; the county's
   are qualified as `stlouis-county-*` via `index_id`. Any new collision needs
   the same treatment.
-- **Every upstream collection mapped exactly once.** All 68 city + 13 county
+- **Every upstream collection mapped exactly once.** All 76 city + 13 county
   collections appear in exactly one group. Disk is truth — the tests compare
   `GROUP_MAP` against the local clones, not against any written list.
 - **STAC 1.1.0 + Portolan v0.3.0.** Keep `stac_version` and the
@@ -90,6 +127,18 @@ Judgement calls worth knowing before you rebalance again:
   infrastructure rather than health.
 - County `zoning` sits in `property-and-land` beside city `zoning`, not in
   `civic-and-boundaries`, so the two jurisdictions' zoning is in one place.
+- `building-inspections` and `housing-conservation-inspections` sit in
+  `housing-and-permits`, which is where `DATASET_SUBCATALOGS` in the app's
+  `src/data/saAgentQuestions.js` already assigned them. When a pending id is
+  in that map, follow it — the app ships hardcoded routes built from it, and a
+  disagreement means a dead link.
+- `vacant-buildings` sits in `vacancy-and-blight`. It is *not* in the app's
+  pending-id map, so this is a judgement call: the Building Division's
+  vacant-building register is an inventory of vacant structures, which is that
+  group's subject, rather than a permit or inspection trail.
+- `msd-cso-areas` sits in `environment-and-risk`, per the app's pending-id
+  map. It is one row — the approximate extent of the MSD combined sewer
+  service area.
 
 ## The city/county split
 
@@ -110,10 +159,93 @@ inside the city. It is mirrored as published rather than clipped, which is why
   and no `proj:code`/`proj:epsg` is set. `extract_crs` correctly returns
   `null`, and the app simply omits the CRS. The fix belongs in
   `portolan-catalog-stlouis`, not here.
+- `environment/msd-cso-areas` in the city mirror declares a `thumbnail` asset
+  (`./msd-cso-areas.thumb.jpg`, `file:size` 9229) that the bucket 404s. The
+  projection and `index.json` mirror the declaration faithfully, so the
+  314maps card shows a broken thumbnail until the city mirror publishes the
+  image. `tests/test_index.py::KNOWN_UPSTREAM_404` keeps the live check honest
+  about it; delete the entry when upstream fixes it. Do not special-case the
+  URL in `build_index.py`.
 - The boilerplate-stripping regexes in `build_index.py` currently match
   nothing: no published collection description carries the trailing browser
   blurb today, though the root catalogs do. They are kept as a defensive
   guard, because the upstream generators do emit that text.
+
+## Nested collection projections
+
+`tools/build_collections.py` writes `catalog/<group>/<index_id>/collection.json`
+for every `source` of `city` or `county` in `GROUP_MAP`: a metadata-only
+**projection** of the upstream record, ~15 KB each, 89 of them. It exists
+because of *F6 for datasets* above — without it the app has no page for a
+city or county dataset at all.
+
+Rules for working on it:
+
+1. **Never hand-edit a projection.** It is generated. To change one, change
+   the upstream catalog and rebuild; the `canonical` link says which document
+   that is.
+2. **Every href that is not `self`/`root`/`parent` ends up absolute upstream.**
+   The absolutizer walks the whole document and resolves any relative `href`
+   with `urljoin` against the upstream `collection.json`'s own URL — assets,
+   `alternate` blocks, style assets, `source-*` downloads, the thumbnail,
+   links. An href that already carries a scheme (`https:`, `s3:`) is passed
+   through untouched. `test_nested_collection_asset_hrefs_are_absolute` and
+   `test_nested_collection_links_are_absolute_except_structure` enforce it. A
+   relative asset href here would resolve against the 314maps base, where the
+   file does not exist.
+3. **`self` must be this nested copy's own URL.** The app's
+   `normalizeCatalogUrl` reloads when a document's reported `self` path
+   differs from the path it was fetched from, so an upstream `self` left in
+   place would bounce the page. The six national stubs were given a `self`
+   link at the same time, for the same reason.
+4. **`canonical` points at the upstream `collection.json`.** The upstream
+   record *is* the canonical one (`PTL-PRO-002`); this file is a mirror's
+   projection of it. `test_nested_collections_have_canonical_link` requires
+   exactly one, and for a projection it must equal `G.collection_url(entry)`.
+5. **`id` is `<group>/<index_id>`**, matching the national stubs and the path
+   the file sits at. `index.json` keeps the upstream value in `upstream_id`.
+6. **`index.json` metadata still comes from upstream.** `build_index.py`
+   fetches the upstream document, not the projection — same bytes, one fewer
+   round trip through this product, and `data`/`thumbnail` keep resolving
+   against the upstream path. Only `href` changed.
+7. **Output stays byte-reproducible.** Nothing carries a build timestamp.
+   `python3 tools/build_collections.py` twice over an unchanged upstream must
+   leave `git status` clean — that is how a real upstream change is told apart
+   from build noise.
+
+### The upstream README and AGENTS are not copied
+
+`describedby`/`agents` are absolutized to the upstream `README.md` /
+`AGENTS.md`. One file per collection keeps re-syncing cheap and keeps one
+source of truth for the prose, and the app's docs tab loads them from upstream
+over the same host.
+
+`PTL-FIL-001/002/003` disagree: they want both files *in the directory* and
+their links *relative*. That is deliberate, measured, and the bulk of the
+catalog's findings — `README.md`,
+[Nested collection projections](README.md#nested-collection-projections), has
+the full before/after table and the mitigation if it ever needs reversing. Do
+not "fix" it by hand-writing 178 Markdown files without agreeing that trade
+first.
+
+### Findings the projections add, and why they stay
+
+Measured with `portolan` 0.10.0 / `rashid` 0.5.2 on 2026-12-12,
+`rashid check catalog --schema --data-scope local --no-live`: **56 errors / 0
+warnings** before the projections, **432 / 89** after. Every added finding is
+inherited upstream metadata, now visible because the metadata is mirrored
+here, or the README/AGENTS decision above. No new rule *class* comes from the
+transform.
+
+| Finding | Severity | Δ | Status |
+| --- | --- | --- | --- |
+| `PTL-FIL-001` directory missing README.md / AGENTS.md | error | +178 | **Decided.** Two per projection. |
+| `PTL-FIL-002`/`003` `agents`/`describedby` href must be relative | error | +89 / +89 | **Decided.** Same trade. |
+| `PTL-SCH-001` `stac_extensions` lacks portolan v0.3.0 | error | +13 | **Upstream's.** The 13 county collections declare **v0.2.0**. Fix `portolan-catalog-stlouis-county`, not this. |
+| `PTL-CNF-002` declared schema URI differs from the root's | warning | +13 | **Upstream's.** Same 13, same cause. |
+| `PTL-VIZ-001` no thumbnail asset | error | +7 | **Upstream's.** `building-permits`, `building-inspections`, `housing-conservation-inspections`, `vacant-buildings`, `transit-routes`, `transit-stops`, `demolition-permits` publish none. A thumbnail is an image, so it can never be fixed here (see the stub table below). |
+| `PTL-DAT-020` `table:columns` entries carry no description | warning | +58 | **Upstream's** column docs. |
+| `PTL-AST-003` asset has no `file:size`/`file:checksum` | warning | +18 | **Upstream's.** The nine Overture `*-tiles` assets. |
 
 ## National stubs
 
@@ -122,8 +254,17 @@ somebody else's catalog. `catalog/environment-and-risk/fema-nfhl-mo/` is the
 worked example: FEMA's National Flood Hazard Layer for Missouri, with every
 `data`-role asset an absolute `https://` URL into
 `parquetry.geomermaids.com`. Stubs are listed in `NATIONAL_STUBS` in
-`tools/groups.py` and stay behind `--include-stubs` (default **off**) until
-the publish step exists — see [Before turning stubs on](#before-turning-stubs-on).
+`tools/groups.py`. `--include-stubs` defaults to **on** since 2026-12-12, when
+this catalog was published — see
+[Before turning stubs on](#before-turning-stubs-on) for the conditions that
+had to hold first.
+
+A stub is the hand-authored sibling of a
+[nested collection projection](#nested-collection-projections): same path,
+same `self`/`root`/`parent`/`canonical` shape, same metadata-only rule. The
+difference is that a stub has no upstream STAC record to project, so its
+title, extent, row count and asset selection are decisions made here — and it
+carries its own `README.md` and `AGENTS.md`.
 
 ### Decision: author a stub, do not link out
 
@@ -184,12 +325,13 @@ region, and already named `data` — none of the six `NATIONAL_STUBS` are.
    stale whenever FEMA republishes any Missouri county.
 3. **Name the primary asset `data`.** `build_index.py` reads it by that exact
    key first. Do not leave it to dict order.
-4. **Keep the group child link absolute.** `collection_url()` resolves a stub
-   against `CATALOG_BASE`, so the child link is
+4. **Keep the group child link absolute.** `nested_collection_url()` resolves
+   it against `CATALOG_BASE`, so the child link is
    `https://data.source.coop/tge-labs/314maps/<group>/<slug>/collection.json`.
-   The "absolute upstream, relative local" invariant holds unchanged, and
    rashid is equally happy with the absolute and the relative form (both
-   measured: 41 errors either way). Absolute keeps one rule instead of two.
+   measured: 41 errors either way), and absolute keeps one rule instead of
+   two. Since the projections landed, *every* collection in the product is
+   linked this way, stub and projection alike.
 5. **Write the README and AGENTS.** `PTL-FIL-001/002/003` require both files
    and their `rel: describedby` / `rel: agents` links; `PTL-FIL-005` wants the
    README to name the license and the provenance. Put a *run* DuckDB query in
@@ -200,6 +342,12 @@ region, and already named `data` — none of the six `NATIONAL_STUBS` are.
    upstream's `rel: license` too.
 
 ### Findings that stay, and why
+
+The numbers in this subsection are the stubs-only history, measured before the
+nested projections existed. For the catalog's current totals see
+[Findings the projections add](#findings-the-projections-add-and-why-they-stay)
+above; the five rows below are still the live explanation of the stub
+findings themselves.
 
 The table below was measured against the FEMA NFHL stub first; all five
 findings recur, one stub at a time, across the other five `NATIONAL_STUBS`
@@ -231,43 +379,47 @@ Two gaps the validators do **not** cover, so hold them in your head:
   `parquetry.geomermaids.com` go unchecked. Verified by hand instead —
   `Accept-Ranges: bytes`, `Access-Control-Allow-Origin: *` — and recorded in
   the stub's AGENTS.md. Re-check it when a stub's host changes.
-- **Reachability is never verified.** `PTL-LNK-002` returns early when a
-  catalog has an absolute `child` link it cannot map onto the file tree, which
-  is every group catalog in this product. So an unlinked `collection.json`
-  sitting under `catalog/` draws no finding. That is why the FEMA stub can be
-  committed while `include_stubs` is off — but it also means nothing will tell
-  you about a stub directory you forgot to wire up.
+- **Reachability is only verified by the tests.** `PTL-LNK-002` returns early
+  when a catalog has an absolute `child` link it cannot map onto the file tree,
+  which is every group catalog in this product. So an unlinked
+  `collection.json` sitting under `catalog/` draws no finding from the
+  validators. `test_group_catalog_children_point_at_the_nested_copies` closes
+  the gap from the other side — it requires every group child link to have a
+  real local file behind it — and `build_collections.py` warns about an orphan
+  directory that `GROUP_MAP` no longer maps. Neither existed when the stubs
+  were first committed.
 
 ### Before turning stubs on
 
-`--include-stubs` is off by default and should stay off until all three hold:
+*Historical: `--include-stubs` has defaulted to on since 2026-12-12. These
+were the three conditions, and how each was settled.*
 
 1. **314maps is published.** A stub's `index.json` `href` points into this
-   catalog's own base, and `https://data.source.coop/tge-labs/314maps/…`
-   returns 404 today, so `test_all_index_urls_return_200` fails for any
-   enabled stub. Publishing is the blocker, not the stub format.
+   catalog's own base. **Settled** by publishing `catalog/` to
+   `s3://tge-labs/314maps/`, which is also what the nested projections need.
 2. **The thumbnail question is answered** — a region-framed image upstream, or
-   an accepted `PTL-VIZ-001`.
+   an accepted `PTL-VIZ-001`. **Settled** by accepting `PTL-VIZ-001`: a
+   thumbnail is an image and this catalog holds no images, so the honest fix
+   stays with whoever hosts the bytes.
 3. **`bytes` is understood by whoever reads the card.** `collections[].bytes`
    is the `data` asset's size (36.7 MB), not the collection's (1.37 GB for
-   Missouri). `rows` *is* the whole partition. Either document it in the app or
-   change `build_index.py` deliberately.
+   Missouri). `rows` *is* the whole partition. **Documented** here rather than
+   changed in `build_index.py`.
 
-Proof that the switch works, with the committed `catalog/` untouched:
+To re-measure the switch without touching the committed `catalog/`:
 
 ```bash
-python3 tools/build_groups.py --catalog-root /tmp/stubs --include-stubs
-python3 tools/build_index.py  --catalog-root /tmp/stubs --include-stubs
-# 87 collections, 10 subcatalogs; environment-and-risk goes 9 -> 13,
-# people-and-equity goes 7 -> 9 (all six NATIONAL_STUBS now authored)
+python3 tools/build_collections.py --catalog-root /tmp/stubs
+python3 tools/build_groups.py --catalog-root /tmp/stubs --no-include-stubs
+python3 tools/build_index.py  --catalog-root /tmp/stubs --no-include-stubs
+# 89 collections instead of 95; environment-and-risk goes 14 -> 10,
+# people-and-equity 9 -> 7. With stubs on:
 # fema-nfhl-mo:        crs EPSG:4269, rows 3529407,  thumbnail null
 # fema-nri:            crs null,      rows 3232,     thumbnail null
 # usa-structures-mo:   crs null,      rows 3684221,  thumbnail null
 # fema-disaster-declarations: spatial false, rows 70702, thumbnail null
 # census-acs-national: crs EPSG:4326, rows 85184,    thumbnail null
 # cdc-places-national: spatial false, rows 83522,    thumbnail null
-python3 tools/build_groups.py && python3 tools/build_index.py
-git diff --stat -- catalog/     # only the `updated` stamps (and gazetteer) move
 ```
 
 ## Style

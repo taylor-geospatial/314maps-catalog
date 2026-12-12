@@ -1,0 +1,230 @@
+{
+  "type": "Collection",
+  "id": "safety-and-emergency/patrol-areas",
+  "stac_version": "1.1.0",
+  "description": "Patrol areas of the St. Louis County Police Department, by precinct.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "MultiPolygon",
+  "geoparquet:feature_count": 8,
+  "table:row_count": 8,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "FID",
+      "type": "int32",
+      "description": "Esri system row identifier, equivalent to OBJECTID."
+    },
+    {
+      "name": "Population",
+      "type": "string",
+      "description": "Population of the precinct. See this collection's notes: the county's published values for Population and Precinct are swapped relative to their column names in the source."
+    },
+    {
+      "name": "Precinct",
+      "type": "double",
+      "description": "St. Louis County Police precinct number. Derived: 8 polygons, one per precinct."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "pmtiles:min_zoom": 4,
+  "pmtiles:max_zoom": 12,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.3955078,
+    38.51378,
+    12
+  ],
+  "pmtiles:layers": [
+    "patrol-areas"
+  ],
+  "title": "County Police Patrol Areas",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.73561023148858,
+          38.38779504771719,
+          -90.11769074127317,
+          38.891741916861214
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County Police Department",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/541e375cec124c1893d26fb66c70893f_0"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "patrol-areas": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/patrol-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "County Police Patrol Areas — GeoParquet",
+      "description": "8 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. The county's Population and Precinct values are swapped relative to their column names.",
+      "file:size": 260646,
+      "file:checksum": "1220646ccbd6d09f2711e2e62899d9f15f4e03175ac1da81f71809450d25eb05c8ad",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/README.md",
+      "type": "text/markdown",
+      "title": "County Police Patrol Areas — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 5220,
+      "file:checksum": "12206dbf5f9e78be9be6d48a7a99595119cbb59cab5e684f7fc41651b0f5cbed3b5f",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/patrol-areas.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "County Police Patrol Areas — thumbnail",
+      "description": "Preview of county police patrol areas rendered with this collection's default style at full extent.",
+      "file:size": 75972,
+      "file:checksum": "1220dccc6e63fdbc8ca271086d83f25cb4d493e99df4ca712e62d6949b13dd376f01",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Precinct",
+      "description": "The eight patrol precincts of the St. Louis County Police Department, named and coloured. Note that the precinct name lives in the county's `Population` column and the precinct number in `Precinct` - the two are swapped upstream. The county's own item description dates these boundaries to June 2017.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2643,
+      "file:checksum": "1220659799937ac6566b6100b179a4ecef4f9344528e5106d77a900c98292acf0f50"
+    },
+    "styles/style-precinct-number": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/styles/style-precinct-number.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Precinct number",
+      "description": "The same eight areas shaded by precinct number 1 to 8 - an ordered ramp for reading the numbering scheme rather than the names.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1343,
+      "file:checksum": "12204ab0881510f1a0db5d036952999893040447a80aaa937732662850d55e8ff9ea"
+    },
+    "styles/style-reference": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/styles/style-reference.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Outline reference",
+      "description": "Precinct outlines over a transparent fill, for showing which patrol area a feature from another collection falls in.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1406,
+      "file:checksum": "1220cc1818f6fcdf1e877897c4581c5a08766abe59334721f67f54974f54c51fff0e"
+    },
+    "patrol-areas-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/patrol-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "County Police Patrol Areas — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `patrol-areas`, for use with this collection's styles. Eight polygons.",
+      "file:size": 47271,
+      "file:checksum": "1220bbc3ef62fa7e77bf0aa4a11f3a4bd8fb663442e653a8369239525e33c7ac5450",
+      "roles": [
+        "visual"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/patrol-areas/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Safety & Emergency"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/541e375cec124c1893d26fb66c70893f_0",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/patrol-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "patrol-areas"
+      ]
+    }
+  ]
+}

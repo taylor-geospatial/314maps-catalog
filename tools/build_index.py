@@ -11,10 +11,12 @@ the same product. 314maps holds no collections at all, so this version:
   `build_groups.py`);
 * fetches each collection's `collection.json` from its upstream published
   catalog over HTTP, revalidating an on-disk `.cache/` (`tools/fetchcache.py`);
-* emits ABSOLUTE `href` / `data` / `thumbnail` URLs, because the collections
-  and their assets live in the upstream buckets, not here. The consuming app's
-  `resolveRel` passes absolute URLs through unchanged and only prefixes the
-  relative ones, so both forms are valid in the same index;
+* emits an absolute `href` pointing at the collection's NESTED copy in this
+  product (`{CATALOG_BASE}/<group>/<index_id>/collection.json`, written by
+  `tools/build_collections.py`), and absolute UPSTREAM `data` / `thumbnail`
+  URLs, because the bytes live in the upstream buckets, not here. The
+  consuming app's `resolveRel` passes absolute URLs through unchanged and only
+  prefixes the relative ones, so both forms are valid in the same index;
 * strips the St. Louis generator's trailing "explore it in the St. Louis data
   browser" boilerplate out of descriptions, since this product has its own
   browser;
@@ -213,7 +215,11 @@ def collection_record(group_id: str, group_title: str, entry: dict, coll: dict) 
 
     return {
         "id": cid,
-        "href": G.collection_url(entry),
+        # The nested copy inside this product. The app refuses to open a STAC
+        # document that is not path-nested under its catalogUrl, and all of its
+        # internal dataset links resolve to this exact shape. `data` and
+        # `thumbnail` below stay ABSOLUTE UPSTREAM: the bytes never move.
+        "href": G.nested_collection_url(group_id, entry),
         "subcatalog": group_id,
         "subcatalog_title": group_title,
         "title": coll.get("title") or cid,

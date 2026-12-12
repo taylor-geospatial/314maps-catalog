@@ -1,25 +1,36 @@
 # AGENTS.md — 314maps (St. Louis Open Data)
 
-A thin STAC catalog over 81 cloud-native open data collections for the
-St. Louis region — about 8.4 million features in ten topic groups, drawn from
-two jurisdictions. Browsable at [314maps](https://314maps.com/).
+A thin STAC catalog over 95 cloud-native open data collections for the
+St. Louis region — about 15.9 million features in ten topic groups, drawn from
+two local jurisdictions and from national federal mirrors. Browsable at
+[314maps](https://314maps.com/).
 
 ## Read this before querying anything
 
 **This catalog contains no data files.** There is nothing here to download. It
-holds a root `catalog.json`, ten group `catalog.json` files, an `index.json`
-manifest, and these two Markdown files. Every collection — and every parquet,
-pmtiles, and thumbnail — lives in one of two upstream catalogs:
+holds a root `catalog.json`, ten group `catalog.json` files, one
+`collection.json` per collection, an `index.json` manifest, and these two
+Markdown files — about 1.4 MB of JSON. Every parquet file, every set of vector
+tiles, every style and every thumbnail lives somewhere else:
 
-- **City**, 68 collections —
+- **City**, 76 collections —
   [`https://data.source.coop/tge-labs/st-louis-open-data-mirror`](https://source.coop/tge-labs/st-louis-open-data-mirror)
 - **County**, 13 collections —
   [`https://data.source.coop/tge-labs/st-louis-county-open-data-mirror`](https://source.coop/tge-labs/st-louis-county-open-data-mirror)
+- **National federal mirrors**, 6 collections — Census ACS, CDC PLACES, FEMA
+  flood hazard and risk, USA Structures, FEMA disaster declarations; each
+  collection's assets name the host that serves its bytes.
 
-Links in the group catalogs and in `index.json` are therefore **absolute URLs
-into those catalogs**, not relative paths inside this one. Resolve them as
-given. Each upstream catalog has its own `AGENTS.md` with field notes, quirks,
-join keys, and runnable queries — read the one that owns your collection.
+So **every asset href you find here is an absolute URL into another
+catalog**. Resolve it as given; never resolve an asset against this catalog's
+base. The structural links — `root`, `parent`, and the root catalog's
+`child` links — are relative and do resolve here.
+
+Each collection here also carries a `rel: canonical` link to the upstream
+`collection.json` it mirrors, plus `rel: describedby` and `rel: agents` links
+to that catalog's `README.md` and `AGENTS.md`. Those upstream documents have
+the field notes, quirks, join keys and runnable queries — read the one that
+owns your collection.
 
 ## The city/county split
 
@@ -55,15 +66,15 @@ One request gets you everything. `https://data.source.coop/tge-labs/314maps/inde
 {
   "id": "314maps",
   "title": "314maps — St. Louis Open Data",
-  "collection_count": 81,
-  "row_count": 8393565,
+  "collection_count": 95,
+  "row_count": 15867138,
   "updated": "…",
   "subcatalogs": [{ "id": "property-and-land", "title": "Property & Land",
                     "href": "./property-and-land/catalog.json",
                     "description": "…" }],
   "collections": [{
     "id": "parcels",
-    "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/parcels/collection.json",
+    "href": "https://data.source.coop/tge-labs/314maps/property-and-land/parcels/collection.json",
     "subcatalog": "property-and-land",
     "subcatalog_title": "Property & Land",
     "title": "Parcels",
@@ -87,8 +98,11 @@ One request gets you everything. `https://data.source.coop/tge-labs/314maps/inde
 }
 ```
 
-`subcatalogs[].href` is relative to this catalog. Everything on a collection
-entry — `href`, `data`, `thumbnail` — is absolute and points upstream.
+`subcatalogs[].href` is relative to this catalog. On a collection entry,
+`href` is the absolute URL of that collection's `collection.json` **here**,
+while `data` and `thumbnail` are absolute URLs into the catalog that holds the
+bytes. `upstream_id` is the collection's id in that catalog, and
+`source_catalog` names which one it is.
 
 Find a dataset, then query its parquet straight from the URL in `data`:
 
@@ -111,7 +125,10 @@ curl -s https://data.source.coop/tge-labs/314maps/index.json | jq -r '
 ## Walking it as STAC
 
 `catalog.json` → ten `child` links (relative, `./<group>/catalog.json`) → each
-group's `child` links (absolute, straight to an upstream `collection.json`).
+group's `child` links (absolute, to `<group>/<index_id>/collection.json` in
+this catalog) → each collection's assets (absolute, into the catalog that
+holds the bytes) and its `rel: canonical` link (absolute, to that catalog's
+own copy of the metadata).
 
 The group catalogs are two levels deep by design: a group is a flat list of
 collections, there are no nested subgroups, and a collection appears in exactly
@@ -120,10 +137,11 @@ one group. The ten group ids are `property-and-land`, `vacancy-and-blight`,
 `services-and-infrastructure`, `people-and-equity`, `environment-and-risk`,
 `economy-and-business`, `civic-and-boundaries`, `community-and-culture`.
 
-Note that an upstream collection's own STAC `id` is path-qualified in its home
-catalog (`"urban-development-and-planning/parcels"`), while its 314maps index
-id is the bare, globally unique slug (`"parcels"`). Both are in `index.json`,
-as `upstream_id` and `id`.
+Note three ids for the same collection. In its home catalog its STAC `id` is
+path-qualified there (`"urban-development-and-planning/parcels"`). Here its
+STAC `id` is path-qualified here (`"property-and-land/parcels"`). Its 314maps
+index id is the bare, globally unique slug (`"parcels"`). `index.json` carries
+the first and the third, as `upstream_id` and `id`.
 
 ## Grouping that may surprise you
 
@@ -137,6 +155,10 @@ their upstream group:
   infrastructure.
 - County **zoning** is in Property & Land beside city zoning, not with the
   county's boundary layers.
+- **Vacant buildings** is in Vacancy & Blight, with the LRA inventory and the
+  vacancy composite, while **building inspections** and **housing
+  conservation inspections** are in Housing & Permits with the permits they
+  follow. All three come from the same Building Division.
 - **Property taxes** and **property sales** are in Property & Land; the
   incentive geographies that modify them — TIF districts, CIDs, SBDs,
   opportunity zones, tax sales — are in Economy & Business.
@@ -146,17 +168,19 @@ their upstream group:
 - `rows`, `bytes`, `bbox`, and `updated` are copied from the upstream
   collections at build time. They are accurate as of this catalog's `updated`
   timestamp; the upstream `collection.json` is always authoritative.
-- `crs` is `null` for 57 of the city collections, because those collections do
+- `crs` is `null` for 64 of the city collections, because those collections do
   not declare `proj:code` or `proj:epsg`. Their geometry is WGS84
   (`EPSG:4326`), stated in prose in each geometry column's description.
-- `spatial` is `false` for two collections, both tabular by design:
+- `spatial` is `false` for four collections, all tabular by design:
   `lodes-commutes`, a block-group-to-block-group commute flow table with no
   geometry of its own (join its `home_geoid` or `work_geoid` to the block
-  group GEOID in `acs-block-groups` to map it), and `stlouis-gazetteer`, a
+  group GEOID in `acs-block-groups` to map it); `stlouis-gazetteer`, a
   sorted name index with a `bbox` struct column but no `geometry` column
   (look up a feature, then join its `feature_id` back to the source
-  collection named in its `source` column for geometry).
-- National federal collections (Census ACS, CDC PLACES, FEMA flood and risk,
-  USA Structures) are planned for People & Equity and Environment & Risk and
-  are not published here yet.
+  collection named in its `source` column for geometry); and
+  `cdc-places-national` and `fema-disaster-declarations`, both joined by FIPS
+  code.
+- The six national federal collections are scoped to Missouri or to the whole
+  country, not to the city or the county. `rows` and `bbox` say which; read the
+  description before joining one to a local layer.
 - Not an official City of St. Louis or St. Louis County service.

@@ -1,0 +1,303 @@
+{
+  "type": "Collection",
+  "id": "services-and-infrastructure/street-permits",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "description": "Permits issued by the Street Department to allow for blocking of the right of way, excavation in the right of way, overdimensional vehicles, and food trucks",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.3204988703377,
+          38.544818999599975,
+          -90.17505144558082,
+          38.77434508151282
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "table:row_count": 72473,
+  "table:columns": [
+    {
+      "name": "ADDRESS",
+      "type": "string"
+    },
+    {
+      "name": "FINAL",
+      "type": "string"
+    },
+    {
+      "name": "FINISHDATE",
+      "type": "string"
+    },
+    {
+      "name": "MODERATED_PURPOSE",
+      "type": "string"
+    },
+    {
+      "name": "NEIGHBORHOOD",
+      "type": "string"
+    },
+    {
+      "name": "NOTES",
+      "type": "string"
+    },
+    {
+      "name": "PROJECT_NAME",
+      "type": "string"
+    },
+    {
+      "name": "STARTDATE",
+      "type": "string"
+    },
+    {
+      "name": "STATUS",
+      "type": "string"
+    },
+    {
+      "name": "TYPE",
+      "type": "string"
+    },
+    {
+      "name": "WARD",
+      "type": "string"
+    },
+    {
+      "name": "WORKORDER_ID",
+      "type": "string"
+    }
+  ],
+  "assets": {
+    "street-permits": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/street-permits.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Street Permits (Parquet)",
+      "description": "Plain Parquet with no geometry column, as the city publishes this data. AGENTS.md states the join that maps it.",
+      "file:size": 1640289,
+      "file:checksum": "12204a3d5fda7b397e0ffd6867357fc917e74e0aa645a4521135f876d7bee9e4fbe4"
+    },
+    "street-permits-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/street-permits.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Street Permits (PMTiles)",
+      "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
+      "file:size": 165053,
+      "file:checksum": "12209ea8b55f7f9aadb5df08919eeefd9eba6fd8a85c0d82c434c5da167130473a02"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Street Permits rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing.",
+      "file:size": 383685,
+      "file:checksum": "1220cce29e32c4607ed7a5030edec9ae5d281cf63e9cdd30557bbb042b0b63008d76"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Street permits by neighborhood",
+      "description": "Street-permit records aggregated to neighborhoods (the source lists neighborhood names, not parcels): count of permits per neighborhood.",
+      "file:size": 1578,
+      "file:checksum": "122092630884aaefeb26a6cc7ffdcc344b0342010c5be246242b1f356e3039464757"
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Neighborhood outlines",
+      "description": "Outlines only.",
+      "file:size": 476,
+      "file:checksum": "12202116ed8af22b962cdae749b04c34b312e4354e1feabb9358975396ea87b5de5f"
+    },
+    "styles/style-solid": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/styles/style-solid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Covered neighborhoods",
+      "description": "Neighborhoods with any street permit.",
+      "file:size": 513,
+      "file:checksum": "1220d965101a4b26514bedfd5827076298e6d8a17df4c240d395c467f7fe4ceaf681"
+    },
+    "street-permits-joined": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/street-permits-joined.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Street Permits joined to neighborhoods (GeoParquet)",
+      "description": "The documented join of this table with the neighborhoods collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 85,
+      "table:columns": [
+        {
+          "name": "NHD_NAME",
+          "type": "string",
+          "description": "Neighborhood name from the neighborhoods collection."
+        },
+        {
+          "name": "n_permits",
+          "type": "int64",
+          "description": "Count of this table's rows joined to the neighborhood."
+        },
+        {
+          "name": "geometry",
+          "type": "blob",
+          "description": "Geometry of the joined neighborhoods feature (WGS84)."
+        },
+        {
+          "name": "bbox",
+          "type": "struct(xmin double, ymin double, xmax double, ymax double)",
+          "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+        }
+      ],
+      "file:size": 42649,
+      "file:checksum": "122080ad58b994f126e274033549a72b4984cc958395a00e650f54ae909d483dfc12"
+    },
+    "source": {
+      "href": "https://www.stlouis-mo.gov/data/upload/data-files/streets/street-permits.csv",
+      "type": "text/csv",
+      "title": "Street permits (CSV)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 12985446,
+      "file:checksum": "122086a38b60145fe44c71cd02cfdf743f29e21149809710863f2b14810bdae12810",
+      "description": "The file this collection was built from. Served upstream by www.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "title": "Street Permits",
+  "updated": "2026-08-05T17:48:01+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "government",
+          "title": "Government"
+        },
+        {
+          "id": "transportation-infrastructure-and-utilities",
+          "title": "Transportation, Infrastructure, and Utilities"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "streets--street-division",
+          "title": "Streets - Street Division"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "permits",
+    "streets",
+    "Streets - Street Division"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Streets - Street Division",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=17"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/street-permits/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Services & Infrastructure"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/README.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=17",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/street-permits.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "street-permits"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=17",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    }
+  ]
+}

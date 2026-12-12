@@ -1,0 +1,299 @@
+{
+  "type": "Collection",
+  "id": "services-and-infrastructure/parking-meters",
+  "stac_version": "1.1.0",
+  "description": "Parking meters from the Streets Division parking services map.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 981,
+  "table:row_count": 981,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "Shape",
+      "type": "binary"
+    },
+    {
+      "name": "Zone",
+      "type": "int32"
+    },
+    {
+      "name": "SpaceNumbers",
+      "type": "string"
+    },
+    {
+      "name": "SpaceCount",
+      "type": "int32"
+    },
+    {
+      "name": "Street",
+      "type": "string"
+    },
+    {
+      "name": "FromStreet",
+      "type": "string",
+      "description": "The city's service labels this field 'From'."
+    },
+    {
+      "name": "ToStreet",
+      "type": "string",
+      "description": "The city's service labels this field 'To'."
+    },
+    {
+      "name": "Side",
+      "type": "string"
+    },
+    {
+      "name": "STL_Zone",
+      "type": "string"
+    },
+    {
+      "name": "NumberOfMachines",
+      "type": "int32"
+    },
+    {
+      "name": "NumberOfMultispace",
+      "type": "string"
+    },
+    {
+      "name": "CollectionMethod",
+      "type": "string"
+    },
+    {
+      "name": "Latitude",
+      "type": "double"
+    },
+    {
+      "name": "Longitude",
+      "type": "double"
+    },
+    {
+      "name": "GUID",
+      "type": "string"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 95325,
+  "portolan:asset_count": 1,
+  "title": "Parking Meters",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.30092499999995,
+          38.58927600000004,
+          -90.18351699999994,
+          38.66198300000008
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "assets": {
+    "parking-meters": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/parking-meters.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 95325,
+      "file:checksum": "1220749b719a06b1e9cd055c6b36a5baa3112cff1f2109d8571ef0340b6fe3ffef5a",
+      "roles": [
+        "data"
+      ],
+      "title": "Parking Meters (GeoParquet)",
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "parking-meters-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/parking-meters.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Parking Meters (PMTiles)",
+      "file:size": 1248626,
+      "file:checksum": "1220d4c1ab7a724eb694d98802f2d622672a12755a016fbc903386411f241471cb73",
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Parking meters",
+      "description": "981 parking meters.",
+      "file:size": 789,
+      "file:checksum": "12207c87d484c3909ec69724591e83dfb20c6b8643f05b23aa73650e10d357847719"
+    },
+    "styles/style-bold": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/styles/style-bold.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "High-visibility",
+      "description": "Larger orange markers.",
+      "file:size": 775,
+      "file:checksum": "12206a632116a8ee56ac1e9f455e3d31513eb755a616820bea05faec2a3972990eb0"
+    },
+    "styles/style-plain": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/styles/style-plain.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Locations only",
+      "description": "Neutral points.",
+      "file:size": 693,
+      "file:checksum": "12202e92b415994d776429b66a18271217acd844d8a3415f77ce38f3713770d54c34"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Parking Meters rendered with the default style",
+      "file:size": 309563,
+      "file:checksum": "122070ad97284c80aaa31fbd8a0b3cee0d4b77ecb5cae4056f12252f6454b4f5df2a",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "styles/style-zone": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/styles/style-zone.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "By parking zone",
+      "description": "Colored by the city's parking-zone number.",
+      "file:size": 1910,
+      "file:checksum": "12204496992a3df9a0c8f598e96d9e90e4be6889b860f6d7795b79d37bf19662d740"
+    }
+  },
+  "updated": "2026-08-05T19:58:51+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "transportation-infrastructure-and-utilities",
+          "title": "Transportation, Infrastructure, and Utilities"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "streets--director-s-office",
+          "title": "Streets - Director's Office"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "parking",
+    "streets",
+    "Streets - Director's Office"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Streets - Director's Office",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/STREETS/ParkingServices/MapServer"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/parking-meters/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Services & Infrastructure"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/STREETS/ParkingServices/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/parking-meters.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "parking-meters"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/STREETS/ParkingServices/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    }
+  ]
+}

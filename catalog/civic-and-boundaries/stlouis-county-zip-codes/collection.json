@@ -1,0 +1,266 @@
+{
+  "type": "Collection",
+  "id": "civic-and-boundaries/stlouis-county-zip-codes",
+  "stac_version": "1.1.0",
+  "description": "ZIP code areas covering St. Louis County, Missouri.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "MultiPolygon",
+  "geoparquet:feature_count": 51,
+  "table:row_count": 51,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64",
+      "description": "Esri system row identifier. Unique within the layer but not stable across refreshes of the source, so do not use it as a join key between this mirror and a later copy."
+    },
+    {
+      "name": "ZIPCODE",
+      "type": "int32",
+      "description": "Five-digit USPS ZIP Code."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "Esri globally unique row identifier (GUID). Unlike OBJECTID this is intended to be stable across edits, so it is the better key when comparing this mirror against a future refresh."
+    },
+    {
+      "name": "created_date",
+      "type": "timestamp[ms]",
+      "description": "Esri system timestamp: when the row was first created."
+    },
+    {
+      "name": "last_edited_date",
+      "type": "timestamp[ms, tz=+00:00]",
+      "description": "Esri system timestamp: when the row was last edited. The most reliable indication of how current an individual feature is, since the county publishes no per-layer currency statement."
+    },
+    {
+      "name": "Populated",
+      "type": "string",
+      "description": "Flag for whether the ZIP Code has population. Derived: this column is almost entirely empty - null on 49 of 51 rows, with `No` on the remaining 2 - so it cannot be used to filter populated areas. No style uses it."
+    },
+    {
+      "name": "ZIPTEXT",
+      "type": "string",
+      "description": "ZIP Code as text, equivalent to ZIPCODE."
+    },
+    {
+      "name": "EDIT_YEAR",
+      "type": "int32",
+      "description": "Year the county last edited the polygon. Undocumented: the county does not say what prompts an edit."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 11,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.4394531,
+    38.6168375,
+    11
+  ],
+  "pmtiles:layers": [
+    "zip-codes"
+  ],
+  "title": "ZIP Codes",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.736194,
+          38.387797,
+          -90.11769074127317,
+          38.891733
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County GIS Service Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/b61bcc91cd56493abf220b5b6834637f_0"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "zip-codes": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/zip-codes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "ZIP Codes — GeoParquet",
+      "description": "51 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. The Populated column is null on 49 of 51 rows.",
+      "file:size": 320761,
+      "file:checksum": "122052cfde195d1222622f455ecfcb1f9c89c51f9966760e53bb5a8baccaa6205229",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/README.md",
+      "type": "text/markdown",
+      "title": "ZIP Codes — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 5735,
+      "file:checksum": "1220402a0ab4bd4383f66baaef69d4759753dbf13dbffb858c6f775bf23a5afa688d",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "zip-codes-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/zip-codes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "ZIP Codes — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `zip-codes`, for use with this collection's styles. 51 polygons.",
+      "file:size": 199121,
+      "file:checksum": "12201d84387447ee0783cc0c879c49eeb5e0442e550b069e012618bc9100e0c1c40a",
+      "roles": [
+        "visual"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "ZIP code",
+      "description": "The 51 ZIP code areas covering St. Louis County, each labelled. ZIP boundaries are a postal-delivery artefact, not a unit of government - they cross municipal and county lines, so do not aggregate county statistics by them without saying so.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1927,
+      "file:checksum": "122043095a54451e2d3006f3cedcca3a7baec0c8a5f1d3c0b3abc58f50720624f263"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/zip-codes.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "ZIP Codes — thumbnail",
+      "description": "Preview of zip codes rendered with this collection's default style at full extent.",
+      "file:size": 70632,
+      "file:checksum": "12202af030a70e09997ea8225b79e5b6b838ab8855b368c6dc5f67e6b390cc9ee34b",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "styles/style-labels": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/styles/style-labels.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Labels only",
+      "description": "ZIP numbers with no fill and no outline, to annotate a map driven by a different collection.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 891,
+      "file:checksum": "1220dad970370962cb7c5415345a9f0d1df1f7330a93b42cc241ad59c4bc7d63301a"
+    },
+    "styles/style-reference": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/styles/style-reference.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Outline reference",
+      "description": "ZIP outlines only, for overlaying on another collection - the usual reason to want this layer at all.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1441,
+      "file:checksum": "1220e4e00ffad006294636c43d362448d2f37c5b71f32a9d7ad9a52fac25c89b863b"
+    },
+    "styles/style-revised": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/styles/style-revised.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Last revised",
+      "description": "When the county last edited each ZIP boundary: 46 of the 51 were touched in 2017, with one in 2015 and four later (2018 and 2020). Useful for spotting the handful of boundaries that have moved since the bulk revision - the rest of the layer has been stable.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1441,
+      "file:checksum": "1220572c8bb28c70526ead5179eae3b63d31cc2566703be3b37c4a8ea1fab06e2272"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/stlouis-county-zip-codes/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Civic & Boundaries"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/b61bcc91cd56493abf220b5b6834637f_0",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/zip-codes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "zip-codes"
+      ]
+    }
+  ]
+}

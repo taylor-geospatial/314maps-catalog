@@ -27,53 +27,53 @@
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/crime/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/crime/collection.json",
       "type": "application/json",
       "title": "Crime (NIBRS)"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/police-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/police-districts/collection.json",
       "type": "application/json",
       "title": "Police District Boundaries"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/siren-locations/collection.json",
       "type": "application/json",
       "title": "Siren Locations"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/tornado-damage-2025/collection.json",
       "type": "application/json",
       "title": "May 2025 Tornado Damage"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/esn-boundaries/collection.json",
       "type": "application/json",
       "title": "Emergency Service Number (ESN) Boundaries"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/fire-districts/collection.json",
       "type": "application/json",
       "title": "Fire Districts"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/patrol-areas/collection.json",
       "type": "application/json",
       "title": "County Police Patrol Areas"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/police-departments/collection.json",
       "type": "application/json",
       "title": "Police Departments"
     }
   ],
   "portolan:collection_count": 8,
-  "updated": "2026-12-12T13:19:10Z"
+  "updated": "2026-12-12T14:21:30Z"
 }

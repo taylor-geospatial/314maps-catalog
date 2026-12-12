@@ -1,0 +1,401 @@
+{
+  "type": "Collection",
+  "id": "safety-and-emergency/tornado-damage-2025",
+  "stac_version": "1.1.0",
+  "description": "NWS/NOAA damage assessment data for the May 2025 St. Louis tornado, with Prop NS property stabilization and sales status.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 287,
+  "table:row_count": 287,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "FID",
+      "type": "int64"
+    },
+    {
+      "name": "Id",
+      "type": "int32"
+    },
+    {
+      "name": "event_id",
+      "type": "string"
+    },
+    {
+      "name": "stormdate",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "stormtime",
+      "type": "string"
+    },
+    {
+      "name": "starttime",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "starttimez",
+      "type": "string"
+    },
+    {
+      "name": "endtime",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "endtimez",
+      "type": "string"
+    },
+    {
+      "name": "startlat",
+      "type": "double"
+    },
+    {
+      "name": "startlon",
+      "type": "double"
+    },
+    {
+      "name": "endlat",
+      "type": "double"
+    },
+    {
+      "name": "endlon",
+      "type": "double"
+    },
+    {
+      "name": "length",
+      "type": "double"
+    },
+    {
+      "name": "width",
+      "type": "double"
+    },
+    {
+      "name": "injuries",
+      "type": "float"
+    },
+    {
+      "name": "fatalities",
+      "type": "int32"
+    },
+    {
+      "name": "efscale",
+      "type": "string"
+    },
+    {
+      "name": "efnum",
+      "type": "int32"
+    },
+    {
+      "name": "qc",
+      "type": "string"
+    },
+    {
+      "name": "maxwind",
+      "type": "int32"
+    },
+    {
+      "name": "cropdamage",
+      "type": "double"
+    },
+    {
+      "name": "propdamage",
+      "type": "double"
+    },
+    {
+      "name": "comments",
+      "type": "string"
+    },
+    {
+      "name": "wfo",
+      "type": "string"
+    },
+    {
+      "name": "image_full",
+      "type": "string"
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "Feature perimeter or length as computed by the service (ESRI Shape.STLength(), in the service's projection units)."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "source_layer",
+      "type": "string"
+    },
+    {
+      "name": "surveydate",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "surveytime",
+      "type": "string"
+    },
+    {
+      "name": "damage",
+      "type": "float"
+    },
+    {
+      "name": "damage_txt",
+      "type": "string"
+    },
+    {
+      "name": "dod_txt",
+      "type": "string"
+    },
+    {
+      "name": "damage_dir",
+      "type": "string"
+    },
+    {
+      "name": "windspeed",
+      "type": "string"
+    },
+    {
+      "name": "deaths",
+      "type": "float"
+    },
+    {
+      "name": "lat",
+      "type": "double"
+    },
+    {
+      "name": "lon",
+      "type": "double"
+    },
+    {
+      "name": "office",
+      "type": "string"
+    },
+    {
+      "name": "image",
+      "type": "string"
+    },
+    {
+      "name": "dod",
+      "type": "float"
+    },
+    {
+      "name": "surveytype",
+      "type": "string"
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 39735,
+  "portolan:asset_count": 1,
+  "updated": "2026-08-05T16:51:48+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "law-safety-and-justice",
+          "title": "Law, Safety, and Justice"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "city-emergency-management-agency",
+          "title": "City Emergency Management Agency"
+        }
+      ]
+    }
+  ],
+  "title": "May 2025 Tornado Damage",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.3344360917522,
+          38.6318933334107,
+          -89.9732605546308,
+          38.7971232170628
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "tornado",
+    "nws",
+    "damage assessment",
+    "City Emergency Management Agency"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — City Emergency Management Agency",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://stlcity.maps.arcgis.com/home/item.html?id=d2f73ad3cd2b434b91c6eacaef94df32"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "tornado-damage-2025": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/tornado-damage-2025.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "May 2025 Tornado Damage (GeoParquet)",
+      "file:size": 39735,
+      "file:checksum": "1220071dd3877f4173cdb59f4dd5c33a8db5a5b5bec6525fb40a1b8edb348d33d638",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "tornado-damage-2025-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/tornado-damage-2025.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "May 2025 Tornado Damage (PMTiles)",
+      "file:size": 104769,
+      "file:checksum": "12204e19ae59ed0d0f688592f80b375b032c50659c5726ec0d88a753412880e2910c",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Damage survey",
+      "description": "The NWS damage-assessment record of the May 16, 2025 tornado: the damage path with 286 surveyed damage points colored by EF-scale rating.",
+      "file:size": 2242,
+      "file:checksum": "12205d7013aa9069833de649d5f67d3cf8ec90f5e02fa4130715b348aef82cadd024",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-layers": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/styles/style-layers.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Path vs points",
+      "description": "The damage path polygon (orange) and the individual survey points (red).",
+      "file:size": 1488,
+      "file:checksum": "1220b5a362a26c3b73814143e70889adfcf2e597ace91cc28637152f772b098dfbb5",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-path": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/styles/style-path.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Damage path",
+      "description": "The tornado track alone.",
+      "file:size": 738,
+      "file:checksum": "12206e3b52b41b2142e6749fb18f86da0fdae7f6bc53bad446500f4fe84d3c61d037",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/thumbnail.png",
+      "type": "image/png",
+      "title": "May 2025 Tornado Damage rendered with the default style",
+      "file:size": 294261,
+      "file:checksum": "1220a44d84a24b58047a1fc705e2e1edc2455f486969d7e0d9844889406e35920ea3",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "geoparquet:geometry_types": [
+    "LineString",
+    "Point"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/tornado-damage-2025/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Safety & Emergency"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=d2f73ad3cd2b434b91c6eacaef94df32",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/tornado-damage-2025.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "tornado-damage-2025"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=d2f73ad3cd2b434b91c6eacaef94df32",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "via",
+      "href": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/NS_Tornado_Map_WFL1/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

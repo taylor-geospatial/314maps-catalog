@@ -1,0 +1,491 @@
+{
+  "type": "Collection",
+  "id": "housing-and-permits/electrical-permits",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "description": "Data on commercial, industrial, and residential electrical permits in the City of St. Louis",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32034500264406,
+          38.534098793964816,
+          -90.1803731280814,
+          38.77396562909735
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "table:row_count": 296930,
+  "table:columns": [
+    {
+      "name": "ADDRADJUSTED",
+      "type": "string"
+    },
+    {
+      "name": "ADDRNUM",
+      "type": "string"
+    },
+    {
+      "name": "ADDRSUF",
+      "type": "string"
+    },
+    {
+      "name": "APPDATE",
+      "type": "string",
+      "description": "Date the permit application was filed."
+    },
+    {
+      "name": "APPDESCRIPTION",
+      "type": "string",
+      "description": "Free-text description of the permitted work."
+    },
+    {
+      "name": "APPNUM",
+      "type": "string",
+      "description": "Permit application number."
+    },
+    {
+      "name": "APPTYPE",
+      "type": "string",
+      "description": "Permit application type code; always 'AE' (Electrical) in this dataset — codes come from the city 'Permit Application Type' vocabulary (AB Building, AD Demolition, AE Electrical, AM Mechanical, AO Occupancy, AP Plumbing, etc.)."
+    },
+    {
+      "name": "ASRNBRHD",
+      "type": "string"
+    },
+    {
+      "name": "CANCELDATE",
+      "type": "string",
+      "description": "Date the application was cancelled, if it was."
+    },
+    {
+      "name": "CANCELTYPE",
+      "type": "string",
+      "description": "Cancellation code; only the value 'C' (cancelled) appears in the data and the city publishes no decode for it."
+    },
+    {
+      "name": "CDADIST",
+      "type": "string"
+    },
+    {
+      "name": "CDASUBDIST",
+      "type": "string"
+    },
+    {
+      "name": "CENSBLOCK00",
+      "type": "string"
+    },
+    {
+      "name": "CITYBLOCK",
+      "type": "string",
+      "description": "City block number of the permitted parcel; PARCEL is the parcel number within the block, PARCEL9 the nine-digit CityBlock+Parcel root."
+    },
+    {
+      "name": "COMPLETEDATE",
+      "type": "string",
+      "description": "Date the permitted work was completed/finaled."
+    },
+    {
+      "name": "ESTPROJECTCOST",
+      "type": "string",
+      "description": "Estimated project cost in dollars as declared on the application."
+    },
+    {
+      "name": "FIRSTDATE",
+      "type": "string",
+      "description": "Date the record first appeared in the extract; LASTDATE is its last update (name-based)."
+    },
+    {
+      "name": "GEOCITYBLOCKPART",
+      "type": "string"
+    },
+    {
+      "name": "HANDLE",
+      "type": "string",
+      "description": "Citywide parcel handle the permit is attached to (join key to the parcels collections)."
+    },
+    {
+      "name": "ISSUEDATE",
+      "type": "string",
+      "description": "Date the permit was issued."
+    },
+    {
+      "name": "LASTDATE",
+      "type": "string"
+    },
+    {
+      "name": "MAINSTRUCTYPE",
+      "type": "string",
+      "description": "Main structure type code, e.g. 1 One-or-Two Family, 2 Multi Family, 3 Hotel, 19 Industrial, 20 Commercial, 23 Garage (city 'Permit Structure Type' vocabulary); STRUCTYPE1-3 carry additional structure types."
+    },
+    {
+      "name": "NBRHD",
+      "type": "string",
+      "description": "City neighborhood number (city 'Neighborhood' vocabulary); ASRNBRHD is the assessor's neighborhood."
+    },
+    {
+      "name": "NBROFUNITS",
+      "type": "string",
+      "description": "Number of dwelling/occupancy units covered by the permit."
+    },
+    {
+      "name": "NLC",
+      "type": "string"
+    },
+    {
+      "name": "OWNERADDR",
+      "type": "string"
+    },
+    {
+      "name": "OWNERCITY",
+      "type": "string"
+    },
+    {
+      "name": "OWNERCODE",
+      "type": "string",
+      "description": "Taxing-status component of the parcel key (see parcels.OwnerCode decode)."
+    },
+    {
+      "name": "OWNERNAME",
+      "type": "string",
+      "description": "Property owner of record at permit time (OWNERADDR/OWNERCITY/OWNERSTATE/OWNERZIP are the owner's mailing address)."
+    },
+    {
+      "name": "OWNERSTATE",
+      "type": "string"
+    },
+    {
+      "name": "OWNERZIP",
+      "type": "string"
+    },
+    {
+      "name": "PARCEL",
+      "type": "string"
+    },
+    {
+      "name": "PARCEL9",
+      "type": "string"
+    },
+    {
+      "name": "PARITY",
+      "type": "string"
+    },
+    {
+      "name": "POLICEDIST",
+      "type": "string"
+    },
+    {
+      "name": "PRCLERR",
+      "type": "string",
+      "description": "Parcel geocoding match/error code from the city's address-matching system (decode table CdPrclErr in the city's ComCode.mdb, e.g. 1-5 matches to non-LRMS addresses, 9 Outside City)."
+    },
+    {
+      "name": "PRECINCT02",
+      "type": "string"
+    },
+    {
+      "name": "PROJECTTYPE",
+      "type": "string",
+      "description": "Project type code: 1 New Construction, 2 Addition, 3 Alteration, 4 Repair, 5 Replacement, 6 Demolition, 7 Occupancy, 8 Blasting, 9 Other (city 'Permit Project Type' vocabulary)."
+    },
+    {
+      "name": "STDIR",
+      "type": "string"
+    },
+    {
+      "name": "STNAME",
+      "type": "string"
+    },
+    {
+      "name": "STRUCTYPE1",
+      "type": "string"
+    },
+    {
+      "name": "STRUCTYPE2",
+      "type": "string"
+    },
+    {
+      "name": "STRUCTYPE3",
+      "type": "string"
+    },
+    {
+      "name": "STTYPE",
+      "type": "string"
+    },
+    {
+      "name": "TMPCITYBLOCK",
+      "type": "string"
+    },
+    {
+      "name": "TMPPARCEL",
+      "type": "string"
+    },
+    {
+      "name": "UNITNUM",
+      "type": "string"
+    },
+    {
+      "name": "UPDATEGEO",
+      "type": "string",
+      "description": "Date/flag of the last geocoding update for the record (name-based)."
+    },
+    {
+      "name": "WARD00",
+      "type": "string"
+    }
+  ],
+  "assets": {
+    "electrical-permits": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/electrical-permits.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Electrical Permits (Parquet)",
+      "description": "Plain Parquet with no geometry column, as the city publishes this data. AGENTS.md states the join that maps it.",
+      "file:size": 14193702,
+      "file:checksum": "1220941dd19d52d4c1759b94e2e0d52dadb9e01472a09fe4d2a08aa2d18833d56ebe"
+    },
+    "electrical-permits-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/electrical-permits.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Electrical Permits (PMTiles)",
+      "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
+      "file:size": 21965385,
+      "file:checksum": "1220912db07f5988ec826aafb9d91b79fd7cfc0cb2ee84535f78b2475571b5e83c28"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Electrical Permits rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing.",
+      "file:size": 448996,
+      "file:checksum": "12207bdd7b0efc98b02a9540800547f0f3959ac7783f98755766ed2c90e4af5bf9d7"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Electrical permits by year",
+      "description": "Parcels with electrical permits, stepped by permit year (joined to the parcels layer on HANDLE; a parcel appears once per permit).",
+      "file:size": 1439,
+      "file:checksum": "122065ccc8c85ebc4ca375e2e7625a06a4ecaf46445110033c4d2558e577b02356fd"
+    },
+    "styles/style-recent": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/styles/style-recent.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Permits since 2020",
+      "description": "Parcels with activity since 2020 in red against the older record.",
+      "file:size": 1070,
+      "file:checksum": "1220646585249ba98595d35b9ed67a1ec97520fbe58112b8c26b7ea9d51ccab88d65"
+    },
+    "styles/style-solid": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/styles/style-solid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "All permitted parcels",
+      "description": "Every joined parcel in one color, for overlays.",
+      "file:size": 534,
+      "file:checksum": "12204cb9eef2a2e5bff748557e438fcb8715808860473cb4637bc4af609b9be33dd4"
+    },
+    "electrical-permits-joined": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/electrical-permits-joined.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Electrical Permits joined to parcels (GeoParquet)",
+      "description": "The documented join of this table with the parcels collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 295473,
+      "table:columns": [
+        {
+          "name": "HANDLE",
+          "type": "string",
+          "description": "Citywide parcel handle the permit is attached to (join key to the parcels collections)."
+        },
+        {
+          "name": "APPTYPE",
+          "type": "string",
+          "description": "Permit application type code; always 'AE' (Electrical) in this dataset — codes come from the city 'Permit Application Type' vocabulary (AB Building, AD Demolition, AE Electrical, AM Mechanical, AO Occupancy, AP Plumbing, etc.)."
+        },
+        {
+          "name": "APPDESCRIPTION",
+          "type": "string",
+          "description": "Free-text description of the permitted work."
+        },
+        {
+          "name": "PERMIT_YEAR",
+          "type": "int32",
+          "description": "Year parsed from the permit's ISSUEDATE."
+        },
+        {
+          "name": "ESTPROJECTCOST",
+          "type": "double",
+          "description": "Estimated project cost in dollars as declared on the application."
+        },
+        {
+          "name": "geometry",
+          "type": "blob",
+          "description": "Geometry of the joined parcels feature (WGS84)."
+        },
+        {
+          "name": "bbox",
+          "type": "struct(xmin double, ymin double, xmax double, ymax double)",
+          "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+        }
+      ],
+      "file:size": 13999875,
+      "file:checksum": "1220d0d66d1aa5d59c549e7fe392777bb06983e91fa53fee87c62a1cb2d418a33b88"
+    },
+    "source": {
+      "href": "https://www.stlouis-mo.gov/data/upload/data-files/electrical-permits.zip",
+      "type": "application/zip",
+      "title": "Electrical permits (zipped CSV)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 22667522,
+      "file:checksum": "1220c5debafdb054126547fa541bbba4c6c6133757b4d0a76bc46e5749b42e7ad7aa",
+      "description": "The file this collection was built from. Served upstream by www.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "title": "Electrical Permits",
+  "updated": "2026-12-09T12:51:55+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "government",
+          "title": "Government"
+        },
+        {
+          "id": "transportation-infrastructure-and-utilities",
+          "title": "Transportation, Infrastructure, and Utilities"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "building-commissioner",
+          "title": "Building Commissioner"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "asset-building",
+    "asset-parcel",
+    "contractor",
+    "inspections",
+    "permits",
+    "property address",
+    "property owner",
+    "Building Commissioner"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Building Commissioner",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=51"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/electrical-permits/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Housing & Permits"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/README.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=51",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/electrical-permits.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "electrical-permits"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=51",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    }
+  ]
+}

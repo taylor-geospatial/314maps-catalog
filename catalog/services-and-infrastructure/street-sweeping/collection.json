@@ -1,0 +1,289 @@
+{
+  "type": "Collection",
+  "id": "services-and-infrastructure/street-sweeping",
+  "stac_version": "1.1.0",
+  "description": "Street sweeping area schedules from the Streets Division.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Polygon",
+  "geoparquet:feature_count": 84,
+  "table:row_count": 84,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID_1",
+      "type": "int64"
+    },
+    {
+      "name": "OBJECTID",
+      "type": "int32"
+    },
+    {
+      "name": "SHAPE_Leng",
+      "type": "double"
+    },
+    {
+      "name": "Route",
+      "type": "string"
+    },
+    {
+      "name": "Day_Wk",
+      "type": "string"
+    },
+    {
+      "name": "Time_of_Da",
+      "type": "string"
+    },
+    {
+      "name": "Start_Time",
+      "type": "string"
+    },
+    {
+      "name": "End_Time",
+      "type": "string"
+    },
+    {
+      "name": "Day_Abbr",
+      "type": "string"
+    },
+    {
+      "name": "Addl_Notes",
+      "type": "string"
+    },
+    {
+      "name": "Chars",
+      "type": "string"
+    },
+    {
+      "name": "Shape",
+      "type": "binary"
+    },
+    {
+      "name": "Shape.STArea()",
+      "type": "double"
+    },
+    {
+      "name": "Shape.STLength()",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 54921,
+  "portolan:asset_count": 1,
+  "title": "Street Sweeping Schedule",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32056825117571,
+          38.53273588531812,
+          -90.17512646186385,
+          38.774346718795464
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "assets": {
+    "street-sweeping": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/street-sweeping.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 54921,
+      "file:checksum": "122012134753887a1a7fa881d796a4ad284191d30777d2530e5a3ea3c18c2654df72",
+      "roles": [
+        "data"
+      ],
+      "title": "Street Sweeping Schedule (GeoParquet)",
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "street-sweeping-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/street-sweeping.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Street Sweeping Schedule (PMTiles)",
+      "file:size": 202011,
+      "file:checksum": "12204ffc9a29a7021ac6da52738ec4efc73c103303652d22621a4906b58f1d2d9b97",
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/city-renderer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/styles/city-renderer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "City renderer",
+      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
+      "file:size": 1863,
+      "file:checksum": "12208d749788fc263ae9f5d62e867d5049b2aeab5deb2cb0e33c023dbc8b35a49209"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Sweeping schedule",
+      "description": "Street sweeping areas colored by the weekday their monthly schedule starts on (blue Monday through red Friday); each legend entry is the area's full week-of-month schedule.",
+      "file:size": 3810,
+      "file:checksum": "12203a16aef97da61e6cb033ce33ef251ba7627eba412eb24e8e3b17400feb82a556"
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Area boundaries",
+      "description": "Outlines only.",
+      "file:size": 472,
+      "file:checksum": "1220b4d41bacc33b2067559a6b50e11e43d3fb9a99c2f4e002a17589155fb06d8e43"
+    },
+    "styles/style-labeled": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/styles/style-labeled.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Routes labeled",
+      "description": "Areas with route labels.",
+      "file:size": 1062,
+      "file:checksum": "1220eeca29ca4c16cb162d6ffd8759f98e1c701f098be6fbe593547d2796237b2a85"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Street Sweeping Schedule rendered with the default style",
+      "file:size": 374975,
+      "file:checksum": "12204db23260b4b5fe53e99710d192907e3814f31f57d7ef6452c83601ade1a3ea57",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "updated": "2026-08-05T19:58:51+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "transportation-infrastructure-and-utilities",
+          "title": "Transportation, Infrastructure, and Utilities"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "streets--street-division",
+          "title": "Streets - Street Division"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "streets",
+    "sweeping",
+    "Streets - Street Division"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Streets - Street Division",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/STREETS/Street_Sweeping/MapServer"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/street-sweeping/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Services & Infrastructure"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/STREETS/Street_Sweeping/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/street-sweeping.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "street-sweeping"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/STREETS/Street_Sweeping/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    }
+  ]
+}

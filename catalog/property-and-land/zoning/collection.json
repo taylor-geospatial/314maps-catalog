@@ -1,0 +1,280 @@
+{
+  "type": "Collection",
+  "id": "property-and-land/zoning",
+  "stac_version": "1.1.0",
+  "description": "Strategic land use (SLUP),parcel, and zoning data",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 126911,
+  "table:row_count": 126911,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "Shape",
+      "type": "binary"
+    },
+    {
+      "name": "HANDLE",
+      "type": "string",
+      "description": "Citywide parcel handle of the parcel the zoning polygon corresponds to (join key to the parcels collections)."
+    },
+    {
+      "name": "LAYER",
+      "type": "string",
+      "description": "Zoning district letter, per the city's ArcGIS renderer: A Single-Family Residential Dwelling District, B Two-Family Dwelling District, C/D/E Multiple-Family Dwelling Districts, F Neighborhood Commercial District, G Local Commercial and Office District, H Area Commercial District, I Central Business District, J Industrial District, K Unrestricted District, L Jefferson Memorial District."
+    },
+    {
+      "name": "Shape.STArea()",
+      "type": "double"
+    },
+    {
+      "name": "Shape.STLength()",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:styles": [
+    "styles/default",
+    "styles/city-renderer",
+    "styles/style-boundaries",
+    "styles/style-broad-use"
+  ],
+  "updated": "2026-12-09T09:57:53+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "urban-development-and-planning",
+          "title": "Urban Development and Planning"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "planning-and-urban-design",
+          "title": "Planning and Urban Design"
+        }
+      ]
+    }
+  ],
+  "title": "Zoning",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.3205822022534,
+          38.53308187196831,
+          -90.17536578157505,
+          38.77436290172529
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "City of St. Louis — Planning and Urban Design",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=78"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "zoning": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/zoning.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Zoning (GeoParquet)",
+      "file:size": 16974552,
+      "file:checksum": "122068074a329a407c481e3b4197596cff6fe33da172d819b5d883d57459f6ed4178",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "zoning-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/zoning.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "zoning (vector tiles)",
+      "file:size": 9663203,
+      "file:checksum": "1220ce35368fb8a209acd60267b5c40124f89ffd96b778928b7bcff753e5a0b79e86",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/city-renderer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/styles/city-renderer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "City renderer",
+      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
+      "file:size": 1028,
+      "file:checksum": "12203fa66b388c70c51e77c03d3684a3c89a4ef211db374b367a597f13048d003b1b",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Zoning districts",
+      "description": "Parcel-level zoning colored by the twelve district letters, with the city's official district names (from the city's own map renderer) in the legend.",
+      "file:size": 1885,
+      "file:checksum": "122072ea8e07f18f7ce7beab527a8b2ac0ee05c3c68bbc4b091ed94ce586c81d62b5",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "District boundaries",
+      "description": "Zoning outlines only, for overlaying on imagery or the parcel fabric.",
+      "file:size": 513,
+      "file:checksum": "1220aa7e721c23c1af23b08fa893411c55e0def7b04ee479af0bcc74f9755bb29705",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-broad-use": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/styles/style-broad-use.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Residential / commercial / industrial",
+      "description": "Districts grouped into broad uses: residential A-E green, commercial F-H orange, Central Business red, Industrial purple, Unrestricted brown, Jefferson Memorial light blue.",
+      "file:size": 1928,
+      "file:checksum": "1220abe912179f6cef6fa84fcf3647b7b7a27b1ece6b09d7626973ee761ff2b46fee",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/thumbnail.png",
+      "type": "image/png",
+      "title": "Zoning rendered with the default style",
+      "file:size": 464665,
+      "file:checksum": "122027c3c3208b16abd96decdf065bf782b70c937a61d4a00e011b6f67a0e7c7b410",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source-shapefile": {
+      "href": "https://www.stlouis-mo.gov/data/upload/data-files/zoning.zip",
+      "type": "application/zip",
+      "title": "Zoning districts (zipped Shapefile)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 11264726,
+      "file:checksum": "1220d0781e9300a366da799ea15097306c5254a0b0711c1d4a4a799b8e9cc99ba929",
+      "description": "The city's own alternate distribution of this layer. Served upstream by www.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "keywords": [
+    "Planning and Urban Design"
+  ],
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/zoning/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Property & Land"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/zoning.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "zoning"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=78",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=78",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps9.stlouis-mo.gov/arcgis/rest/services/PDA/Zoning/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "type": "Collection",
+  "id": "civic-and-boundaries/municipal-boundaries",
+  "stac_version": "1.1.0",
+  "description": "Municipal boundaries within St. Louis County, Missouri. Polygons tagged `UNINCORPORATED` are the parts of the county that belong to no municipality and are governed directly by the County.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "MultiPolygon",
+  "geoparquet:feature_count": 126,
+  "table:row_count": 126,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int32",
+      "description": "Esri system row identifier. Unique within the layer but not stable across refreshes of the source, so do not use it as a join key between this mirror and a later copy."
+    },
+    {
+      "name": "SQ_MILES",
+      "type": "double",
+      "description": "Area in square miles as published by the county. Computed upstream in the native State Plane CRS, so it is more trustworthy than an area recomputed from the reprojected WGS84 geometry in this file."
+    },
+    {
+      "name": "MUNICIPALITY",
+      "type": "string",
+      "description": "Name of the municipality the feature falls in. Unincorporated county is represented differently per layer; check each collection's own notes before assuming a blank means unknown."
+    },
+    {
+      "name": "MUNI",
+      "type": "string",
+      "description": "Short municipality name or abbreviation used by the county."
+    },
+    {
+      "name": "MUNICODE",
+      "type": "string",
+      "description": "County municipality code, zero-padded to three characters. Derived: `000` marks unincorporated county and is the most common value."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 12,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.3076171,
+    38.7197965,
+    12
+  ],
+  "pmtiles:layers": [
+    "municipal-boundaries"
+  ],
+  "title": "Municipal Boundaries",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.7361761448005,
+          38.38780752558651,
+          -90.11769485575401,
+          38.891753
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County GIS Service Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/2273a9e78bae4b94a2a1e6bf67e375e1_10"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "municipal-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/municipal-boundaries.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Municipal Boundaries — GeoParquet",
+      "description": "126 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. Watch MUNICODE: it is 000 on all 37 unincorporated rows and will fan out a join.",
+      "file:size": 865680,
+      "file:checksum": "1220104c6ef2167e7af9adf7adf009549505bea1d46fc5707e2318b0a22edb311ff0",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/README.md",
+      "type": "text/markdown",
+      "title": "Municipal Boundaries — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 5828,
+      "file:checksum": "12200d2b844cdeae1a6f7e246a223131c543145a0be178c2a2300da61885f7de9f88",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "municipal-boundaries-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/municipal-boundaries.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Municipal Boundaries — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `municipal-boundaries`, for use with this collection's styles. 126 polygons; unincorporated county is one of the mapped values, not a gap.",
+      "file:size": 377183,
+      "file:checksum": "122021648fb3dae60abbec8a64285ebb5a66a88362c398b118f229a71ab42903bce5",
+      "roles": [
+        "visual"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Incorporated or unincorporated",
+      "description": "The single most important fact about any point in St. Louis County: whether a municipality governs it. 89 polygons belong to one of the 87 named municipalities; 37 are unincorporated and governed directly by the county - and it is the unincorporated areas that the county's own zoning collection covers.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1936,
+      "file:checksum": "12208f58005e1f6f3c1e85f57eeb1d79650edeb8cd28ac83bee0835c4880de0a304f"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/municipal-boundaries.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Municipal Boundaries — thumbnail",
+      "description": "Preview of municipal boundaries rendered with this collection's default style at full extent.",
+      "file:size": 75237,
+      "file:checksum": "12208f94d581f7f6315a5e67343513e536b94a9dc6dc08f99e9060a1ba95415140b6",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "styles/style-area": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/styles/style-area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Municipal area",
+      "description": "Incorporated area in square miles, in quartile steps measured over the 89 incorporated polygons: under 0.35, to 1.0, to 4.35, to 9.4, and above. The largest is 67 sq mi, the smallest a rounding error - the fragmentation that drives most governance debate in the county.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1604,
+      "file:checksum": "12201358e0ced8b0aa49d383976d6a8a7989c95fadb8f7fdf29822d5ae97c3fa357c"
+    },
+    "styles/style-municipality": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/styles/style-municipality.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Municipality",
+      "description": "Each of the 87 municipalities in its own colour, repeating so neighbours differ. A county of this many small cities is the point: several are under a third of a square mile. Labels name them from zoom 10.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1932,
+      "file:checksum": "12200cb78a7ab11e7ae6876c8206701263e5822d5c31680b0ee58704099ed2ac2646"
+    },
+    "styles/style-reference": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/styles/style-reference.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Outline reference",
+      "description": "Boundaries as hairlines over a transparent fill, for laying under another collection without hiding it.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1428,
+      "file:checksum": "12205298fbaa48b3d2299a0f64e03181cde2ca0b44f6cc33609fe66b9f089cdc7bae"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/municipal-boundaries/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Civic & Boundaries"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/2273a9e78bae4b94a2a1e6bf67e375e1_10",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/municipal-boundaries.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "municipal-boundaries"
+      ]
+    }
+  ]
+}

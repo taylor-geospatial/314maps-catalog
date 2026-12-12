@@ -1,0 +1,273 @@
+{
+  "type": "Collection",
+  "id": "people-and-equity/holc-redlining",
+  "stac_version": "1.1.0",
+  "description": "The 1930s Home Owners' Loan Corporation (HOLC) \"residential security\" grades for St. Louis, from the University of Richmond's Mapping Inequality project, which says of the source maps: \"These maps, created in the 1930s, were used to grade the 'security' of real estate investments, leading to the practice known as redlining.\" Each polygon carries its grade — A (\"Best\"), B (\"Still Desirable\"), C (\"Definitely Declining\"), D (\"Hazardous\") — along with the neighborhood label from the original map sheet and the map's own fill color. Areas graded D were systematically denied mortgage capital, and the D-grade footprint remains one of the strongest predictors of present-day disinvestment; joining these 127 polygons against this catalog's parcel, vacancy, LRA land-bank and ACS income data shows that persistence directly.\n\nUnlike the city's own datasets in this catalog, this is **not** City of St. Louis data: it is historical scholarship published by Mapping Inequality (Digital Scholarship Lab, University of Richmond), extracted for St. Louis from the project's national dataset as mirrored on Source Cooperative, and licensed CC BY-NC-SA 4.0 — the one collection in this catalog with a non-commercial license. Citation: Robert K. Nelson, LaDale Winling, et al., \"Mapping Inequality,\" American Panorama, https://dsl.richmond.edu/panorama/redlining/.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "MultiPolygon",
+  "geoparquet:feature_count": 127,
+  "table:row_count": 127,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "area_id",
+      "type": "int32",
+      "description": "Mapping Inequality's id for the graded area."
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "City name as recorded by Mapping Inequality ('St. Louis')."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "description": "Two-letter state abbreviation ('MO')."
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "description": "HOLC grade letter, duplicating `grade` per the source data dictionary."
+    },
+    {
+      "name": "grade",
+      "type": "string",
+      "description": "HOLC residential security grade: A (\"Best\"), B (\"Still Desirable\"), C (\"Definitely Declining\"), D (\"Hazardous\" — the redlined areas)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Area label from the original 1930s map sheet (e.g. 'D4')."
+    },
+    {
+      "name": "residential",
+      "type": "bool",
+      "description": "Classified as a residential area on the original map."
+    },
+    {
+      "name": "commercial",
+      "type": "bool",
+      "description": "Classified as a commercial area on the original map."
+    },
+    {
+      "name": "industrial",
+      "type": "bool",
+      "description": "Classified as an industrial area on the original map."
+    },
+    {
+      "name": "fill",
+      "type": "string",
+      "description": "Hex fill color associated with the grade on the original map."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 638892,
+  "portolan:asset_count": 5,
+  "portolan:styles": [
+    "styles/default"
+  ],
+  "updated": "2026-08-14T12:21:16+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "demographics",
+          "title": "Demographics"
+        }
+      ]
+    },
+    {
+      "scheme": "https://dsl.richmond.edu/panorama/redlining/",
+      "concepts": [
+        {
+          "id": "mapping-inequality",
+          "title": "Mapping Inequality"
+        }
+      ]
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 12,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.3076171,
+    38.6511901,
+    12
+  ],
+  "pmtiles:layers": [
+    "holc-redlining"
+  ],
+  "title": "HOLC Redlining Grades (1930s)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.39063,
+          38.51965,
+          -90.17965,
+          38.75724
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1930-01-01T00:00:00Z",
+          "1939-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "keywords": [
+    "redlining",
+    "HOLC",
+    "Mapping Inequality",
+    "history",
+    "equity"
+  ],
+  "providers": [
+    {
+      "name": "Mapping Inequality, Digital Scholarship Lab, University of Richmond",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://dsl.richmond.edu/panorama/redlining/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "holc-redlining": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/holc-redlining.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "HOLC Redlining Grades (1930s) (GeoParquet)",
+      "file:size": 41496,
+      "file:checksum": "12206b4d44de1925d428291e409291a8832c0fac6f06eb12e4fb59bd4d6db5cf7902",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "holc-redlining-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/holc-redlining.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "holc-redlining (vector tiles)",
+      "file:size": 87639,
+      "file:checksum": "122037c96fbf6e1e0785a0f923f4ff7914eb0225e30b409d02cc3d1e13c453673cb0",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "HOLC grade (1930s)",
+      "description": "The 1930s Home Owners' Loan Corporation security grades in the original map's own colors: A \"Best\" (green), B \"Still Desirable\" (blue), C \"Definitely Declining\" (yellow), D \"Hazardous\" (red) — the redlined areas. One ungraded polygon renders gray.",
+      "file:size": 2307,
+      "file:checksum": "12205bf0fbe828c9c25f4737c8b77bac611adbdbf32fc1a6609ce2be8d21305861ab",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/thumbnail.png",
+      "type": "image/png",
+      "title": "HOLC Redlining Grades (1930s) rendered with the default style",
+      "file:size": 502883,
+      "file:checksum": "1220bf8bfd50868daa13f016656c688626704961749e07359164988b440e9f622c35",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/holc-redlining/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "People & Equity"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/holc-redlining.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "holc-redlining"
+      ]
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "type": "text/html",
+      "title": "Mapping Inequality, Digital Scholarship Lab, University of Richmond — data license and terms"
+    },
+    {
+      "rel": "via",
+      "href": "https://dsl.richmond.edu/panorama/redlining/",
+      "type": "text/html",
+      "title": "Mapping Inequality documentation"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.source.coop/cboettig/mappinginequality/mappinginequality.parquet",
+      "type": "text/html",
+      "title": "Mapping Inequality source data"
+    }
+  ]
+}

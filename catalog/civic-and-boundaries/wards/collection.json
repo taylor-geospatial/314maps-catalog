@@ -1,0 +1,1268 @@
+{
+  "type": "Collection",
+  "id": "civic-and-boundaries/wards",
+  "stac_version": "1.1.0",
+  "description": "Boundaries of City of St. Louis wards",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Polygon",
+  "geoparquet:feature_count": 14,
+  "table:row_count": 14,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "fid",
+      "type": "int64"
+    },
+    {
+      "name": "id",
+      "type": "int32"
+    },
+    {
+      "name": "stlouis_gi",
+      "type": "double"
+    },
+    {
+      "name": "district",
+      "type": "string"
+    },
+    {
+      "name": "members",
+      "type": "double"
+    },
+    {
+      "name": "locked",
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "name": "population",
+      "type": "int32"
+    },
+    {
+      "name": "white",
+      "type": "int32"
+    },
+    {
+      "name": "black",
+      "type": "int32"
+    },
+    {
+      "name": "amindian",
+      "type": "int32"
+    },
+    {
+      "name": "asian",
+      "type": "int32"
+    },
+    {
+      "name": "hawaiian",
+      "type": "int32"
+    },
+    {
+      "name": "hispanic_o",
+      "type": "int32"
+    },
+    {
+      "name": "not_hispan",
+      "type": "int32"
+    },
+    {
+      "name": "other",
+      "type": "int32"
+    },
+    {
+      "name": "f18_pop",
+      "type": "int32"
+    },
+    {
+      "name": "f18_wht",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blk",
+      "type": "int32"
+    },
+    {
+      "name": "f18_ind",
+      "type": "int32"
+    },
+    {
+      "name": "f18_asn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_hwn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_oth",
+      "type": "int32"
+    },
+    {
+      "name": "nh18_pop",
+      "type": "int32"
+    },
+    {
+      "name": "nh18_wht",
+      "type": "int32"
+    },
+    {
+      "name": "nh18_blk",
+      "type": "int32"
+    },
+    {
+      "name": "nh18_ind",
+      "type": "int32"
+    },
+    {
+      "name": "nh18_asn",
+      "type": "int32"
+    },
+    {
+      "name": "nh18_hwn",
+      "type": "int32"
+    },
+    {
+      "name": "nh18_oth",
+      "type": "int32"
+    },
+    {
+      "name": "whtblk",
+      "type": "int32"
+    },
+    {
+      "name": "whtind",
+      "type": "int32"
+    },
+    {
+      "name": "whtasn",
+      "type": "int32"
+    },
+    {
+      "name": "whthwn",
+      "type": "int32"
+    },
+    {
+      "name": "whtoth",
+      "type": "int32"
+    },
+    {
+      "name": "blkind",
+      "type": "int32"
+    },
+    {
+      "name": "blkasn",
+      "type": "int32"
+    },
+    {
+      "name": "blkhwn",
+      "type": "int32"
+    },
+    {
+      "name": "blkoth",
+      "type": "int32"
+    },
+    {
+      "name": "indasn",
+      "type": "int32"
+    },
+    {
+      "name": "indhwn",
+      "type": "int32"
+    },
+    {
+      "name": "indoth",
+      "type": "int32"
+    },
+    {
+      "name": "asnhwn",
+      "type": "int32"
+    },
+    {
+      "name": "asnoth",
+      "type": "int32"
+    },
+    {
+      "name": "hwnoth",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkind",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkasn",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkhwn",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkoth",
+      "type": "int32"
+    },
+    {
+      "name": "whtindasn",
+      "type": "int32"
+    },
+    {
+      "name": "whtindhwn",
+      "type": "int32"
+    },
+    {
+      "name": "whtindoth",
+      "type": "int32"
+    },
+    {
+      "name": "whtasnhwn",
+      "type": "int32"
+    },
+    {
+      "name": "whtasnoth",
+      "type": "int32"
+    },
+    {
+      "name": "whthwnoth",
+      "type": "int32"
+    },
+    {
+      "name": "blkindasn",
+      "type": "int32"
+    },
+    {
+      "name": "blkindhwn",
+      "type": "int32"
+    },
+    {
+      "name": "blkindoth",
+      "type": "int32"
+    },
+    {
+      "name": "blkasnhwn",
+      "type": "int32"
+    },
+    {
+      "name": "blkasnoth",
+      "type": "int32"
+    },
+    {
+      "name": "blkhwnoth",
+      "type": "int32"
+    },
+    {
+      "name": "indasnhwn",
+      "type": "int32"
+    },
+    {
+      "name": "indasnoth",
+      "type": "int32"
+    },
+    {
+      "name": "indhwnoth",
+      "type": "int32"
+    },
+    {
+      "name": "asnhwnoth",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkinda",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkindh",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkindo",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkasnh",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkasno",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkhwno",
+      "type": "int32"
+    },
+    {
+      "name": "whtindasnh",
+      "type": "int32"
+    },
+    {
+      "name": "whtindasno",
+      "type": "int32"
+    },
+    {
+      "name": "whtindhwno",
+      "type": "int32"
+    },
+    {
+      "name": "whtasnhwno",
+      "type": "int32"
+    },
+    {
+      "name": "blkindasnh",
+      "type": "int32"
+    },
+    {
+      "name": "blkindasno",
+      "type": "int32"
+    },
+    {
+      "name": "blkindhwno",
+      "type": "int32"
+    },
+    {
+      "name": "blkasnhwno",
+      "type": "int32"
+    },
+    {
+      "name": "indasnhwno",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkind1",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkind2",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkind3",
+      "type": "int32"
+    },
+    {
+      "name": "whtblkasn1",
+      "type": "int32"
+    },
+    {
+      "name": "whtindasn1",
+      "type": "int32"
+    },
+    {
+      "name": "blkindasn1",
+      "type": "int32"
+    },
+    {
+      "name": "all_races",
+      "type": "int32"
+    },
+    {
+      "name": "nh_asn",
+      "type": "int32"
+    },
+    {
+      "name": "ap_wht",
+      "type": "int32"
+    },
+    {
+      "name": "np_wht",
+      "type": "int32"
+    },
+    {
+      "name": "ap_blk",
+      "type": "int32"
+    },
+    {
+      "name": "np_blk",
+      "type": "int32"
+    },
+    {
+      "name": "ap_ind",
+      "type": "int32"
+    },
+    {
+      "name": "np_ind",
+      "type": "int32"
+    },
+    {
+      "name": "ap_asn",
+      "type": "int32"
+    },
+    {
+      "name": "np_asn",
+      "type": "int32"
+    },
+    {
+      "name": "ap_hwn",
+      "type": "int32"
+    },
+    {
+      "name": "np_hwn",
+      "type": "int32"
+    },
+    {
+      "name": "ap_oth",
+      "type": "int32"
+    },
+    {
+      "name": "np_oth",
+      "type": "int32"
+    },
+    {
+      "name": "f1_race",
+      "type": "int32"
+    },
+    {
+      "name": "f2_races",
+      "type": "int32"
+    },
+    {
+      "name": "f2_races1",
+      "type": "int32"
+    },
+    {
+      "name": "f3_races",
+      "type": "int32"
+    },
+    {
+      "name": "f4_races",
+      "type": "int32"
+    },
+    {
+      "name": "f5_races",
+      "type": "int32"
+    },
+    {
+      "name": "omb_othmr",
+      "type": "int32"
+    },
+    {
+      "name": "nh_wht",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blk",
+      "type": "int32"
+    },
+    {
+      "name": "nh_ind",
+      "type": "int32"
+    },
+    {
+      "name": "nh_hwn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_oth",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblk",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtind",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtasn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whthwn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtoth",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkind",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkasn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkhwn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkoth",
+      "type": "int32"
+    },
+    {
+      "name": "nh_indasn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_indhwn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_indoth",
+      "type": "int32"
+    },
+    {
+      "name": "nh_asnhwn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_asnoth",
+      "type": "int32"
+    },
+    {
+      "name": "nh_hwnoth",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblki",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblka",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblkh",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblko",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtinda",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtindh",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtindo",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtasnh",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtasno",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whthwno",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkinda",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkindh",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkindo",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkasnh",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkasno",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkhwno",
+      "type": "int32"
+    },
+    {
+      "name": "nh_indasnh",
+      "type": "int32"
+    },
+    {
+      "name": "nh_indasno",
+      "type": "int32"
+    },
+    {
+      "name": "nh_indhwno",
+      "type": "int32"
+    },
+    {
+      "name": "nh_asnhwno",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblk1",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblk2",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblk3",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblk4",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblk5",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblk6",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtind1",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtind2",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtind3",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtasn1",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkind1",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkind2",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkind3",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkasn1",
+      "type": "int32"
+    },
+    {
+      "name": "nh_indasn1",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblk7",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblk8",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtblk9",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtbl10",
+      "type": "int32"
+    },
+    {
+      "name": "nh_whtind4",
+      "type": "int32"
+    },
+    {
+      "name": "nh_blkind4",
+      "type": "int32"
+    },
+    {
+      "name": "nh_all_rac",
+      "type": "int32"
+    },
+    {
+      "name": "nh_ap_wht",
+      "type": "int32"
+    },
+    {
+      "name": "nh_np_wht",
+      "type": "int32"
+    },
+    {
+      "name": "nh_ap_blk",
+      "type": "int32"
+    },
+    {
+      "name": "nh_np_blk",
+      "type": "int32"
+    },
+    {
+      "name": "nh_ap_ind",
+      "type": "int32"
+    },
+    {
+      "name": "nh_np_ind",
+      "type": "int32"
+    },
+    {
+      "name": "nh_ap_asn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_np_asn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_ap_hwn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_np_hwn",
+      "type": "int32"
+    },
+    {
+      "name": "nh_ap_oth",
+      "type": "int32"
+    },
+    {
+      "name": "nh_np_oth",
+      "type": "int32"
+    },
+    {
+      "name": "nh_1_race",
+      "type": "int32"
+    },
+    {
+      "name": "nh_2_races",
+      "type": "int32"
+    },
+    {
+      "name": "nh_2_race1",
+      "type": "int32"
+    },
+    {
+      "name": "nh_3_races",
+      "type": "int32"
+    },
+    {
+      "name": "nh_4_races",
+      "type": "int32"
+    },
+    {
+      "name": "nh_5_races",
+      "type": "int32"
+    },
+    {
+      "name": "nh_omb_oth",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtblk",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtind",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtasn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whthwn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtoth",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkind",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkasn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkhwn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkoth",
+      "type": "int32"
+    },
+    {
+      "name": "f18_indasn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_indhwn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_indoth",
+      "type": "int32"
+    },
+    {
+      "name": "f18_asnhwn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_asnoth",
+      "type": "int32"
+    },
+    {
+      "name": "f18_hwnoth",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtbl1",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtbl2",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtbl3",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtbl4",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtin1",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtin2",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtin3",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtas1",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtas2",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whthw1",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkin1",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkin2",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkin3",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkas1",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkas2",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkhw1",
+      "type": "int32"
+    },
+    {
+      "name": "f18_indas1",
+      "type": "int32"
+    },
+    {
+      "name": "f18_indas2",
+      "type": "int32"
+    },
+    {
+      "name": "f18_indhw1",
+      "type": "int32"
+    },
+    {
+      "name": "f18_asnhw1",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtbl5",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtbl6",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtbl7",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtbl8",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtbl9",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtb10",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtin4",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtin5",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtin6",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtas3",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkin4",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkin5",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkin6",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkas3",
+      "type": "int32"
+    },
+    {
+      "name": "f18_indas3",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtb11",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtb12",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtb13",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtb14",
+      "type": "int32"
+    },
+    {
+      "name": "f18_whtin7",
+      "type": "int32"
+    },
+    {
+      "name": "f18_blkin7",
+      "type": "int32"
+    },
+    {
+      "name": "f18_all_ra",
+      "type": "int32"
+    },
+    {
+      "name": "f18_ap_wht",
+      "type": "int32"
+    },
+    {
+      "name": "f18_np_wht",
+      "type": "int32"
+    },
+    {
+      "name": "f18_np_asn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_np_blk",
+      "type": "int32"
+    },
+    {
+      "name": "f18_np_ind",
+      "type": "int32"
+    },
+    {
+      "name": "f18_ap_blk",
+      "type": "int32"
+    },
+    {
+      "name": "f18_ap_ind",
+      "type": "int32"
+    },
+    {
+      "name": "f18_ap_asn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_ap_hwn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_np_hwn",
+      "type": "int32"
+    },
+    {
+      "name": "f18_ap_oth",
+      "type": "int32"
+    },
+    {
+      "name": "SHAPE__Length",
+      "type": "double"
+    },
+    {
+      "name": "SHAPE__Area",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:styles": [
+    "styles/default",
+    "styles/city-renderer"
+  ],
+  "updated": "2026-08-05T04:38:54+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "government",
+          "title": "Government"
+        },
+        {
+          "id": "urban-development-and-planning",
+          "title": "Urban Development and Planning"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "planning-and-urban-design",
+          "title": "Planning and Urban Design"
+        }
+      ]
+    }
+  ],
+  "title": "Ward Boundaries (2020)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32051499970312,
+          38.53201199995981,
+          -90.16627099969693,
+          38.774368000291375
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "City of St. Louis — Planning and Urban Design",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=131"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "wards": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/wards.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Ward Boundaries (2020) (GeoParquet)",
+      "file:size": 165834,
+      "file:checksum": "1220489c01b0c08e7e43a7e9d2009145dc058cfbac78c644ccf8690d9f05ce5fa066",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "wards-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/wards.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "wards (vector tiles)",
+      "file:size": 494548,
+      "file:checksum": "1220c1ec8fb0b009876b160916f41eba0eeb187ea6e0c5437e07e7a50e6e3e27f05f",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Wards (2020)",
+      "description": "The fourteen wards from 2020 redistricting in bold saturated colors with heavy dark borders, labeled — deliberately weightier than the pastel precinct map.",
+      "file:size": 2824,
+      "file:checksum": "12208fa26bfc03e4d3d7235b83cefc7dc87092c2c752fc259340585d8251dd7be328",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Ward boundaries",
+      "description": "Outlines only.",
+      "file:size": 452,
+      "file:checksum": "12207f5d8a7a1cd5034874840d4db88d960b0477f8e6830a2555d4b14fd5809a923d",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-subtle": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/styles/style-subtle.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Subtle wards",
+      "description": "Light tint for use under other data.",
+      "file:size": 709,
+      "file:checksum": "122039df8a1c4dadd197c7f1b65cfb93ea814f06cb1402cb43f90d95b4c933511189",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/thumbnail.png",
+      "type": "image/png",
+      "title": "Ward Boundaries (2020) rendered with the default style",
+      "file:size": 334526,
+      "file:checksum": "12205e421b449b9dce4a57473206f4b80281e5ba31ae6e63dfaa54cefe1eebc10c3e",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source": {
+      "href": "https://static.stlouis-mo.gov/open-data/planning/wards/wards_2020.zip",
+      "type": "application/zip",
+      "title": "Ward boundaries 2020 (zipped Shapefile)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 79830,
+      "file:checksum": "1220d5ef9b5625aa42b1159cc1a4f9fca6ceb54d0f04dda70b3ad51c36d8b1e1478e",
+      "description": "The file this collection was built from. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "keywords": [
+    "Planning and Urban Design"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/wards/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Civic & Boundaries"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/wards.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "wards"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=131",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=131",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    }
+  ]
+}

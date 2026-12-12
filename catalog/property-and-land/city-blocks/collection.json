@@ -1,0 +1,437 @@
+{
+  "type": "Collection",
+  "id": "property-and-land/city-blocks",
+  "stac_version": "1.1.0",
+  "description": "Information about city blocks. A city block, residential block, urban block, or simply \"block\" is a central element of urban planning and urban design.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 5857,
+  "table:row_count": 5857,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "Join_Count",
+      "type": "int32"
+    },
+    {
+      "name": "TARGET_FID",
+      "type": "int32"
+    },
+    {
+      "name": "Name",
+      "type": "string"
+    },
+    {
+      "name": "BLOCK_HANDLE",
+      "type": "string",
+      "description": "Handle identifier of the city block (block-level analogue of the parcel HANDLE)."
+    },
+    {
+      "name": "GeoCityBlockPart",
+      "type": "double",
+      "description": "Sub-part designator when a GIS city block is split into parts."
+    },
+    {
+      "name": "WARD10",
+      "type": "int16"
+    },
+    {
+      "name": "PRECINCT10",
+      "type": "int16"
+    },
+    {
+      "name": "INSPAREA10",
+      "type": "int16"
+    },
+    {
+      "name": "Ward00",
+      "type": "int16"
+    },
+    {
+      "name": "PRECINCT02",
+      "type": "int16"
+    },
+    {
+      "name": "PRECINCT04",
+      "type": "int16"
+    },
+    {
+      "name": "NBRHD",
+      "type": "int16",
+      "description": "City neighborhood number (city 'Neighborhood' vocabulary); WARD10/Ward20/Ward00/Ward90 and the PRECINCT*/CensTract*/CensBlock* columns are the block's assignments in each redistricting/census cycle."
+    },
+    {
+      "name": "CDADIST",
+      "type": "int16"
+    },
+    {
+      "name": "CDASUBDIST",
+      "type": "int16"
+    },
+    {
+      "name": "POLICEDIST",
+      "type": "int16",
+      "description": "SLMPD police district containing the block."
+    },
+    {
+      "name": "CensTract10",
+      "type": "double"
+    },
+    {
+      "name": "CensBlock10",
+      "type": "int16"
+    },
+    {
+      "name": "CensBlock00",
+      "type": "double"
+    },
+    {
+      "name": "Ward90",
+      "type": "int16"
+    },
+    {
+      "name": "Precinct90",
+      "type": "int16"
+    },
+    {
+      "name": "CensBlock90",
+      "type": "double"
+    },
+    {
+      "name": "HouseConsDist",
+      "type": "int16",
+      "description": "Housing Conservation District the block falls in (city 'Housing Conservation District' vocabulary)."
+    },
+    {
+      "name": "ASRNBRHD",
+      "type": "int16"
+    },
+    {
+      "name": "EntZone",
+      "type": "int16"
+    },
+    {
+      "name": "IMPACTAREA",
+      "type": "int16"
+    },
+    {
+      "name": "CTDArea",
+      "type": "int16"
+    },
+    {
+      "name": "OnFloodBlock",
+      "type": "int16",
+      "description": "Flag that the block touches a floodplain."
+    },
+    {
+      "name": "SpecBusDist3",
+      "type": "int16"
+    },
+    {
+      "name": "Ward20",
+      "type": "int16"
+    },
+    {
+      "name": "Precinct20",
+      "type": "int16"
+    },
+    {
+      "name": "InspArea20",
+      "type": "int16"
+    },
+    {
+      "name": "CensTract20",
+      "type": "int16"
+    },
+    {
+      "name": "CensBlock20",
+      "type": "int16"
+    },
+    {
+      "name": "MaintZoneWC",
+      "type": "int16"
+    },
+    {
+      "name": "TransDevDist",
+      "type": "int16"
+    },
+    {
+      "name": "Shape",
+      "type": "binary"
+    },
+    {
+      "name": "Shape_Length",
+      "type": "double"
+    },
+    {
+      "name": "Shape_Area",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:styles": [
+    "styles/default",
+    "styles/city-renderer"
+  ],
+  "updated": "2026-08-05T01:04:57+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "urban-development-and-planning",
+          "title": "Urban Development and Planning"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "assessor-s-office",
+          "title": "Assessor's Office"
+        }
+      ]
+    }
+  ],
+  "title": "City Blocks",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32058220569718,
+          38.53358364730386,
+          -90.1753971881761,
+          38.774362902635474
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "city blocks",
+    "Assessor's Office"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Assessor's Office",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=12"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "city-blocks": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/city-blocks.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "City Blocks (GeoParquet)",
+      "file:size": 7245370,
+      "file:checksum": "122047a49613e19fc9c16949ea77eda2843ac94fa715c7618fd1dd42742fdbc8af74",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "city-blocks-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/city-blocks.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "city-blocks (vector tiles)",
+      "file:size": 2376494,
+      "file:checksum": "122036a2ad24993db07dd6b3d64c3f58e5092e5e71f9fd68be66a0a179370a1d6613",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "City blocks",
+      "description": "Every numbered block as a readable unit: semi-transparent city-blue fill, white borders, and the block number labeled at high zoom.",
+      "file:size": 1383,
+      "file:checksum": "1220b391f63b012f2bcce877c2261ca6c04e8585b6565e215ce8f363440d3c33da54",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-block-number": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/styles/style-block-number.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Block numbering",
+      "description": "Block numbers in steps — numbering began downtown by the river and grew outward, so the gradient replays the city's expansion.",
+      "file:size": 1425,
+      "file:checksum": "12205bcd2c5f30e0c034ab9bfd26ffe65b4ee6243cc3092060b0085e847e5c967433",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-tint": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/styles/style-tint.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Tinted blocks",
+      "description": "Light fill with block outlines for reference use.",
+      "file:size": 511,
+      "file:checksum": "1220bb0e5e3f62df9ee0e7d27adbdcdd89dd620c6b99153f4edbd12b7c3e5bb05d73",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/thumbnail.png",
+      "type": "image/png",
+      "title": "City Blocks rendered with the default style",
+      "file:size": 410927,
+      "file:checksum": "12202499d034dca64175c0558bfddb1b77bc4cad9303bbd4159e511b352abd5d971a",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "styles/style-by-census-tract": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/styles/style-by-census-tract.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Blocks by census tract (2010)",
+      "description": "Blocks tinted by 2010 census tract (CensTract10, repeating colors), labeled with the block number.",
+      "file:size": 2109,
+      "file:checksum": "1220f78c4c113703050df2f6183bd042229623ce46720cc6a12928aa78bf587d4116",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-by-precinct": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/styles/style-by-precinct.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Blocks by precinct (2010)",
+      "description": "Blocks tinted by 2010 precinct (PRECINCT10, repeating colors), labeled with the block number.",
+      "file:size": 1966,
+      "file:checksum": "1220f90efd1b29db7849437f857dff3ed9b89b06162f776b3f99ccf4d70bbb962e1e",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-by-ward": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/styles/style-by-ward.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Blocks by ward (2010)",
+      "description": "Blocks tinted by their 2010 ward (WARD10, repeating colors) with block-number labels — see which ward each block sat in.",
+      "file:size": 1920,
+      "file:checksum": "12209819ca16cf986417591a5b591328aa00b89d9c91430dc2860f0a22d598e87444",
+      "roles": [
+        "style"
+      ]
+    },
+    "source-shapefile": {
+      "href": "https://www.stlouis-mo.gov/data/upload/data-files/blocks_shape.zip",
+      "type": "application/zip",
+      "title": "City blocks (zipped Shapefile)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 6389728,
+      "file:checksum": "12207a000a5a910369da5ba8fa30577adeda7436563daf3949b915e4761336a8b407",
+      "description": "The city's own alternate distribution of this layer. Served upstream by www.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/city-blocks/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Property & Land"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/city-blocks.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "city-blocks"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=12",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=12",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/STLOUIS/BOUNDARIES/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

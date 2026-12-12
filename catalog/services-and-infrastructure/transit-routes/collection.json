@@ -1,0 +1,331 @@
+{
+  "type": "Collection",
+  "id": "services-and-infrastructure/transit-routes",
+  "stac_version": "1.1.0",
+  "description": "Metro Transit's bus and MetroLink routes as LineStrings — one per route and direction of travel, drawn from the longest alignment in the feed's `shapes.txt` that the direction's trips actually use. Each line carries the route's own `routes.txt` attributes (short and long name, GTFS `route_type` with the specification's name for it, and the agency's `route_color`/`route_text_color`), the direction's most common headsign, how many distinct shape variants the direction has in the feed, the stop count, the line's length in kilometres, and trip counts for one reference weekday and for the whole feed. 122 route-directions covering 63 route records: 59 MetroBus routes across Missouri and Illinois, plus the MetroLink Blue and Red light-rail lines, which Metro publishes as two route records each — one per schedule period in the feed.\n\nUnlike the city's own datasets in this catalog, this is **not** City of St. Louis data. The producer is the Bi-State Development Agency dba Metro, a bi-state compact agency rather than a city department, and its network reaches from Chesterfield Valley to Shiloh-Scott, Illinois — so this collection deliberately extends far past the city line and nothing in it is clipped to the city boundary. Metro Transit – Saint Louis publishes the feed because it \"seeks to promote the development of transit related applications as way to further serve the riders of our public transportation system\"; the data is offered under the Terms of Use on its developer-resources page, which grant \"non-exclusive, limited and revocable rights to use, reproduce, and redistribute\" it and provide it \"on an 'as is' and 'as available' basis\". These lines are the shape of the published schedule, not a survey of the right-of-way: a GTFS shape is an approximation of the path a vehicle follows, and Metro publishes white (`FFFFFF`) as the route color for every bus route, so its own colors distinguish only the two MetroLink lines.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "LineString",
+  "geoparquet:feature_count": 122,
+  "table:row_count": 122,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "route_id",
+      "type": "string",
+      "description": "GTFS `route_id`: the feed's own identifier for the route record. Metro publishes the MetroLink Blue and Red lines as two route records each, one per schedule period, so `route_id` and not `route_short_name` is the unique key."
+    },
+    {
+      "name": "agency_id",
+      "type": "string",
+      "description": "GTFS `agency_id` from `agency.txt` — 70006, Metro St. Louis, for every route in this feed."
+    },
+    {
+      "name": "route_short_name",
+      "type": "string",
+      "description": "GTFS `route_short_name`: the number or code riders use (`70`, `12X`, `MLB`). Not unique — Metro's Missouri and Illinois route sets both number from 1."
+    },
+    {
+      "name": "route_long_name",
+      "type": "string",
+      "description": "GTFS `route_long_name`: the route's full name, usually the main street or corridor it follows (`Grand`, `Natural Bridge`, `MetroLink Blue Line`)."
+    },
+    {
+      "name": "route_type",
+      "type": "int32",
+      "description": "GTFS `route_type`, the specification's transit-mode code. This feed uses 3 (Bus) and 2 (Rail, for MetroLink)."
+    },
+    {
+      "name": "route_type_name",
+      "type": "string",
+      "description": "Derived: the GTFS specification's own name for `route_type` — `Bus` or `Rail` here."
+    },
+    {
+      "name": "mode",
+      "type": "string",
+      "description": "Derived: `rail` for GTFS `route_type` 0, 1, 2 or 12, `bus` otherwise. The coarse split the default styles colour by."
+    },
+    {
+      "name": "route_color",
+      "type": "string",
+      "description": "GTFS `route_color`: the agency's colour for the route as a six-digit hex string without `#`. Metro publishes `FFFFFF` for every bus route, so this only distinguishes the two MetroLink lines (`333399` blue, `CC0033` red)."
+    },
+    {
+      "name": "route_text_color",
+      "type": "string",
+      "description": "GTFS `route_text_color`: the colour Metro uses for text drawn against `route_color`."
+    },
+    {
+      "name": "route_color_hex",
+      "type": "string",
+      "description": "Derived: `route_color` prefixed with `#`, so a MapLibre style can read it straight as a paint value."
+    },
+    {
+      "name": "direction_id",
+      "type": "int32",
+      "description": "GTFS `direction_id` from `trips.txt`: 0 and 1 are the feed's two directions of travel. The specification gives them no fixed meaning — read `direction_headsign`."
+    },
+    {
+      "name": "direction_headsign",
+      "type": "string",
+      "description": "Derived: the most common `trip_headsign` among this route and direction's trips, i.e. what the destination sign usually reads."
+    },
+    {
+      "name": "shape_id",
+      "type": "string",
+      "description": "GTFS `shape_id` of the alignment published here — the longest of the shapes this route and direction's trips use (see the processing notes)."
+    },
+    {
+      "name": "n_shapes",
+      "type": "int32",
+      "description": "Derived: how many distinct `shape_id`s this route and direction's trips use in the feed. Above 1 means there are short-turn or deviation variants this single line does not show."
+    },
+    {
+      "name": "n_points",
+      "type": "int32",
+      "description": "Derived: vertices in the published shape, from `shapes.txt`."
+    },
+    {
+      "name": "length_km",
+      "type": "double",
+      "description": "Derived: the published line's length in kilometres, measured after transforming to UTM zone 15N (EPSG:26915)."
+    },
+    {
+      "name": "n_stops",
+      "type": "int32",
+      "description": "Derived: distinct stops called at by this route and direction's trips, over the whole feed."
+    },
+    {
+      "name": "weekday_trips",
+      "type": "int32",
+      "description": "Derived: trips scheduled for this route and direction on the reference weekday stated in the collection's processing notes. Zero where the route record belongs to a schedule period that does not cover that date — which is how the two MetroLink route records per line tell themselves apart."
+    },
+    {
+      "name": "trips_total",
+      "type": "int32",
+      "description": "Derived: trips scheduled for this route and direction on any service day in the feed — weekday, Saturday and Sunday patterns added together."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "title": "Metro Transit Routes",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.66385,
+          38.4682,
+          -89.813842,
+          38.82576
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-10T00:00:00Z",
+          "2027-03-14T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "Bi-State Development Agency dba Metro (Metro Transit)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.metrostlouis.org/developer-resources/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "transit-routes": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/transit-routes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 398477,
+      "file:checksum": "1220d6aeda793d518f624599b800730646365e902e161c19f384d62049601ceb53ee",
+      "roles": [
+        "data"
+      ],
+      "title": "Metro Transit Routes (GeoParquet)",
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics. Derived from the agency's GTFS archive — see the processing notes in README.md."
+    },
+    "transit-routes-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/transit-routes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "transit-routes (vector tiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 764966,
+      "file:checksum": "122052d723fb56319cebfd076e73f3c23093b72934703a73d27709914e118ddb237e",
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Routes by mode and frequency",
+      "file:size": 2496,
+      "file:checksum": "12205f237156463bb46b7847eeb00f0ff2b972c2808a4ea9fbba68b39685a06dfd5b",
+      "description": "The whole scheduled network: MetroLink light rail in purple, MetroBus in blue, with line width carrying the number of trips scheduled on a reference weekday. One line per route and direction, so the two directions of a route sit on top of each other where the alignment is shared."
+    },
+    "styles/style-agency-colors": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/styles/style-agency-colors.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Metro's own route colors",
+      "description": "Each route painted with the `route_color` Metro publishes in its GTFS feed, over a dark casing. Metro sets that color to white (FFFFFF) for every one of its 59 bus routes, so the agency's own symbology distinguishes only the MetroLink Blue (333399) and Red (CC0033) lines — the reason this is not the default style.",
+      "file:size": 1088,
+      "file:checksum": "12202f7043cc1c10df80d5c31ea143b3ac7f8ca799f43d0d68f2c1093265919dc81d"
+    },
+    "styles/style-frequency": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/styles/style-frequency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Weekday trips per route",
+      "description": "Trips scheduled on the reference weekday, pale green to dark. The lavender lines are the four route-directions at zero: Metro publishes the MetroLink Blue and Red lines as two route records each, one per schedule period, and only one period covers the reference date.",
+      "file:size": 1453,
+      "file:checksum": "12208c776f8726ff462c90c3fd39931407cc34bc042253caa6acea994c0c37a8d727"
+    },
+    "source": {
+      "href": "https://www.metrostlouis.org/Transit/google_transit.zip",
+      "type": "application/zip",
+      "title": "Metro Transit static GTFS feed (zip of CSVs)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 3703527,
+      "file:checksum": "122059d9bb14916a3e95f0a20ce8c2a3ae513ad5dc830f36ddd48da1aaaf421e0ad9",
+      "description": "The whole feed, not just this collection's slice — the route lines here are derived from shapes.txt joined through trips.txt. The file this collection was built from. Served upstream by www.metrostlouis.org, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "updated": "2026-12-12T12:42:06+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "transportation-infrastructure-and-utilities",
+          "title": "Transportation, Infrastructure, and Utilities"
+        }
+      ]
+    },
+    {
+      "scheme": "https://gtfs.org/",
+      "concepts": [
+        {
+          "id": "gtfs-schedule",
+          "title": "GTFS Schedule"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "GTFS",
+    "transit",
+    "public transportation",
+    "Metro Transit",
+    "MetroBus",
+    "MetroLink",
+    "Bi-State Development Agency"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/transit-routes/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Services & Infrastructure"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.metrostlouis.org/developer-resources/",
+      "title": "Metro Transit developer resources — GTFS Terms of Use",
+      "type": "text/html"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/transit-routes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "transit-routes"
+      ]
+    },
+    {
+      "rel": "describedby",
+      "href": "https://gtfs.org/documentation/schedule/reference/",
+      "type": "text/html",
+      "title": "GTFS Schedule reference — the specification these fields come from"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.metrostlouis.org/developer-resources/",
+      "type": "text/html",
+      "title": "Metro Transit developer resources — where the feed is published"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.metrostlouis.org/Transit/google_transit.zip",
+      "type": "text/html",
+      "title": "Metro Transit static GTFS feed — the archive this collection is derived from"
+    }
+  ]
+}

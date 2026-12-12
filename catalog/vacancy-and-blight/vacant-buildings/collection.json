@@ -1,0 +1,279 @@
+{
+  "type": "Collection",
+  "id": "vacancy-and-blight/vacant-buildings",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "description": "Contains a list of all vacant buildings as maintained by the Building Division inspectors, includes list of violations and invoices",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31800351133143,
+          38.53960863772232,
+          -90.18109218846367,
+          38.72909921502287
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "table:row_count": 9162,
+  "table:columns": [
+    {
+      "name": "ParcelHandle",
+      "type": "string",
+      "description": "Parcel handle for the vacant building — joins to the parcels collection's HANDLE. This is the dictionary key of the source API's response, promoted to a column here."
+    },
+    {
+      "name": "mo",
+      "type": "int64",
+      "description": "Undocumented by the source API (no field description is published); inferred from its range (0–366 in this snapshot) to be a count of months, most plausibly how long the parcel has been on the Building Division's vacant-building list."
+    },
+    {
+      "name": "vmin",
+      "type": "int64",
+      "description": "Undocumented by the source API; inferred from its range (0–37) to be a count of minor violations recorded against the property."
+    },
+    {
+      "name": "vmaj",
+      "type": "int64",
+      "description": "Undocumented by the source API; inferred from its range (0–54) to be a count of major violations recorded against the property."
+    },
+    {
+      "name": "csb",
+      "type": "int64",
+      "description": "Undocumented by the source API; inferred from its range (0–4) to be a count of CSB (Citizens' Service Bureau, the city's 311 service) complaints recorded against the property — not a yes/no flag."
+    },
+    {
+      "name": "unpd",
+      "type": "double",
+      "description": "Undocumented by the source API; inferred from its range ($0–$9,450 in this snapshot) to be the unpaid balance of vacant-building registration fees and/or fines owed on the property, in dollars."
+    }
+  ],
+  "assets": {
+    "vacant-buildings": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/vacant-buildings.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Vacant Buildings (Parquet)",
+      "description": "Plain Parquet with no geometry column, as the city publishes this data. AGENTS.md states the join that maps it.",
+      "file:size": 49985,
+      "file:checksum": "12209d56c9869be5f2f971ad61ffc94cf38e65d47e069e11df097c2bc16366408507"
+    },
+    "vacant-buildings-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/vacant-buildings.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Vacant Buildings (PMTiles)",
+      "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
+      "file:size": 1283307,
+      "file:checksum": "1220b68a1fc72ac81112f550f5d3eb78da910d8edc83f82e314dbb7d4ba729fe959a"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Unpaid fees and fines",
+      "description": "Vacant buildings joined to their parcel, stepped by the unpaid balance the source API records against the property (undocumented field, inferred meaning — see AGENTS.md).",
+      "file:size": 1490,
+      "file:checksum": "12202b6a3ff85eae0358ac2456f42e5d89a319ff55e66c6ae37585f63809f5b2c2ed"
+    },
+    "styles/style-solid": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/styles/style-solid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "All listed parcels",
+      "description": "Every parcel on the Building Division's vacant-buildings list, one color, for overlays.",
+      "file:size": 567,
+      "file:checksum": "12208f5776f683085e4852ba58947d8642cc195f89724f3c36f02eadc418e6fa8295"
+    },
+    "styles/style-violations": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/styles/style-violations.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Major violations",
+      "description": "Stepped by the count of major violations recorded against the property (undocumented field, inferred meaning — see AGENTS.md).",
+      "file:size": 1427,
+      "file:checksum": "1220dbead75d9ab35bb20615fb3227bc2b8b358ced8590fa2c63bb3109d5451f6b88"
+    },
+    "vacant-buildings-joined": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/vacant-buildings-joined.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Vacant Buildings joined to parcels (GeoParquet)",
+      "description": "The documented join of this table with the parcels collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 9113,
+      "table:columns": [
+        {
+          "name": "HANDLE",
+          "type": "string",
+          "description": "Zero-padded citywide parcel identifier used as the common join key across St. Louis parcel datasets; the portal's field notes describe it as 'a numbering schema originally introduced to aid in the handling of condominiums' and mark it DEPRECATED."
+        },
+        {
+          "name": "mo",
+          "type": "int64",
+          "description": "Undocumented by the source API (no field description is published); inferred from its range (0–366 in this snapshot) to be a count of months, most plausibly how long the parcel has been on the Building Division's vacant-building list."
+        },
+        {
+          "name": "vmin",
+          "type": "int64",
+          "description": "Undocumented by the source API; inferred from its range (0–37) to be a count of minor violations recorded against the property."
+        },
+        {
+          "name": "vmaj",
+          "type": "int64",
+          "description": "Undocumented by the source API; inferred from its range (0–54) to be a count of major violations recorded against the property."
+        },
+        {
+          "name": "csb",
+          "type": "int64",
+          "description": "Undocumented by the source API; inferred from its range (0–4) to be a count of CSB (Citizens' Service Bureau, the city's 311 service) complaints recorded against the property — not a yes/no flag."
+        },
+        {
+          "name": "unpd",
+          "type": "double",
+          "description": "Undocumented by the source API; inferred from its range ($0–$9,450 in this snapshot) to be the unpaid balance of vacant-building registration fees and/or fines owed on the property, in dollars."
+        },
+        {
+          "name": "geometry",
+          "type": "geometry('ogc:crs84')",
+          "description": "Geometry of the joined parcels feature (WGS84)."
+        },
+        {
+          "name": "bbox",
+          "type": "struct(xmin double, ymin double, xmax double, ymax double)",
+          "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+        }
+      ],
+      "file:size": 1285226,
+      "file:checksum": "12207ef1b4e17f6dd27f71eefb1975d1ddaed496fedd1ed3fc75e62218857bc2b0c3"
+    },
+    "source": {
+      "href": "https://www.stlcitypermits.com/API/VacantBuilding/GetVacantBuildingOverview",
+      "type": "application/json",
+      "title": "Vacant buildings — per-parcel overview counts (JSON, live feed; GetAllVacantBuildings, the portal's other listed distribution, timed out on every attempt)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 561195,
+      "file:checksum": "1220b25c971aa68768aa566e00e2ea9f9fdaa494b5cd4353475ed94c7dffff90b043",
+      "description": "The file this collection was built from. Served upstream by www.stlcitypermits.com, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "title": "Vacant Buildings",
+  "updated": "2026-12-12T13:47:30+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "building-commissioner",
+          "title": "Building Commissioner"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "Building Commissioner"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Building Commissioner",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=108"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/vacant-buildings/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Vacancy & Blight"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/README.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=108",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=108",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/vacant-buildings.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "vacant-buildings"
+      ]
+    }
+  ]
+}

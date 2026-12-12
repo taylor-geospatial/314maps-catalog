@@ -1,0 +1,400 @@
+{
+  "type": "Collection",
+  "id": "safety-and-emergency/siren-locations",
+  "stac_version": "1.1.0",
+  "description": "Public emergency siren locations. While these sirens are generally thought of as \"tornado sirens\" they can be used in other circumstances/emergencies.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 58,
+  "table:row_count": 58,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "Shape",
+      "type": "binary"
+    },
+    {
+      "name": "Siren",
+      "type": "int16",
+      "description": "Identifier of the outdoor warning siren (the portal's siren spreadsheet labels this 'Siren Number')."
+    },
+    {
+      "name": "SIREN_LOCATION_ADDRESS",
+      "type": "string",
+      "description": "Address/location of the siren (portal label 'Siren Location/Address')."
+    },
+    {
+      "name": "Property_Comments",
+      "type": "string"
+    },
+    {
+      "name": "PROPERTY_OWNER",
+      "type": "string"
+    },
+    {
+      "name": "FACILITY",
+      "type": "string",
+      "description": "Facility the siren is located at (name-based; this extract is a field-inspection layer richer than the portal spreadsheet)."
+    },
+    {
+      "name": "Solar_Panels_Condition",
+      "type": "string",
+      "description": "Condition of the siren's solar panels; Batteries_Condition and SolarandBatteryNotes are the companion battery fields (name-based inspection fields)."
+    },
+    {
+      "name": "Batteries_Condition",
+      "type": "string"
+    },
+    {
+      "name": "SolarandBatteryNotes",
+      "type": "string"
+    },
+    {
+      "name": "TYPE",
+      "type": "string",
+      "description": "Siren type/model (name-based)."
+    },
+    {
+      "name": "Date_Last_Tested",
+      "type": "timestamp[us]",
+      "description": "Date the siren was last tested; 'Working' records whether it worked (name-based inspection fields)."
+    },
+    {
+      "name": "Working",
+      "type": "string"
+    },
+    {
+      "name": "Numberofcells",
+      "type": "double"
+    },
+    {
+      "name": "Avg_Ambient",
+      "type": "double",
+      "description": "The city's service labels this field 'Average Ambient'."
+    },
+    {
+      "name": "Anyunusualsoundeventsduringtest",
+      "type": "string",
+      "description": "The city's service labels this field 'Unusal Sound Events During Testing'."
+    },
+    {
+      "name": "Birthmarkvisible",
+      "type": "string"
+    },
+    {
+      "name": "PoleMount",
+      "type": "string"
+    },
+    {
+      "name": "PoleHeight",
+      "type": "double",
+      "description": "Height of the siren pole; PoleMount, PoleLean, Polemountedin and PoleConditionNotes describe the pole installation and condition (name-based inspection fields)."
+    },
+    {
+      "name": "Solar",
+      "type": "string"
+    },
+    {
+      "name": "Any_nearby_encroachments_or_cle",
+      "type": "string",
+      "description": "The city's service labels this field 'Nearby Encroachments or Overhead/Vertical Clearance Issues'."
+    },
+    {
+      "name": "MinAmbient",
+      "type": "double",
+      "description": "The city's service labels this field 'Minimum Ambient'."
+    },
+    {
+      "name": "MaxAmbient",
+      "type": "double",
+      "description": "The city's service labels this field 'Maximum Ambient'."
+    },
+    {
+      "name": "PoleConditionNotes",
+      "type": "string"
+    },
+    {
+      "name": "OtherNotes",
+      "type": "string"
+    },
+    {
+      "name": "PoleLean",
+      "type": "string"
+    },
+    {
+      "name": "Polemountedin",
+      "type": "string"
+    },
+    {
+      "name": "Isthepoledirectlyadjacenttotraf",
+      "type": "string",
+      "description": "The city's service labels this field 'Pole Directly Adjacent to Driving Traffic Within 20 feet'."
+    },
+    {
+      "name": "GeneralSurroundings",
+      "type": "string"
+    },
+    {
+      "name": "Isthepolepubliclyaccessibleorbe",
+      "type": "string",
+      "description": "The city's service labels this field 'Pole Publicly Accessible'."
+    },
+    {
+      "name": "Location_Description",
+      "type": "string"
+    },
+    {
+      "name": "Z",
+      "type": "string"
+    },
+    {
+      "name": "Xfield",
+      "type": "double",
+      "description": "The city's service labels this field 'X'."
+    },
+    {
+      "name": "Yfield",
+      "type": "double",
+      "description": "The city's service labels this field 'Y'."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string"
+    },
+    {
+      "name": "CreationDate",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "Creator",
+      "type": "string"
+    },
+    {
+      "name": "EditDate",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "Editor",
+      "type": "string"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 28001,
+  "portolan:asset_count": 1,
+  "updated": "2026-08-05T16:56:25+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "transportation-infrastructure-and-utilities",
+          "title": "Transportation, Infrastructure, and Utilities"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "city-emergency-management-agency",
+          "title": "City Emergency Management Agency"
+        }
+      ]
+    }
+  ],
+  "title": "Siren Locations",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31539648450195,
+          38.54270827851776,
+          -90.18308809668325,
+          38.76487441426991
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "sirens",
+    "gis",
+    "City Emergency Management Agency"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — City Emergency Management Agency",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=132"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "siren-locations": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/siren-locations.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Siren Locations (GeoParquet)",
+      "file:size": 28001,
+      "file:checksum": "1220386411562e9abc3d03148e0fb3bde07da4f66e40f22df482113153d89d2c6a40",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "siren-locations-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/siren-locations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Siren Locations (PMTiles)",
+      "file:size": 300575,
+      "file:checksum": "12209c0f49cea24239e940061edd57cb16facddeb9a2555a0f4ade69f515540f30cc",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Outdoor warning sirens",
+      "description": "The 58 outdoor warning sirens, in alert red.",
+      "file:size": 836,
+      "file:checksum": "1220ba06d0cff0f4649459b2378876d9a5091f2bd92e3a0527a302fd3bcb9b45d7bf",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-ownership": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/styles/style-ownership.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Site ownership",
+      "description": "Sirens on city-owned property (blue) vs. other owners (orange).",
+      "file:size": 1472,
+      "file:checksum": "122005c68a9e379aafa3b66b169968c6b7dbcdc688270405eba295a45a8777e1af2f",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-plain": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/styles/style-plain.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Locations only",
+      "description": "Neutral points for overlays.",
+      "file:size": 782,
+      "file:checksum": "1220b3ef72ccd08016e302c8f2b7c53fe30b75ebdc319404e4667b041d5cad7f610d",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/thumbnail.png",
+      "type": "image/png",
+      "title": "Siren Locations rendered with the default style",
+      "file:size": 192514,
+      "file:checksum": "12205b377fd75e595a2ce76d7f16702969ffff1b29fea43973a172aa14f544584c7b",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/siren-locations/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Safety & Emergency"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=132",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/siren-locations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "siren-locations"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=132",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/BPS/City_of_St__Louis_Firehouses_and_Outdoor_Warning_Sirens1/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

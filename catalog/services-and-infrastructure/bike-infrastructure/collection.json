@@ -1,0 +1,443 @@
+{
+  "type": "Collection",
+  "id": "services-and-infrastructure/bike-infrastructure",
+  "stac_version": "1.1.0",
+  "description": "Bicycle infrastructure from the city's Biking Infrastructure Map service: existing bike facilities by type, the Brickline Greenway and Hodiamont Trail, park paths, multi-use paths, and planned and funded major bike facility projects.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 2387,
+  "table:row_count": 2387,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "Shape",
+      "type": "binary"
+    },
+    {
+      "name": "StreetName",
+      "type": "string"
+    },
+    {
+      "name": "LeftCityCode",
+      "type": "string"
+    },
+    {
+      "name": "BikeFacilityType",
+      "type": "string"
+    },
+    {
+      "name": "GlobalID",
+      "type": "string"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "source_layer",
+      "type": "string"
+    },
+    {
+      "name": "Shape_Leng",
+      "type": "double"
+    },
+    {
+      "name": "Name",
+      "type": "string"
+    },
+    {
+      "name": "Type",
+      "type": "string"
+    },
+    {
+      "name": "StudyArea",
+      "type": "string"
+    },
+    {
+      "name": "Length",
+      "type": "double"
+    },
+    {
+      "name": "Shape.STLength()",
+      "type": "double"
+    },
+    {
+      "name": "OBJECTID_1",
+      "type": "int64"
+    },
+    {
+      "name": "ET_ID",
+      "type": "int32"
+    },
+    {
+      "name": "FROM_",
+      "type": "string"
+    },
+    {
+      "name": "TO_",
+      "type": "string"
+    },
+    {
+      "name": "FAC_TYPE",
+      "type": "string"
+    },
+    {
+      "name": "F_STATU",
+      "type": "string"
+    },
+    {
+      "name": "ON_OFF_ST",
+      "type": "string"
+    },
+    {
+      "name": "Miles",
+      "type": "double"
+    },
+    {
+      "name": "GtwyBkPln",
+      "type": "string"
+    },
+    {
+      "name": "BikeSTL",
+      "type": "string"
+    },
+    {
+      "name": "Project",
+      "type": "string"
+    },
+    {
+      "name": "Initial_Pr",
+      "type": "string"
+    },
+    {
+      "name": "Initial_Yr",
+      "type": "int32"
+    },
+    {
+      "name": "F_Notes",
+      "type": "string"
+    },
+    {
+      "name": "SPEED",
+      "type": "double"
+    },
+    {
+      "name": "FCLASS",
+      "type": "double"
+    },
+    {
+      "name": "JURISDICTI",
+      "type": "string"
+    },
+    {
+      "name": "GBP_REC",
+      "type": "string"
+    },
+    {
+      "name": "COUNTY",
+      "type": "string"
+    },
+    {
+      "name": "AUDIT_YR",
+      "type": "int32"
+    },
+    {
+      "name": "Con_Stripe",
+      "type": "string"
+    },
+    {
+      "name": "Con_Mark",
+      "type": "string"
+    },
+    {
+      "name": "Con_Sign",
+      "type": "string"
+    },
+    {
+      "name": "Con_Pave",
+      "type": "string"
+    },
+    {
+      "name": "Con_Other",
+      "type": "string"
+    },
+    {
+      "name": "Other_Type",
+      "type": "string"
+    },
+    {
+      "name": "Audit_Note",
+      "type": "string"
+    },
+    {
+      "name": "GBP_REC_EX",
+      "type": "string"
+    },
+    {
+      "name": "F_STATUS",
+      "type": "string",
+      "description": "Coded values from the city's service: Plannged = Planned."
+    },
+    {
+      "name": "Initial_Year",
+      "type": "string"
+    },
+    {
+      "name": "ID",
+      "type": "int32"
+    },
+    {
+      "name": "EWG_ID",
+      "type": "string"
+    },
+    {
+      "name": "Detail",
+      "type": "string"
+    },
+    {
+      "name": "ProjSPON",
+      "type": "string"
+    },
+    {
+      "name": "Cost",
+      "type": "int32"
+    },
+    {
+      "name": "EngYEAR",
+      "type": "string"
+    },
+    {
+      "name": "ConsYEAR",
+      "type": "string"
+    },
+    {
+      "name": "EWGfundCAT",
+      "type": "string"
+    },
+    {
+      "name": "Comments",
+      "type": "string"
+    },
+    {
+      "name": "BikeFacMap",
+      "type": "string"
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 436764,
+  "portolan:asset_count": 1,
+  "portolan:styles": [
+    "styles/default",
+    "styles/city-renderer"
+  ],
+  "updated": "2026-08-05T04:46:13+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "transportation-infrastructure-and-utilities",
+          "title": "Transportation, Infrastructure, and Utilities"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "planning-and-urban-design",
+          "title": "Planning and Urban Design"
+        }
+      ]
+    }
+  ],
+  "title": "Bike Infrastructure",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32566218588272,
+          38.53389522980284,
+          -90.13553780482623,
+          38.77066922575684
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "bike",
+    "gis",
+    "streets",
+    "Planning and Urban Design"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Planning and Urban Design",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/PDA/Biking_Infrastructure_Map/MapServer"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "bike-infrastructure": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/bike-infrastructure.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Bike Infrastructure (GeoParquet)",
+      "file:size": 436764,
+      "file:checksum": "12201e093aea3c1a1fdbf97f9991dcc890b33e7fcaf2b0c23d73c32cb6da871a25f2",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "bike-infrastructure-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/bike-infrastructure.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "bike-infrastructure (vector tiles)",
+      "file:size": 1293714,
+      "file:checksum": "12208472f2d6a30585b4c72cd4b32c13d0e06a3cd78814ca493759dc407bba38e99e",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Bike facilities by type",
+      "description": "Every bike facility colored by the city's own facility types — from separated and buffered lanes (greens) through paint-only shared-lane markings (orange). Protection level reads as green-to-orange.",
+      "file:size": 2033,
+      "file:checksum": "1220ed376ccaf1b3e3c08361973b9fb01c6afa8e2659f3caec9a09ac4be39910dff5",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/thumbnail.png",
+      "type": "image/png",
+      "title": "Bike Infrastructure rendered with the default style",
+      "file:size": 413862,
+      "file:checksum": "1220a200124e2292b59a316f264b13fef1e1ad88cda4d3c81b5645335b1ebc9962e2",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "styles/style-network": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/styles/style-network.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Network layers",
+      "description": "The five source layers: street bike facilities, the Brickline Greenway and Hodiamont Trail, park paths, multi-use paths, and planned/funded major projects.",
+      "file:size": 1672,
+      "file:checksum": "12209a4c0034bb3d285c0a454e113eec5cae91ccc4d6d5e22be296a85e89b05ce121",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-planned": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/styles/style-planned.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Planned projects",
+      "description": "The nine planned and funded major bike facility projects in red over the existing network (light).",
+      "file:size": 1183,
+      "file:checksum": "12200f1f97e5c39103b351fff1c9db62c13a7ded81de91edce733982126938a4a92d",
+      "roles": [
+        "style"
+      ]
+    }
+  },
+  "geoparquet:geometry_types": [
+    "LineString",
+    "MultiLineString"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/bike-infrastructure/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Services & Infrastructure"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/bike-infrastructure.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "bike-infrastructure"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/PDA/Biking_Infrastructure_Map/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/PDA/Biking_Infrastructure_Map/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    }
+  ]
+}

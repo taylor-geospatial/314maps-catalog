@@ -27,41 +27,41 @@
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/schools/collection.json",
       "type": "application/json",
       "title": "City Public Schools"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/leisure-and-culture/parks/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/parks/collection.json",
       "type": "application/json",
       "title": "City Parks"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/historic-districts/collection.json",
       "type": "application/json",
       "title": "Historic Districts"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/historic-landmarks/collection.json",
       "type": "application/json",
       "title": "Historic Landmarks"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/neighborhood-organizations/collection.json",
       "type": "application/json",
       "title": "Neighborhood Organizations"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/county-parks/collection.json",
       "type": "application/json",
       "title": "County Park Boundaries"
     }
   ],
   "portolan:collection_count": 6,
-  "updated": "2026-12-12T13:19:10Z"
+  "updated": "2026-12-12T14:21:30Z"
 }

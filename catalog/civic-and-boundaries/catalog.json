@@ -27,89 +27,89 @@
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/city-boundary/collection.json",
       "type": "application/json",
       "title": "City Boundary"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/neighborhoods/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/neighborhoods/collection.json",
       "type": "application/json",
       "title": "Neighborhood Boundaries"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/wards/collection.json",
       "type": "application/json",
       "title": "Ward Boundaries (2020)"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/wards-2010/collection.json",
       "type": "application/json",
       "title": "Ward Boundaries (2010)"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/zip-codes/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/zip-codes/collection.json",
       "type": "application/json",
       "title": "ZIP Codes"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-precincts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/election-precincts/collection.json",
       "type": "application/json",
       "title": "Election Wards & Precincts"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/election-results-nov-2024/collection.json",
       "type": "application/json",
       "title": "November 2024 Election Results by Precinct"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/polling-places/collection.json",
       "type": "application/json",
       "title": "Polling Centers"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/overture-divisions/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/overture-divisions/collection.json",
       "type": "application/json",
       "title": "Overture Divisions"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/county-boundary/collection.json",
       "type": "application/json",
       "title": "County Boundary"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/municipal-boundaries/collection.json",
       "type": "application/json",
       "title": "Municipal Boundaries"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/council-districts/collection.json",
       "type": "application/json",
       "title": "County Council Districts (2022 Plan)"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/tax-code-boundaries/collection.json",
       "type": "application/json",
       "title": "Tax Code Boundaries"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/stlouis-county-zip-codes/collection.json",
       "type": "application/json",
       "title": "ZIP Codes"
     }
   ],
   "portolan:collection_count": 14,
-  "updated": "2026-12-12T13:19:10Z"
+  "updated": "2026-12-12T14:21:30Z"
 }

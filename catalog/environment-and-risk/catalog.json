@@ -6,7 +6,7 @@
   ],
   "id": "environment-and-risk",
   "title": "Environment & Risk",
-  "description": "Floodplains and flood control structures, the citywide street tree and Forest Park tree inventories, the Overture land, land cover, land use, and water extracts, and FEMA flood hazard areas for St. Louis County.",
+  "description": "Floodplains, flood control structures and MSD combined sewer overflow areas, the citywide street tree and Forest Park tree inventories, the Overture land, land cover, land use, and water extracts, and FEMA flood hazard areas for St. Louis County.",
   "links": [
     {
       "rel": "self",
@@ -27,55 +27,61 @@
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/floodplain/collection.json",
       "type": "application/json",
       "title": "Floodplain"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/flood-controls/collection.json",
       "type": "application/json",
       "title": "Flood Controls"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/msd-cso-areas/collection.json",
+      "type": "application/json",
+      "title": "MSD Combined Sewer Overflow Areas"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/city-trees/collection.json",
       "type": "application/json",
       "title": "City Trees (Planting Sites)"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/forest-park-trees/collection.json",
       "type": "application/json",
       "title": "Forest Park Trees"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-land/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/overture-land/collection.json",
       "type": "application/json",
       "title": "Overture Land"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-land-cover/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/overture-land-cover/collection.json",
       "type": "application/json",
       "title": "Overture Land Cover"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-land-use/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/overture-land-use/collection.json",
       "type": "application/json",
       "title": "Overture Land Use"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/overture-water/collection.json",
       "type": "application/json",
       "title": "Overture Water"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/stlouis-county-flood-hazard/collection.json",
       "type": "application/json",
       "title": "FEMA Flood Hazard Areas"
     },
@@ -104,6 +110,6 @@
       "title": "FEMA Disaster Declarations"
     }
   ],
-  "portolan:collection_count": 13,
-  "updated": "2026-12-12T13:19:10Z"
+  "portolan:collection_count": 14,
+  "updated": "2026-12-12T14:21:30Z"
 }

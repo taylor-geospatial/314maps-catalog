@@ -1,0 +1,421 @@
+{
+  "type": "Collection",
+  "id": "environment-and-risk/forest-park-trees",
+  "stac_version": "1.1.0",
+  "description": "Forest Park Trees data",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 15183,
+  "table:row_count": 15183,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "ID",
+      "type": "int32"
+    },
+    {
+      "name": "Status",
+      "type": "string"
+    },
+    {
+      "name": "Use_Class",
+      "type": "int16"
+    },
+    {
+      "name": "Risk_Rating",
+      "type": "string"
+    },
+    {
+      "name": "Site",
+      "type": "string"
+    },
+    {
+      "name": "Common_Names",
+      "type": "string"
+    },
+    {
+      "name": "DBH",
+      "type": "double",
+      "description": "The city's service labels this field 'Size_DBH'."
+    },
+    {
+      "name": "Stems",
+      "type": "int16"
+    },
+    {
+      "name": "Condition",
+      "type": "string",
+      "description": "Coded values from the city's service: N/A = Vacant."
+    },
+    {
+      "name": "Maintenance",
+      "type": "string"
+    },
+    {
+      "name": "Comment",
+      "type": "string"
+    },
+    {
+      "name": "Special",
+      "type": "string"
+    },
+    {
+      "name": "Data_Collected_By",
+      "type": "string"
+    },
+    {
+      "name": "Size_Class",
+      "type": "string"
+    },
+    {
+      "name": "Zone",
+      "type": "int16"
+    },
+    {
+      "name": "Scientific_Name",
+      "type": "string"
+    },
+    {
+      "name": "Cultivar",
+      "type": "string"
+    },
+    {
+      "name": "Second_ID",
+      "type": "string"
+    },
+    {
+      "name": "Notes",
+      "type": "string"
+    },
+    {
+      "name": "Removed_By",
+      "type": "string"
+    },
+    {
+      "name": "Planted_By",
+      "type": "string"
+    },
+    {
+      "name": "Data_Collected_Date",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "Removal_Date",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "Planted_Date",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "Disease_Insect_Tool",
+      "type": "string"
+    },
+    {
+      "name": "Storm_Tool",
+      "type": "string"
+    },
+    {
+      "name": "Picture",
+      "type": "string"
+    },
+    {
+      "name": "GUID",
+      "type": "string"
+    },
+    {
+      "name": "Dedication_Program",
+      "type": "string",
+      "description": "Coded values from the city's service: TRIBUTE = Tree Tribute."
+    },
+    {
+      "name": "Dedicated_Year",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "Dedicated_To",
+      "type": "string"
+    },
+    {
+      "name": "Hardware_Installed",
+      "type": "string",
+      "description": "Coded values from the city's service: SS = Support System; LP = Lighting Protection; LF = Light Fixtures; MI = Multiple Installed; CB = Cable and/or Brace."
+    },
+    {
+      "name": "Occupancy_Rate",
+      "type": "string",
+      "description": "Coded values from the city's service: R = Rare; O = Occasional; F = Frequent; C = Constant."
+    },
+    {
+      "name": "Genus",
+      "type": "string"
+    },
+    {
+      "name": "Family",
+      "type": "string"
+    },
+    {
+      "name": "Subtaxa",
+      "type": "string"
+    },
+    {
+      "name": "Height",
+      "type": "int16"
+    },
+    {
+      "name": "Crown_Spread",
+      "type": "string"
+    },
+    {
+      "name": "FPAC_Zone",
+      "type": "int16"
+    },
+    {
+      "name": "FPF_Zone",
+      "type": "int16"
+    },
+    {
+      "name": "Multi_Stemmed",
+      "type": "int16"
+    },
+    {
+      "name": "Replacement_Eligibility",
+      "type": "int16"
+    },
+    {
+      "name": "Native",
+      "type": "string"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 1450857,
+  "portolan:asset_count": 1,
+  "updated": "2026-12-09T09:57:53+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "leisure-and-culture",
+          "title": "Leisure and Culture"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "forestry",
+          "title": "Forestry"
+        }
+      ]
+    }
+  ],
+  "title": "Forest Park Trees",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.30421853468577,
+          38.62891548208673,
+          -90.26397297350374,
+          38.64753723811479
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "forest park",
+    "forestry",
+    "trees",
+    "Forestry"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Forestry",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=123"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "forest-park-trees": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/forest-park-trees.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Forest Park Trees (GeoParquet)",
+      "file:size": 1425461,
+      "file:checksum": "1220f092bc91d623c4d869ac763d2ec4c2b55fabe6905cac99a3724cea2450711ac9",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "forest-park-trees-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/forest-park-trees.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Forest Park Trees (PMTiles)",
+      "file:size": 9134735,
+      "file:checksum": "12200933dfaadfe49792ef2a683ba7ef7b73b3884c90d07f2927784950bd6f98a681",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/city-renderer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/styles/city-renderer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "City renderer",
+      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
+      "file:size": 1393,
+      "file:checksum": "1220a4fbaf0efe5c5876ffea6128e7b24bff2e87ee2bc81ba3806c6e4c9e96b6825a",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Forest Park trees",
+      "description": "All 15,450 inventoried trees in Forest Park, sized by zoom.",
+      "file:size": 851,
+      "file:checksum": "1220755bb30cbe4fc16fc14e6a6b1b18da1baba864ac62607a448187d1b5248c8dd6",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-condition": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/styles/style-condition.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Tree condition",
+      "description": "Condition rating from Excellent (dark green) to Dead (red).",
+      "file:size": 1858,
+      "file:checksum": "122021f01285a9abfc415942ab777629a00e48465d51c998323d7dc873d2c19163fc",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-size": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/styles/style-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Trunk diameter",
+      "description": "DBH steps at 6, 15, and 30 inches — the park's veteran canopy in dark green.",
+      "file:size": 1508,
+      "file:checksum": "1220566236035aea6a763e99d485f056deab869cb5b43f103bcea90aa1fafcbe5fc3",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/thumbnail.png",
+      "type": "image/png",
+      "title": "Forest Park Trees rendered with the default style",
+      "file:size": 830057,
+      "file:checksum": "1220e90fe686ca788665d8470cd5b4b9f2a40fa0e9944b6a6b5daffbf52668475d07",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/forest-park-trees/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=123",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/forest-park-trees.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "forest-park-trees"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=123",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/FORESTRY/FOREST_PARK_TREES/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

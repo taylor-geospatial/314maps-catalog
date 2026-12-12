@@ -1,0 +1,359 @@
+{
+  "type": "Collection",
+  "id": "community-and-culture/neighborhood-organizations",
+  "stac_version": "1.1.0",
+  "description": "Neighborhood Organizations as exported 6-20-20",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 103,
+  "table:row_count": 103,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "F501c3",
+      "type": "string"
+    },
+    {
+      "name": "active",
+      "type": "string"
+    },
+    {
+      "name": "altContactName",
+      "type": "string"
+    },
+    {
+      "name": "bndryConfirmed",
+      "type": "string"
+    },
+    {
+      "name": "boundaryDesc",
+      "type": "string"
+    },
+    {
+      "name": "boundarySrc",
+      "type": "string"
+    },
+    {
+      "name": "catchment",
+      "type": "string"
+    },
+    {
+      "name": "cbdo",
+      "type": "string"
+    },
+    {
+      "name": "cbnMember",
+      "type": "string"
+    },
+    {
+      "name": "chdo",
+      "type": "string"
+    },
+    {
+      "name": "cityCounty",
+      "type": "string"
+    },
+    {
+      "name": "facebook",
+      "type": "string"
+    },
+    {
+      "name": "fillColor",
+      "type": "string"
+    },
+    {
+      "name": "incorporated",
+      "type": "string"
+    },
+    {
+      "name": "labelForMap",
+      "type": "string"
+    },
+    {
+      "name": "labelPoint",
+      "type": "string"
+    },
+    {
+      "name": "lastUpdate",
+      "type": "string"
+    },
+    {
+      "name": "mainContactName",
+      "type": "string"
+    },
+    {
+      "name": "matchToCityNbrhd",
+      "type": "string"
+    },
+    {
+      "name": "mtgDateTime",
+      "type": "string"
+    },
+    {
+      "name": "mtgLocation",
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "name": "nbrhdNum",
+      "type": "int32"
+    },
+    {
+      "name": "orgType",
+      "type": "string"
+    },
+    {
+      "name": "slacoMember",
+      "type": "string"
+    },
+    {
+      "name": "nameId",
+      "type": "string"
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "Feature area as computed by the service (ESRI Shape.STArea(), in the service's projection units)."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "Feature perimeter or length as computed by the service (ESRI Shape.STLength(), in the service's projection units)."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 80382,
+  "portolan:asset_count": 1,
+  "updated": "2026-08-05T16:51:48+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "community",
+          "title": "Community"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "neighborhood-stabilization--csb",
+          "title": "Neighborhood Stabilization / CSB"
+        }
+      ]
+    }
+  ],
+  "title": "Neighborhood Organizations",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.3204926500021,
+          38.5330161000027,
+          -90.1750452510021,
+          38.7743379120027
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "neighborhoods",
+    "Neighborhood Stabilization / CSB"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Neighborhood Stabilization / CSB",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://stlcity.maps.arcgis.com/home/item.html?id=ac198aeb9592458b8591c7258e719ad1"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "neighborhood-organizations": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/neighborhood-organizations.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Neighborhood Organizations (GeoParquet)",
+      "file:size": 80382,
+      "file:checksum": "12205329c100e50864a53a6da8b2bcf381cad8b62b19c52b6f1025dd1fc9b4f3d95d",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "neighborhood-organizations-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/neighborhood-organizations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Neighborhood Organizations (PMTiles)",
+      "file:size": 628049,
+      "file:checksum": "1220674faaca9d61dc6dce6c62a897c0dab96eec41447e977815047bd0cff5db5ffa",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/city-renderer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/styles/city-renderer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "City renderer",
+      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
+      "file:size": 795,
+      "file:checksum": "122050211d8f99df927d0a2906569dc8997d430e4ce88fdccc86089256872ae0c72b",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Organizations by activity",
+      "description": "The 103 neighborhood organizations as of the 2020 export: active (green), inactive (red), unknown (gray).",
+      "file:size": 1884,
+      "file:checksum": "122033c74bb26fde149e45c4b74b098aba6560de9eb53e0a9c51b47a6051f41a4797",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-501c3": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/styles/style-501c3.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "501(c)(3) status",
+      "description": "Organizations with nonprofit status (blue) vs. without (orange).",
+      "file:size": 1166,
+      "file:checksum": "1220abdfafe4e69c69ebcb8a6974044e09589a03fb81c5dc958a8522229e9064d47d",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Coverage boundaries",
+      "description": "Outlines only.",
+      "file:size": 498,
+      "file:checksum": "12208659ddec9d8d35e7fb5f48d5fc199d56709aee83c1cfb3a7078d2cf3b6201dfc",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/thumbnail.png",
+      "type": "image/png",
+      "title": "Neighborhood Organizations rendered with the default style",
+      "file:size": 397072,
+      "file:checksum": "12205fee4d44cd337a5f1e1c1f574fa4938e782aa9690767244fae17cf624358956e",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/neighborhood-organizations/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Community & Culture"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=ac198aeb9592458b8591c7258e719ad1",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/neighborhood-organizations.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "neighborhood-organizations"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=ac198aeb9592458b8591c7258e719ad1",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "via",
+      "href": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Neighborhood_Organizations/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "type": "Collection",
+  "id": "civic-and-boundaries/council-districts",
+  "stac_version": "1.1.0",
+  "description": "The seven St. Louis County Council districts as adopted in the 2022 redistricting plan.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "Polygon",
+  "geoparquet:feature_count": 7,
+  "table:row_count": 7,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int32",
+      "description": "Esri system row identifier. Unique within the layer but not stable across refreshes of the source, so do not use it as a join key between this mirror and a later copy."
+    },
+    {
+      "name": "LONGNAME",
+      "type": "string",
+      "description": "Full district label, for example 'District 1'."
+    },
+    {
+      "name": "SHORTNAME",
+      "type": "string",
+      "description": "Abbreviated district label."
+    },
+    {
+      "name": "DISTRICT",
+      "type": "int32",
+      "description": "County Council district number, 1 through 7."
+    },
+    {
+      "name": "COLOR",
+      "type": "int32",
+      "description": "Undocumented: a signed 32-bit integer holding a packed colour value from the county's own cartography, unique per row and meaningless as an attribute. It is not a district attribute and no style uses it."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 11,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.4394531,
+    38.6168375,
+    11
+  ],
+  "pmtiles:layers": [
+    "council-districts"
+  ],
+  "title": "County Council Districts (2022 Plan)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.736531,
+          38.38829394385786,
+          -90.117709,
+          38.891180489804185
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County GIS Service Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/3f19780f807443d490f94ab71d6c4f82_0"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "council-districts": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/council-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "County Council Districts (2022 Plan) — GeoParquet",
+      "description": "7 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. DISTRICT is the join key; COLOR is packed cartography, not an attribute.",
+      "file:size": 124948,
+      "file:checksum": "12201129f609a5eaf39e1b645d8d5d7a4401ff6362ab5112eda2403e7a3b098de9b5",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/README.md",
+      "type": "text/markdown",
+      "title": "County Council Districts (2022 Plan) — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 5229,
+      "file:checksum": "122052607b676a028aacc21fd26144003007de0368e26ddc6f743a7586bafea50c40",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "council-districts-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/council-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "County Council Districts (2022 Plan) — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `council-districts`, for use with this collection's styles. Seven polygons.",
+      "file:size": 54998,
+      "file:checksum": "12201020caeb54b097f599fc048062da3c7eb9d44145c824682dc3b07950c193edb9",
+      "roles": [
+        "visual"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Council district",
+      "description": "The seven St. Louis County Council districts under the 2022 redistricting plan, each in its own colour and labelled. One councilmember is elected per district.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2127,
+      "file:checksum": "1220e589ef3dd439ab88ee18d0ac41569d9c0c2e34a1cdf94cc5a604c938dd13678c"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/council-districts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "County Council Districts (2022 Plan) — thumbnail",
+      "description": "Preview of county council districts (2022 plan) rendered with this collection's default style at full extent.",
+      "file:size": 67931,
+      "file:checksum": "1220fa5f23d2613417421e3294992ca6802fdd589e2750e1d9030b5e64f3a631e0d4",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "styles/style-alternating": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/styles/style-alternating.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Alternating fill",
+      "description": "The same seven districts in a muted two-tone so adjacent districts read apart without the colour competing with an overlay.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1401,
+      "file:checksum": "12201dde9cbd0916e99c2c4db27135099901aabb1db8b283e065e78974184c5f61e4"
+    },
+    "styles/style-reference": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/styles/style-reference.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Outline reference",
+      "description": "District outlines over a transparent fill, for showing which councilmember covers a feature from another collection.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1424,
+      "file:checksum": "122081729655aab7be0eaff484e51e6fe5c0cdd10e36f2e51c33b67281be71d47b1a"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/council-districts/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Civic & Boundaries"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/3f19780f807443d490f94ab71d6c4f82_0",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/council-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "council-districts"
+      ]
+    }
+  ]
+}

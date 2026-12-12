@@ -27,43 +27,43 @@
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/acs-block-groups/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/acs-block-groups/collection.json",
       "type": "application/json",
       "title": "ACS Demographics — Block Groups"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/acs-tracts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/acs-tracts/collection.json",
       "type": "application/json",
       "title": "ACS Demographics — Tracts"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/cdc-places/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/cdc-places/collection.json",
       "type": "application/json",
       "title": "CDC PLACES Health Measures"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/holc-redlining/collection.json",
       "type": "application/json",
       "title": "HOLC Redlining Grades (1930s)"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/lodes-commutes/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/lodes-commutes/collection.json",
       "type": "application/json",
       "title": "LODES Commute Flows"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/lodes-jobs/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/lodes-jobs/collection.json",
       "type": "application/json",
       "title": "LODES Jobs"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/animal-bites/collection.json",
       "type": "application/json",
       "title": "Animal Bites"
     },
@@ -81,5 +81,5 @@
     }
   ],
   "portolan:collection_count": 9,
-  "updated": "2026-12-12T13:19:10Z"
+  "updated": "2026-12-12T14:21:30Z"
 }

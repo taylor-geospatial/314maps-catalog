@@ -1,0 +1,266 @@
+{
+  "type": "Collection",
+  "id": "community-and-culture/county-parks",
+  "stac_version": "1.1.0",
+  "description": "Boundaries of the parks operated by St. Louis County Parks and Recreation.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "MultiPolygon",
+  "geoparquet:feature_count": 70,
+  "table:row_count": 70,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int32",
+      "description": "Esri system row identifier. Unique within the layer but not stable across refreshes of the source, so do not use it as a join key between this mirror and a later copy."
+    },
+    {
+      "name": "PARK_NAME",
+      "type": "string",
+      "description": "Park name as published by the county."
+    },
+    {
+      "name": "Area_Acres",
+      "type": "double",
+      "description": "Park area in acres, computed by the county from the polygon."
+    },
+    {
+      "name": "Deed_Acres",
+      "type": "string",
+      "description": "Acreage recorded on the deed, which may differ from Area_Acres because a deed figure is a legal description rather than a measurement of the mapped polygon."
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Ownership or operating status. Derived: this column is mostly an empty string - blank on 56 of 70 rows, `STLCO` on 11, null on 3 - so it does not usefully separate the parks. No style uses it."
+    },
+    {
+      "name": "Park_Number",
+      "type": "string",
+      "description": "County park number."
+    },
+    {
+      "name": "last_edited_date",
+      "type": "timestamp[ms, tz=+00:00]",
+      "description": "Esri system timestamp: when the row was last edited. The most reliable indication of how current an individual feature is, since the county publishes no per-layer currency statement."
+    },
+    {
+      "name": "MUNICIPALITY",
+      "type": "string",
+      "description": "Name of the municipality the feature falls in. Unincorporated county is represented differently per layer; check each collection's own notes before assuming a blank means unknown."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 12,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.4833984,
+    38.5825179,
+    12
+  ],
+  "pmtiles:layers": [
+    "county-parks"
+  ],
+  "title": "County Park Boundaries",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.694429,
+          38.40283276459191,
+          -90.17765285986768,
+          38.86352123177241
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County Parks and Recreation",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/70f4bbc659ce410794d55f127e087fee_0"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "county-parks": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/county-parks.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "County Park Boundaries — GeoParquet",
+      "description": "70 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. Area_Acres is measured, Deed_Acres is the legal figure, and they differ.",
+      "file:size": 168640,
+      "file:checksum": "12207ed948e9ca21b5521a2c33e78ef8c300851f284926af9440aae33595ed6d3b4b",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/README.md",
+      "type": "text/markdown",
+      "title": "County Park Boundaries — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 5820,
+      "file:checksum": "122048a3931addeb6b66abbc31b7554e857f754a94d7219654767491162a05c02cb3",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "county-parks-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/county-parks.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "County Park Boundaries — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `county-parks`, for use with this collection's styles. 70 polygons, most of them small at low zoom.",
+      "file:size": 133155,
+      "file:checksum": "122070aeaf56afecbffee21947f5c946a6e4171522db7642855f9a87f12970693aac",
+      "roles": [
+        "visual"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Park",
+      "description": "The 70 parks operated by St. Louis County Parks and Recreation, each labelled. Municipal parks are not included - these are the county's own holdings.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1843,
+      "file:checksum": "1220068441c78d4fc038e8de369722427d15db0bfff9ad7d365638ec9b5244acd9ce"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/county-parks.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "County Park Boundaries — thumbnail",
+      "description": "Preview of county park boundaries rendered with this collection's default style at full extent.",
+      "file:size": 67914,
+      "file:checksum": "12209ec352836d78a181e76609253e0cf84460be0ef9af071298b4feb8441c9241e7",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "styles/style-municipality": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/styles/style-municipality.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Municipality",
+      "description": "Parks coloured by the municipality they sit in (25 distinct values), labelled with that municipality - which county parks serve which communities.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1928,
+      "file:checksum": "12202f282267c8f4dd0dd5574cb414ea8be61165c694c80307af598f1b7e14b71418"
+    },
+    "styles/style-reference": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/styles/style-reference.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Outline reference",
+      "description": "Park outlines in green over a transparent fill, for overlaying on zoning, flood or street views.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1386,
+      "file:checksum": "1220cf3b097f79c4d3639bb47a23a656e5e9acf460e10114c5c01317752e01552118"
+    },
+    "styles/style-size": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/styles/style-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Park size",
+      "description": "Acreage in quartile steps: under 11, to 69, to 193, to 418, and above. The largest is just over 2,100 acres; a quarter of the parks are under eleven. Sized from the county's `Area_Acres` field.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1504,
+      "file:checksum": "122025e5ffae772c33efa758a66709f568b9d4f328baffd4e224ab62a9694adc1a38"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/county-parks/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Community & Culture"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/70f4bbc659ce410794d55f127e087fee_0",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/county-parks.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "county-parks"
+      ]
+    }
+  ]
+}

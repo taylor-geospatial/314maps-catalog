@@ -2,9 +2,10 @@
 
 ![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![stac](https://img.shields.io/badge/stac-blue) ![catalog](https://img.shields.io/badge/catalog-blue) ![thin-catalog](https://img.shields.io/badge/thin--catalog-blue) ![geoparquet](https://img.shields.io/badge/geoparquet-blue) ![pmtiles](https://img.shields.io/badge/pmtiles-blue)
 
-A browsable front door to cloud-native open data for the St. Louis region: 81
-collections and about 8.4 million features, organized into ten topic groups,
-drawn from the City of St. Louis and St. Louis County.
+A browsable front door to cloud-native open data for the St. Louis region: 95
+collections and about 15.9 million features, organized into ten topic groups,
+drawn from the City of St. Louis, St. Louis County, and national federal
+mirrors covering the wider metro.
 
 Browse it in the [314maps data browser](https://314maps.com/), or query any
 file directly with DuckDB — no download needed. Not an official City of
@@ -15,19 +16,27 @@ St. Louis or St. Louis County service.
 ## This catalog holds no data
 
 314maps is a **thin catalog**. It carries metadata only: this README, a root
-`catalog.json`, one `catalog.json` per group, and an `index.json` manifest.
-Every collection physically lives in one of the catalogs below, and the group
-catalogs here link straight to it by absolute URL. Nothing is duplicated and
+`catalog.json`, one `catalog.json` per group, one `collection.json` per
+collection, and an `index.json` manifest. About 1.4 MB of JSON in total, and
+not one byte of data. Every parquet file, every set of vector tiles, every
+style and every thumbnail stays in the catalog that hosts it, and every asset
+href here is an absolute URL into that catalog. Nothing is duplicated and
 nothing is re-hosted.
 
 | Where the data lives | Collections |
 | --- | --- |
-| [City of St. Louis Open Data (Cloud-Native Mirror)](https://source.coop/tge-labs/st-louis-open-data-mirror) | 68 |
+| [City of St. Louis Open Data (Cloud-Native Mirror)](https://source.coop/tge-labs/st-louis-open-data-mirror) | 76 |
 | [St. Louis County Open Data (Cloud-Native Mirror)](https://source.coop/tge-labs/st-louis-county-open-data-mirror) | 13 |
+| National federal mirrors — Census ACS, CDC PLACES, FEMA flood and risk, USA Structures | 6 |
 
-What 314maps adds is the **arrangement**: a single topic taxonomy spanning both
-jurisdictions, so parcels, zoning, flood risk, and boundaries can be browsed
-without first knowing which government published them.
+A collection's metadata appears twice on the web, then: once in the catalog
+that holds its bytes, and once here at
+`<group>/<index_id>/collection.json`. The copy here carries a `rel: canonical`
+link to the other, which is the authoritative record.
+
+What 314maps adds is the **arrangement**: a single topic taxonomy spanning
+every jurisdiction, so parcels, zoning, flood risk, and boundaries can be
+browsed without first knowing which government published them.
 
 ## The city/county split — read this first
 
@@ -52,25 +61,28 @@ one jurisdiction.
 ## Groups
 
 - [Property & Land](property-and-land/catalog.json) — 12 collections, 4,796,014 features
-- [Vacancy & Blight](vacancy-and-blight/catalog.json) — 3 collections, 30,475 features
-- [Housing & Permits](housing-and-permits/catalog.json) — 4 collections, 652,589 features
+- [Vacancy & Blight](vacancy-and-blight/catalog.json) — 5 collections, 39,661 features
+- [Housing & Permits](housing-and-permits/catalog.json) — 7 collections, 655,370 features
 - [Safety & Emergency](safety-and-emergency/catalog.json) — 8 collections, 390,127 features
-- [Services & Infrastructure](services-and-infrastructure/catalog.json) — 10 collections, 2,067,994 features
-- [People & Equity](people-and-equity/catalog.json) — 7 collections, 156,888 features
-- [Environment & Risk](environment-and-risk/catalog.json) — 9 collections, 243,545 features
+- [Services & Infrastructure](services-and-infrastructure/catalog.json) — 12 collections, 2,073,331 features
+- [People & Equity](people-and-equity/catalog.json) — 9 collections, 325,594 features
+- [Environment & Risk](environment-and-risk/catalog.json) — 14 collections, 7,531,108 features
 - [Economy & Business](economy-and-business/catalog.json) — 8 collections, 29,743 features
 - [Civic & Boundaries](civic-and-boundaries/catalog.json) — 14 collections, 25,146 features
 - [Community & Culture](community-and-culture/catalog.json) — 6 collections, 1,044 features
 
-Thirteen of the 81 collections come from the county: four in Safety &
+Thirteen of the 95 collections come from the county: four in Safety &
 Emergency, five in Civic & Boundaries, and one each in Property & Land,
-Services & Infrastructure, Environment & Risk, and Community & Culture.
+Services & Infrastructure, Environment & Risk, and Community & Culture. Six
+are national federal mirrors: four in Environment & Risk, two in People &
+Equity. The rest is City of St. Louis data.
 
 ## Using it
 
 `index.json` is the fastest entry point: one request returns every collection
-with its title, description, keywords, row count, size, bounding box, and the
-absolute URLs of its metadata, data, and thumbnail.
+with its title, description, keywords, row count, size, bounding box, the URL
+of its `collection.json` here, and the absolute upstream URLs of its data file
+and thumbnail.
 
 ```bash
 curl -s https://data.source.coop/tge-labs/314maps/index.json \
@@ -78,21 +90,25 @@ curl -s https://data.source.coop/tge-labs/314maps/index.json \
 ```
 
 To walk it as STAC instead, start at `catalog.json`, follow a `child` link to a
-group, and follow that group's `child` links out to the upstream collections.
+group, and follow that group's `child` links to the collections. Each
+collection's assets point at the catalog that holds the bytes, and its
+`rel: canonical` link points at that catalog's own copy of the metadata.
 
 Formats and access patterns are documented by the catalog that holds the data —
-see the READMEs and AGENTS.md files in the two upstream catalogs linked above.
+follow a collection's `rel: describedby` and `rel: agents` links, or read the
+READMEs and AGENTS.md files in the upstream catalogs linked above.
 
 ## Coverage notes
 
 - Row counts and sizes are read from the upstream collections at build time, so
   they track whatever those catalogs last published.
-- 57 of the city collections do not declare a machine-readable CRS, so their
+- 64 of the city collections do not declare a machine-readable CRS, so their
   `crs` field in `index.json` is `null`. Their geometry is WGS84
   (`EPSG:4326`), as stated in each collection's geometry column description.
-- National federal collections (Census ACS, CDC PLACES, FEMA flood and risk
-  layers, USA Structures) are planned for the People & Equity and Environment &
-  Risk groups and are not published here yet.
+- The six national federal collections (Census ACS, CDC PLACES, FEMA flood
+  hazard and risk, USA Structures, FEMA disaster declarations) are scoped to
+  Missouri or to the nation, not to the city or the county. Read each one's
+  description before joining it to a local layer.
 
 ## License
 

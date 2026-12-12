@@ -1,0 +1,249 @@
+{
+  "type": "Collection",
+  "id": "civic-and-boundaries/wards-2010",
+  "stac_version": "1.1.0",
+  "description": "Boundaries of City of St. Louis wards",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Polygon",
+  "geoparquet:feature_count": 28,
+  "table:row_count": 28,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OGC_FID",
+      "type": "int64"
+    },
+    {
+      "name": "HANDLE",
+      "type": "string"
+    },
+    {
+      "name": "Ward11",
+      "type": "string"
+    },
+    {
+      "name": "Ward",
+      "type": "int32"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 82744,
+  "portolan:asset_count": 1,
+  "updated": "2026-08-05T16:51:48+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "government",
+          "title": "Government"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "planning-and-urban-design",
+          "title": "Planning and Urban Design"
+        }
+      ]
+    }
+  ],
+  "title": "Ward Boundaries (2010)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32049259473733,
+          38.53135358224854,
+          -90.16656802255561,
+          38.77436310326012
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "wards",
+    "boundaries",
+    "Planning and Urban Design"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Planning and Urban Design",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=131"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "wards-2010": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/wards-2010.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Ward Boundaries (2010) (GeoParquet)",
+      "file:size": 82744,
+      "file:checksum": "1220c30b3b2652c5ec64d0fe9a51f1b749fb74704df4a301531919d20e656c40567b",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "wards-2010-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/wards-2010.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Ward Boundaries (2010) (PMTiles)",
+      "file:size": 104731,
+      "file:checksum": "12207512dc9aef79aa20d11a77c7ca5b932ba01ace4c5c1e8e59710c31f38488b93d",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Wards (2010)",
+      "description": "The 28 aldermanic wards in force 2011-2022, repeating colors, labeled — the geography most older city datasets (WARD10 columns) reference.",
+      "file:size": 2062,
+      "file:checksum": "1220e1a449207f72daada8a6af94352aa25882b0d9ad8c9c1193c662ca7c631ca563",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Ward boundaries",
+      "description": "Outlines only.",
+      "file:size": 462,
+      "file:checksum": "1220264b0623293e923b919b332cb53e979cd34d54086b99b383caba871fbe3e0307",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-subtle": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/styles/style-subtle.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Subtle wards",
+      "description": "Light tint for underlays.",
+      "file:size": 712,
+      "file:checksum": "12204b1a1219aaf2cd1cf5b80700f86b19f0761405b8aae3aead25ce46fe1dd46647",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/thumbnail.png",
+      "type": "image/png",
+      "title": "Ward Boundaries (2010) rendered with the default style",
+      "file:size": 332165,
+      "file:checksum": "12209ab9788805d8afbf3267c7fedd75a3e219c2796cb944e724c56062284c2a71b9",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source": {
+      "href": "https://static.stlouis-mo.gov/open-data/planning/wards/wards_2010.zip",
+      "type": "application/zip",
+      "title": "Ward boundaries 2010 (zipped Shapefile)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 169322,
+      "file:checksum": "122079f1b82326d52ef7ceb765d95500b1642e53bd791cce4f721cdc14ad3f54c67c",
+      "description": "The file this collection was built from. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/wards-2010/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Civic & Boundaries"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=131",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/wards-2010.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "wards-2010"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=131",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    }
+  ]
+}

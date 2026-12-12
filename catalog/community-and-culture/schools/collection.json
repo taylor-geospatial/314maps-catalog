@@ -1,0 +1,400 @@
+{
+  "type": "Collection",
+  "id": "community-and-culture/schools",
+  "stac_version": "1.1.0",
+  "description": "City of St. Louis public school information including school name, school address, grades, and ages.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 133,
+  "table:row_count": 133,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "Score",
+      "type": "double"
+    },
+    {
+      "name": "Match_type",
+      "type": "string"
+    },
+    {
+      "name": "Match_addr",
+      "type": "string"
+    },
+    {
+      "name": "Addr_type",
+      "type": "string"
+    },
+    {
+      "name": "AddNum",
+      "type": "string"
+    },
+    {
+      "name": "Side",
+      "type": "string"
+    },
+    {
+      "name": "StPreDir",
+      "type": "string"
+    },
+    {
+      "name": "StPreType",
+      "type": "string"
+    },
+    {
+      "name": "StName",
+      "type": "string"
+    },
+    {
+      "name": "StType",
+      "type": "string"
+    },
+    {
+      "name": "StDir",
+      "type": "string"
+    },
+    {
+      "name": "StAddr",
+      "type": "string"
+    },
+    {
+      "name": "City",
+      "type": "string"
+    },
+    {
+      "name": "County",
+      "type": "string"
+    },
+    {
+      "name": "State",
+      "type": "string"
+    },
+    {
+      "name": "StateAbbr",
+      "type": "string"
+    },
+    {
+      "name": "RegionAbbr",
+      "type": "string"
+    },
+    {
+      "name": "ZIP",
+      "type": "string"
+    },
+    {
+      "name": "ZIP4",
+      "type": "string"
+    },
+    {
+      "name": "X",
+      "type": "double"
+    },
+    {
+      "name": "Y",
+      "type": "double"
+    },
+    {
+      "name": "DisplayX",
+      "type": "double"
+    },
+    {
+      "name": "DisplayY",
+      "type": "double"
+    },
+    {
+      "name": "Xmin",
+      "type": "double"
+    },
+    {
+      "name": "Xmax",
+      "type": "double"
+    },
+    {
+      "name": "Ymin",
+      "type": "double"
+    },
+    {
+      "name": "Ymax",
+      "type": "double"
+    },
+    {
+      "name": "User_fld",
+      "type": "string"
+    },
+    {
+      "name": "Comp_score",
+      "type": "string"
+    },
+    {
+      "name": "Status",
+      "type": "string"
+    },
+    {
+      "name": "IN_Street",
+      "type": "string",
+      "description": "The city's service labels this field 'Street or Intersection'."
+    },
+    {
+      "name": "IN_ZIP",
+      "type": "string",
+      "description": "The city's service labels this field 'ZIP Code'."
+    },
+    {
+      "name": "USER_School_Name",
+      "type": "string",
+      "description": "The city's service labels this field 'School Name'."
+    },
+    {
+      "name": "USER_Street_Address",
+      "type": "string",
+      "description": "The city's service labels this field 'Street Address'."
+    },
+    {
+      "name": "USER_State",
+      "type": "string",
+      "description": "The city's service labels this field 'State'."
+    },
+    {
+      "name": "USER_City",
+      "type": "string",
+      "description": "The city's service labels this field 'City'."
+    },
+    {
+      "name": "USER_ZIP",
+      "type": "int32",
+      "description": "The city's service labels this field 'ZIP'."
+    },
+    {
+      "name": "USER_School_System",
+      "type": "string",
+      "description": "The city's service labels this field 'School System'."
+    },
+    {
+      "name": "POINT_X",
+      "type": "double"
+    },
+    {
+      "name": "POINT_Y",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 38061,
+  "portolan:asset_count": 1,
+  "updated": "2026-08-05T16:51:48+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "education-and-training",
+          "title": "Education and Training"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "planning-and-urban-design",
+          "title": "Planning and Urban Design"
+        }
+      ]
+    }
+  ],
+  "title": "City Public Schools",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.30500048581557,
+          38.554646252404936,
+          -90.19139051644751,
+          38.72132174628509
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "schools",
+    "education",
+    "Planning and Urban Design"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Planning and Urban Design",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=125"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "schools": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/schools.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "City Public Schools (GeoParquet)",
+      "file:size": 38061,
+      "file:checksum": "1220ebe08bc62b68a02b2376b94835a0a0948d5be1583d01af678a667db04204b9d5",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "schools-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/schools.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "City Public Schools (PMTiles)",
+      "file:size": 391172,
+      "file:checksum": "1220ad6cd505d107b9271fa1b570f0d15e9036b4ffe2d3780abfc3e33925d45f26fe",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "City schools",
+      "description": "The 133 school locations, labeled.",
+      "file:size": 1340,
+      "file:checksum": "1220b1c57489df659fdcc30e626689ecbc975aeb34f70a1f77926767c2597235a71a",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-plain": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/styles/style-plain.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Locations only",
+      "description": "Unlabeled points for overlays.",
+      "file:size": 799,
+      "file:checksum": "1220662e5b84bc251dcb56183e27fd1020cb2e342eab4c55bfe4ba68ebe20a389c0b",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-system": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/styles/style-system.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By school system",
+      "description": "Colored by the source's school-system field.",
+      "file:size": 2170,
+      "file:checksum": "12201be29dd5c44adb3ac85f33a857561a123038044075ca82c74261b1d6bc496a3b",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/thumbnail.png",
+      "type": "image/png",
+      "title": "City Public Schools rendered with the default style",
+      "file:size": 200080,
+      "file:checksum": "12209b87b3edaf555c342a2d8b5312c3fea7ef84141c5abd77bb277f37e6b37beb88",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/schools/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Community & Culture"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=125",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/schools.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "schools"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=125",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/PDA/Schools/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

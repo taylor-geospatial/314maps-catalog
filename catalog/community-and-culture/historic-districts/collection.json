@@ -1,0 +1,308 @@
+{
+  "type": "Collection",
+  "id": "community-and-culture/historic-districts",
+  "stac_version": "1.1.0",
+  "description": "Data on St. Louis certified local historic districts",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 109,
+  "table:row_count": 109,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "COUNT_",
+      "type": "double"
+    },
+    {
+      "name": "LAYER",
+      "type": "string"
+    },
+    {
+      "name": "DISNAME",
+      "type": "string"
+    },
+    {
+      "name": "COMMENT",
+      "type": "string"
+    },
+    {
+      "name": "DIS_TYPE",
+      "type": "string"
+    },
+    {
+      "name": "DIS_NUM",
+      "type": "string"
+    },
+    {
+      "name": "DIS_DATE",
+      "type": "timestamp[ms]"
+    },
+    {
+      "name": "SHAPE",
+      "type": "binary"
+    },
+    {
+      "name": "DIS_SHRT_N",
+      "type": "string"
+    },
+    {
+      "name": "GlobalID",
+      "type": "string"
+    },
+    {
+      "name": "SHAPE.STArea()",
+      "type": "double"
+    },
+    {
+      "name": "SHAPE.STLength()",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:styles": [
+    "styles/default",
+    "styles/city-renderer"
+  ],
+  "updated": "2026-08-05T01:12:53+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "community",
+          "title": "Community"
+        },
+        {
+          "id": "urban-development-and-planning",
+          "title": "Urban Development and Planning"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "planning-and-urban-design",
+          "title": "Planning and Urban Design"
+        }
+      ]
+    }
+  ],
+  "title": "Historic Districts",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31734723543825,
+          38.54425842478925,
+          -90.18059955959318,
+          38.711047666873064
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "City of St. Louis — Planning and Urban Design",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=73"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "historic-districts": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/historic-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Historic Districts (GeoParquet)",
+      "file:size": 62469,
+      "file:checksum": "1220b7d15b2f2d5174b89b0fd118bef474f7a937d4330b4a208264d8b44ae9320957",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "historic-districts-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/historic-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "historic-districts (vector tiles)",
+      "file:size": 202080,
+      "file:checksum": "1220e13d15f50e039ba05e202d59c44cb93acbb45dd82f96524270d12d3513633193",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/city-renderer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/styles/city-renderer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "City renderer",
+      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
+      "file:size": 1832,
+      "file:checksum": "1220776a69a8732c7f6753ae2446449ccc009a83b72a3d8598129ef934cf62033c72",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Historic districts",
+      "description": "All 109 districts by designation: National Register (85), Local, Certified Local, Landmark.",
+      "file:size": 1369,
+      "file:checksum": "1220dec4752e4e2d759403407a4311038135125f52956f747ece192893560884af7b",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "District boundaries",
+      "description": "Outlines with labels.",
+      "file:size": 1061,
+      "file:checksum": "122011c577aba1cb8c0ea98c815436d84194867ab57ea3acbf044cf582e7e27d1c69",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-local-protection": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/styles/style-local-protection.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Local protection",
+      "description": "Districts with local regulatory teeth (local/certified/landmark) in red against advisory National Register listings (light).",
+      "file:size": 1399,
+      "file:checksum": "12206a0425ca7230bee5a8de18596bc19ca246a2bc18a4fdfe8f5aa61b9c30cbd88b",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/thumbnail.png",
+      "type": "image/png",
+      "title": "Historic Districts rendered with the default style",
+      "file:size": 405070,
+      "file:checksum": "1220acb45bfff309d011b1f2acb9485a2d267d8de51f24e0d6255d2f0168d9019d2b",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source-shapefile": {
+      "href": "https://www.stlouis-mo.gov/data/upload/data-files/historic_dist.zip",
+      "type": "application/zip",
+      "title": "Historic districts (zipped Shapefile)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 42902,
+      "file:checksum": "1220ba3327d16d71d427f76c26cb1dcb5b3ea6e6bc5734d73572b771134549c31a64",
+      "description": "The city's own alternate distribution of this layer. Served upstream by www.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "keywords": [
+    "Planning and Urban Design"
+  ],
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/historic-districts/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Community & Culture"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/historic-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "historic-districts"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=73",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=73",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/PDA/Historic_Districts/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

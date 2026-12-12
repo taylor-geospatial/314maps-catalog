@@ -1,0 +1,246 @@
+{
+  "type": "Collection",
+  "id": "environment-and-risk/stlouis-county-flood-hazard",
+  "stac_version": "1.1.0",
+  "description": "FEMA flood hazard areas in St. Louis County, Missouri, from the county's adopted Flood Insurance Rate Map: Special Flood Hazard Areas subject to a 1% annual chance of flooding, areas of 0.2% annual chance, and the regulatory floodway.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "MultiPolygon",
+  "geoparquet:feature_count": 4120,
+  "table:row_count": 4120,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "FLD_ZONE",
+      "type": "string",
+      "description": "FEMA flood zone designation as published in the National Flood Hazard Layer. Derived distribution: `AE` 1,968, `AH` 140, `A` 40, `AO` 2, and 1,970 rows labelled '0.2 PCT ANNUAL CHANCE FLOOD HAZARD'. Zone meanings come from FEMA's own NFIP definitions, cited in the README, not from the county."
+    },
+    {
+      "name": "FLOODWAY",
+      "type": "string",
+      "description": "Marks the regulatory floodway. Derived: 59 of 4,120 rows carry `FLOODWAY` and the rest are blank, not null. The 59 floodway polygons are byte-identical duplicates of 59 Special Flood Hazard Area polygons; see this collection's notes."
+    },
+    {
+      "name": "ZONE_CLASS",
+      "type": "string",
+      "description": "Added during assembly, not present upstream: a six-class grouping of FLD_ZONE and FLOODWAY suitable for a legend, since neither source column alone separates the floodway from the 1% and 0.2% areas. Used by this collection's styles."
+    },
+    {
+      "name": "SOURCE_SUBLAYER",
+      "type": "string",
+      "description": "Added during assembly, not present upstream: which of the county's flood sublayers the row came from, since three sublayers were merged into this one collection. Derived: 'Special Flood Hazard Area (1% annual chance)' 2,150 rows and 'Other Flood Areas (0.2% annual chance)' 1,970 rows."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 15,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.3460693,
+    38.6726447,
+    15
+  ],
+  "pmtiles:layers": [
+    "flood-hazard"
+  ],
+  "title": "FEMA Flood Hazard Areas",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.73622602060453,
+          38.386689,
+          -90.11769486381304,
+          38.891192
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County GIS Service Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/96445a00a5d84419b8f0034568570523"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "flood-hazard": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/flood-hazard.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FEMA Flood Hazard Areas — GeoParquet",
+      "description": "4,120 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. Three FEMA sublayers merged; the 59 floodway polygons are duplicates of 59 SFHA rows and were not added twice.",
+      "file:size": 33422525,
+      "file:checksum": "12202ea062cab108e1c7326574a0ab1c9cab151b35b7e16741abb9da05b076b57083",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/README.md",
+      "type": "text/markdown",
+      "title": "FEMA Flood Hazard Areas — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 6992,
+      "file:checksum": "12208d585fdbeae52039e7a2b257a6c69c8ddbc81246175cce5def2e1cf9daf1fa83",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "flood-hazard-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/flood-hazard.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FEMA Flood Hazard Areas — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `flood-hazard`, for use with this collection's styles. 4,120 polygons across three merged FEMA sublayers.",
+      "file:size": 12092407,
+      "file:checksum": "1220ff7a292093a1f5441e734524ea43aeabb52734393880ac6e9fe4d36c33af3a53",
+      "roles": [
+        "visual"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Flood zone class",
+      "description": "FEMA flood zones as adopted on the county's Flood Insurance Rate Map: the regulatory floodway (59 polygons), Special Flood Hazard Areas with a 1% annual chance of flooding (AE 1,909, AH 140, A 40, AO 2), and areas of 0.2% annual chance (1,970). Zone letters are FEMA's; see the [FEMA flood zone glossary](https://www.fema.gov/glossary/flood-zones).",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1771,
+      "file:checksum": "1220a08c5d7d460f3815d64f7a006abda1d0dca2f3cd585743159ff4aae43619598f"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/flood-hazard.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "FEMA Flood Hazard Areas — thumbnail",
+      "description": "Preview of fema flood hazard areas rendered with this collection's default style at full extent.",
+      "file:size": 84913,
+      "file:checksum": "12204f7750934876a3f6369c3e7d75e4ba8a91f9dae51e01c21c3019c1e3502dda1b",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "styles/style-fema-zone": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/styles/style-fema-zone.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "FEMA zone code as published",
+      "description": "The raw `FLD_ZONE` value exactly as the county publishes it, with no derived grouping - use this when cross-referencing a FIRM panel or a flood insurance determination.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1513,
+      "file:checksum": "12204fbb9cb0db294b29417a18a7ae8c199c62ca6f1d834c8e653718562300385a3b"
+    },
+    "styles/style-floodway": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/styles/style-floodway.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Floodway only",
+      "description": "Just the 59 regulatory floodway polygons, everything else muted - the channel the county reserves to carry the base flood. These 59 geometries are the ones the county also publishes as a separate 'FEMA Floodway' layer; they are not duplicated here.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1236,
+      "file:checksum": "1220245c03674f0a727ce3256dd9073dc4ab050766b2abff010ff900f6e92f7b0aed"
+    },
+    "styles/style-severity": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/styles/style-severity.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Regulatory severity",
+      "description": "The same polygons collapsed to the three bands that carry different regulatory weight: the floodway, where the county bars most construction; the rest of the 1% annual chance floodplain, where federally backed mortgages require flood insurance; and the 0.2% fringe, where they do not.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1711,
+      "file:checksum": "1220514b1422b69cddaa7e56e308b883ba2120c0b877a7b8d6c8b06d7a91dacb4797"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/stlouis-county-flood-hazard/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/96445a00a5d84419b8f0034568570523",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/flood-hazard.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "flood-hazard"
+      ]
+    }
+  ]
+}

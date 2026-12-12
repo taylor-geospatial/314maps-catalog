@@ -1,0 +1,296 @@
+{
+  "type": "Collection",
+  "id": "services-and-infrastructure/transit-stops",
+  "stac_version": "1.1.0",
+  "description": "Every stop in Metro Transit's static General Transit Feed Specification (GTFS) feed, as a point, with the service that calls there counted from the feed's own schedule tables. Each stop carries its `stop_id` and `stop_code` (the number posted on the flag, and the one Metro's trip planner asks for), the stop name and description as the agency writes them, the GTFS `wheelchair_boarding` flag, the number of routes serving it, the route short names in a readable list, how many of those routes are bus and how many rail, and two trip counts — `weekday_trips` on one reference service date and `trips_total` across every service day in the feed. 5,215 stops, from Chesterfield Valley in west St. Louis County to Shiloh-Scott in Illinois, with the Downtown, Central West End, North Hanley and Fairview Heights transit centers as the busiest.\n\nUnlike the city's own datasets in this catalog, this is **not** City of St. Louis data. The producer is the Bi-State Development Agency dba Metro, a bi-state compact agency rather than a city department, and its service area covers St. Louis city, St. Louis County and the Illinois Metro East — so this collection deliberately extends far past the city line and nothing in it is clipped to the city boundary. Metro Transit – Saint Louis publishes the feed because it \"seeks to promote the development of transit related applications as way to further serve the riders of our public transportation system\"; the data is offered under the Terms of Use on its developer-resources page, which grant \"non-exclusive, limited and revocable rights to use, reproduce, and redistribute\" it and provide it \"on an 'as is' and 'as available' basis\". The GTFS feed is a schedule, not a survey of the street: a stop is here because Metro schedules trips to it, and `weekday_trips` describes the published timetable rather than service actually operated.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 5215,
+  "table:row_count": 5215,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "stop_id",
+      "type": "string",
+      "description": "GTFS `stop_id`: the feed's own identifier for the stop, and the key `stop_times.txt` references."
+    },
+    {
+      "name": "stop_code",
+      "type": "string",
+      "description": "GTFS `stop_code`: the short code displayed to riders on the stop flag and accepted by Metro's trip planner. Metro sets it equal to `stop_id` for all 5,215 stops."
+    },
+    {
+      "name": "stop_name",
+      "type": "string",
+      "description": "GTFS `stop_name`, as the agency writes it — usually `STREET @ CROSS STREET` with a direction abbreviation (NB/SB/EB/WB), or a transit centre or MetroLink station name."
+    },
+    {
+      "name": "stop_desc",
+      "type": "string",
+      "description": "GTFS `stop_desc`: Metro's longer description of where the stop sits, e.g. `NEAR SIDE THEKLA @ EMERSON SB`."
+    },
+    {
+      "name": "wheelchair_boarding",
+      "type": "int32",
+      "description": "GTFS `wheelchair_boarding`: 1 = some vehicles at this stop can be boarded by a rider in a wheelchair, 2 = wheelchair boarding is not possible, null = no accessibility information. Metro flags 2,174 stops as 1 and 3,040 as 2."
+    },
+    {
+      "name": "n_routes",
+      "type": "int32",
+      "description": "Derived: distinct `route_id`s with a scheduled trip calling at this stop, over the whole feed."
+    },
+    {
+      "name": "n_bus_routes",
+      "type": "int32",
+      "description": "Derived: how many of `n_routes` are bus routes (GTFS `route_type` 3)."
+    },
+    {
+      "name": "n_rail_routes",
+      "type": "int32",
+      "description": "Derived: how many of `n_routes` are rail routes (GTFS `route_type` 0, 1, 2 or 12 — MetroLink is 2)."
+    },
+    {
+      "name": "routes_served",
+      "type": "string",
+      "description": "Derived: the distinct `route_short_name` values serving this stop, numeric names first. Metro reuses some short names across its Missouri and Illinois route sets, so `n_routes` can exceed the number of names listed here."
+    },
+    {
+      "name": "modes",
+      "type": "string",
+      "description": "Derived from `n_bus_routes`/`n_rail_routes`: `bus`, `rail`, `bus+rail` or `none`. Only `bus` and `rail` occur in this feed — Metro gives MetroLink platforms their own stop ids rather than grouping them with the bus stops outside, and publishes no `parent_station` to tie the two together."
+    },
+    {
+      "name": "weekday_trips",
+      "type": "int32",
+      "description": "Derived: scheduled trips calling at this stop on the reference weekday stated in the collection's processing notes. A schedule count, not observed service."
+    },
+    {
+      "name": "trips_total",
+      "type": "int32",
+      "description": "Derived: scheduled trips calling at this stop on any service day in the feed — weekday, Saturday and Sunday patterns added together, across both schedule periods the feed carries."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "title": "Metro Transit Stops",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.662094,
+          38.469747,
+          -89.812139,
+          38.825646
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-10T00:00:00Z",
+          "2027-03-14T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "Bi-State Development Agency dba Metro (Metro Transit)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.metrostlouis.org/developer-resources/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "transit-stops": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/transit-stops.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 402905,
+      "file:checksum": "12202b64679d2ff8c482dd8657f8894803431879ed6853627247d6a52255a6621874",
+      "roles": [
+        "data"
+      ],
+      "title": "Metro Transit Stops (GeoParquet)",
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics. Derived from the agency's GTFS archive — see the processing notes in README.md."
+    },
+    "transit-stops-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/transit-stops.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "transit-stops (vector tiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 3162035,
+      "file:checksum": "1220f790d20c5a5cd7e2c7f4c05e40b93584a0fc1155bb39cfb9e8f40e47b60646b7",
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Stops by weekday service",
+      "file:size": 2751,
+      "file:checksum": "122061a19a1427312eb188578c6dc988868ca34c59803ae26964b9130516775b5f89",
+      "description": "Every Metro Transit stop, sized and colored by the number of trips scheduled to call there on a reference weekday. The transit centers (North Hanley, Central West End, 5th & Missouri, Fairview Heights) carry 300+ trips a day; the pale single-route flag stops are 4,672 of the 5,215."
+    },
+    "styles/style-interchanges": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/styles/style-interchanges.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Routes per stop",
+      "description": "How many routes call at each stop — the transfer points, which is where a rider's trip either works or does not. Pale is one route, dark is five or more.",
+      "file:size": 1576,
+      "file:checksum": "122002181355b693d18538320771f89bb4994fb9d1eb5ac4ddfcfaab8e9749773a27"
+    },
+    "styles/style-modes": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/styles/style-modes.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Bus and rail stops",
+      "description": "Bus stops (blue) against the 39 MetroLink platforms (red). Metro gives rail platforms their own stop ids and publishes no `parent_station`, so a station and the bus stops outside it are separate points here — no stop is both.",
+      "file:size": 1684,
+      "file:checksum": "1220b9ea9c3a0a4913023d2e48611aba2c5e71a0556761d472fe05d7c925883fda61"
+    },
+    "source": {
+      "href": "https://www.metrostlouis.org/Transit/google_transit.zip",
+      "type": "application/zip",
+      "title": "Metro Transit static GTFS feed (zip of CSVs)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 3703527,
+      "file:checksum": "122059d9bb14916a3e95f0a20ce8c2a3ae513ad5dc830f36ddd48da1aaaf421e0ad9",
+      "description": "The whole feed, not just this collection's slice — stops.txt is one of its eight files, and the stop geometry here is derived from it. The file this collection was built from. Served upstream by www.metrostlouis.org, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "updated": "2026-12-12T12:42:06+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "transportation-infrastructure-and-utilities",
+          "title": "Transportation, Infrastructure, and Utilities"
+        }
+      ]
+    },
+    {
+      "scheme": "https://gtfs.org/",
+      "concepts": [
+        {
+          "id": "gtfs-schedule",
+          "title": "GTFS Schedule"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "GTFS",
+    "transit",
+    "public transportation",
+    "Metro Transit",
+    "MetroBus",
+    "MetroLink",
+    "Bi-State Development Agency"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/transit-stops/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Services & Infrastructure"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.metrostlouis.org/developer-resources/",
+      "title": "Metro Transit developer resources — GTFS Terms of Use",
+      "type": "text/html"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/transit-stops.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "transit-stops"
+      ]
+    },
+    {
+      "rel": "describedby",
+      "href": "https://gtfs.org/documentation/schedule/reference/",
+      "type": "text/html",
+      "title": "GTFS Schedule reference — the specification these fields come from"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.metrostlouis.org/developer-resources/",
+      "type": "text/html",
+      "title": "Metro Transit developer resources — where the feed is published"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.metrostlouis.org/Transit/google_transit.zip",
+      "type": "text/html",
+      "title": "Metro Transit static GTFS feed — the archive this collection is derived from"
+    }
+  ]
+}
