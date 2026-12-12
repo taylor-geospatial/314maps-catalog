@@ -48,8 +48,14 @@
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/plumbing-permits/collection.json",
       "type": "application/json",
       "title": "Plumbing Permits"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/collection.json",
+      "type": "application/json",
+      "title": "Building Permits"
     }
   ],
-  "portolan:collection_count": 4,
-  "updated": "2026-12-12T13:14:49Z"
+  "portolan:collection_count": 5,
+  "updated": "2026-12-12T13:19:10Z"
 }

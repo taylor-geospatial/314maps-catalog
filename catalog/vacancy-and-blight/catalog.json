@@ -42,8 +42,14 @@
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/market-value-analysis/collection.json",
       "type": "application/json",
       "title": "2024 Market Value Analysis"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/demolition-permits/collection.json",
+      "type": "application/json",
+      "title": "Demolition Permits"
     }
   ],
-  "portolan:collection_count": 3,
-  "updated": "2026-12-12T13:14:49Z"
+  "portolan:collection_count": 4,
+  "updated": "2026-12-12T13:19:10Z"
 }

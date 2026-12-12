@@ -206,7 +206,7 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "housing", "id": "lra-property"},
             {"source": "city", "upstream_group": "urban-development-and-planning", "id": "vacancy-composite"},
             {"source": "city", "upstream_group": "housing", "id": "market-value-analysis"},
-            # TODO: demolition-permits when published upstream.
+            {"source": "city", "upstream_group": "housing", "id": "demolition-permits"},
         ],
     },
     "housing-and-permits": {
@@ -221,7 +221,7 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "housing", "id": "electrical-permits"},
             {"source": "city", "upstream_group": "housing", "id": "mechanical-permits"},
             {"source": "city", "upstream_group": "housing", "id": "plumbing-permits"},
-            # TODO: building-permits when published upstream.
+            {"source": "city", "upstream_group": "housing", "id": "building-permits"},
         ],
     },
     "safety-and-emergency": {

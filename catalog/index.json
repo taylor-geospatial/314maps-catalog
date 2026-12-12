@@ -1,9 +1,9 @@
 {
   "id": "314maps",
   "title": "314maps — St. Louis Open Data",
-  "collection_count": 89,
-  "row_count": 15855170,
-  "updated": "2026-12-12T13:14:49Z",
+  "collection_count": 91,
+  "row_count": 15855285,
+  "updated": "2026-12-12T13:19:10Z",
   "subcatalogs": [
     {
       "id": "property-and-land",
@@ -552,6 +552,42 @@
       "upstream_id": "housing/market-value-analysis"
     },
     {
+      "id": "demolition-permits",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/demolition-permits/collection.json",
+      "subcatalog": "vacancy-and-blight",
+      "subcatalog_title": "Vacancy & Blight",
+      "title": "Demolition Permits",
+      "lead": "Demolition permits",
+      "description": "Demolition permits",
+      "keywords": [
+        "asset-parcel",
+        "contractor",
+        "inspections",
+        "permits",
+        "property address",
+        "property owner",
+        "Building Commissioner"
+      ],
+      "producer": "City of St. Louis — Building Commissioner",
+      "license": "other",
+      "spatial": true,
+      "format": "geoparquet",
+      "crs": null,
+      "rows": 24,
+      "bytes": 8948,
+      "bbox": [
+        -90.30136138006509,
+        38.56969786839114,
+        -90.18669817559795,
+        38.701471820140334
+      ],
+      "data": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/demolition-permits/demolition-permits.parquet",
+      "thumbnail": null,
+      "updated": "2026-12-12T12:41:33+00:00",
+      "source_catalog": "city",
+      "upstream_id": "housing/demolition-permits"
+    },
+    {
       "id": "occupancy-permits",
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/occupancy-permits/collection.json",
       "subcatalog": "housing-and-permits",
@@ -689,6 +725,43 @@
       "updated": "2026-12-09T12:51:55+00:00",
       "source_catalog": "city",
       "upstream_id": "housing/plumbing-permits"
+    },
+    {
+      "id": "building-permits",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/collection.json",
+      "subcatalog": "housing-and-permits",
+      "subcatalog_title": "Housing & Permits",
+      "title": "Building Permits",
+      "lead": "Data on commercial, industrial, and residential building permits in the City of St.",
+      "description": "Data on commercial, industrial, and residential building permits in the City of St. Louis",
+      "keywords": [
+        "asset-building",
+        "asset-parcel",
+        "contractor",
+        "inspections",
+        "permits",
+        "property address",
+        "property owner",
+        "Building Commissioner"
+      ],
+      "producer": "City of St. Louis — Building Commissioner",
+      "license": "other",
+      "spatial": true,
+      "format": "geoparquet",
+      "crs": null,
+      "rows": 91,
+      "bytes": 2486,
+      "bbox": [
+        -90.3204988703377,
+        38.53298868754094,
+        -90.17505144558082,
+        38.77434508151282
+      ],
+      "data": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/building-permits.parquet",
+      "thumbnail": null,
+      "updated": "2026-12-12T12:41:33+00:00",
+      "source_catalog": "city",
+      "upstream_id": "housing/building-permits"
     },
     {
       "id": "crime",
