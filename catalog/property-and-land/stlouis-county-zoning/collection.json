@@ -5,7 +5,7 @@
   "description": "Zoning district boundaries in unincorporated St. Louis County, Missouri. Incorporated municipalities set their own zoning and are not covered here.",
   "stac_extensions": [
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
     "https://stac-extensions.github.io/table/v1.2.0/schema.json"
   ],
