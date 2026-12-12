@@ -1,0 +1,347 @@
+{
+  "type": "Collection",
+  "id": "economy-and-business/community-improvement-districts",
+  "stac_version": "1.1.0",
+  "description": "Community improvement districts (CIDs) within the City of Saint Louis. CIDs are established by the section of Missouri statute known as the \"Community Improvement District Act\". More info: [http://revisor.mo.gov/main/OneSection.aspx?section=67.1401&bid=3019&hl=](http://revisor.mo.gov/main/OneSection.aspx?section=67.1401&bid=3019&hl=)",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 98,
+  "table:row_count": 98,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int32"
+    },
+    {
+      "name": "Name",
+      "type": "string"
+    },
+    {
+      "name": "ASR_ID",
+      "type": "int32"
+    },
+    {
+      "name": "Active",
+      "type": "string"
+    },
+    {
+      "name": "DistrictTy",
+      "type": "string"
+    },
+    {
+      "name": "MainContac",
+      "type": "string"
+    },
+    {
+      "name": "MainCont_1",
+      "type": "string"
+    },
+    {
+      "name": "AltContact",
+      "type": "string"
+    },
+    {
+      "name": "AltConta_1",
+      "type": "string"
+    },
+    {
+      "name": "GeneralEma",
+      "type": "string"
+    },
+    {
+      "name": "MtgDateTim",
+      "type": "string"
+    },
+    {
+      "name": "MtgLocatio",
+      "type": "string"
+    },
+    {
+      "name": "F501c3",
+      "type": "string"
+    },
+    {
+      "name": "SLACO_Memb",
+      "type": "string"
+    },
+    {
+      "name": "Notes",
+      "type": "string"
+    },
+    {
+      "name": "LastUpdate",
+      "type": "string"
+    },
+    {
+      "name": "ID",
+      "type": "int32"
+    },
+    {
+      "name": "Ordinance",
+      "type": "int32"
+    },
+    {
+      "name": "BoardBill",
+      "type": "int32"
+    },
+    {
+      "name": "Session",
+      "type": "string"
+    },
+    {
+      "name": "OrdLink",
+      "type": "string"
+    },
+    {
+      "name": "Wards",
+      "type": "int32"
+    },
+    {
+      "name": "Active0424",
+      "type": "int32"
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double"
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:styles": [
+    "styles/default"
+  ],
+  "updated": "2026-08-05T01:04:57+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "urban-development-and-planning",
+          "title": "Urban Development and Planning"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "st-louis-development-corporation",
+          "title": "St. Louis Development Corporation"
+        }
+      ]
+    }
+  ],
+  "title": "Community Improvement Districts (CIDs)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.30713731553881,
+          38.533567987293786,
+          -90.17536578387251,
+          38.77397279793857
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "cid",
+    "taxing districts",
+    "St. Louis Development Corporation"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — St. Louis Development Corporation",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=58"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "community-improvement-districts": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/community-improvement-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Community Improvement Districts (CIDs) (GeoParquet)",
+      "file:size": 76631,
+      "file:checksum": "12209af0cd9b4d368320e608fab6860a138e7e6cff75fc12e3beab4ea8b7890a8d10",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "community-improvement-districts-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/community-improvement-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "community-improvement-districts (vector tiles)",
+      "file:size": 153076,
+      "file:checksum": "12208d3421b4ec47a0c8afd1190a0d67283b8b5a565865b8a8b4eccee2b8b0a4341d",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "CIDs by status",
+      "description": "The 98 community improvement districts: 70 active (green), 21 inactive (gray), 7 unrecorded (light).",
+      "file:size": 1213,
+      "file:checksum": "122019568a2c8a4fa3db59fa6c91b7e4cb58de9b3f8d638cd02bfc23ec9c309f6d84",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "District boundaries",
+      "description": "Outlines only.",
+      "file:size": 508,
+      "file:checksum": "1220aa9e6b0fda2b2a9cf530c338de170ce57b9711c03749fdf5e370fa984ebf399f",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-labeled": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/styles/style-labeled.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Labeled CIDs",
+      "description": "Districts with names.",
+      "file:size": 1104,
+      "file:checksum": "12200c5e13a654aac49afe94c23292e4466d2cbf424d880c42561220b04adb5a4aa1",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/thumbnail.png",
+      "type": "image/png",
+      "title": "Community Improvement Districts (CIDs) rendered with the default style",
+      "file:size": 386385,
+      "file:checksum": "1220f739eab182b711e20c8c7066defd82ad7e535ee363d4c99f1c110d256172302c",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source": {
+      "href": "https://static.stlouis-mo.gov/open-data/SLDC/TAXING-DISTRICTS/CID/STLCIDs.geojson",
+      "type": "application/geo+json",
+      "title": "Community improvement districts (GeoJSON)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 223953,
+      "file:checksum": "1220f9836fabaee1ca8c31a1e3bf914fc8e1d6980a86717b3343dbd904c68ac430a7",
+      "description": "The file this collection was built from. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    },
+    "source-shapefile": {
+      "href": "https://static.stlouis-mo.gov/open-data/SLDC/TAXING-DISTRICTS/CID/STLCIDs_Shapefile.zip",
+      "type": "application/zip",
+      "title": "Community improvement districts (zipped Shapefile)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 69167,
+      "file:checksum": "12209f4eb7de3135b20e9edcfff5ae418001218fd30660883e5e339c9f6afeba0976",
+      "description": "The city's own alternate distribution of this layer. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/community-improvement-districts/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Economy & Business"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/community-improvement-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "community-improvement-districts"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=58",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=58",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    }
+  ]
+}

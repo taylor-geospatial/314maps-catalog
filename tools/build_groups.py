@@ -7,7 +7,11 @@ Writes, under `--catalog-root` (default `catalog/`):
   so the root resolves inside this product.
 * `<group>/catalog.json` — one per group in `tools/groups.py`. `root`/`parent`
   links are relative; every `child` link is an ABSOLUTE URL pointing at the
-  upstream collection.json in the city or county catalog.
+  collection's NESTED copy inside this product —
+  `{CATALOG_BASE}/<group>/<index_id>/collection.json` — which is either a
+  hand-authored national stub or the metadata-only projection written by
+  `tools/build_collections.py`. Run that tool before this one; the bytes still
+  live upstream, only ~25 KB of JSON per collection is projected here.
 
 Why each group must be a real file here: the 314maps web app derives its home
 page category links as `${CATALOG_BASE}/${group}/catalog.json`, so a group that
@@ -133,7 +137,11 @@ def build_group(group_id, group, docs, include_stubs=False, updated=None):
         doc = docs.get((group_id, G.index_id(entry))) or {}
         links.append({
             "rel": "child",
-            "href": G.collection_url(entry),
+            # The nested copy in THIS product: a hand-authored national stub,
+            # or the metadata-only projection tools/build_collections.py writes
+            # of an upstream collection. Absolute, like the stubs have always
+            # been (AGENTS.md, "National stubs", rule 4) — one rule, not two.
+            "href": G.nested_collection_url(group_id, entry),
             "type": "application/json",
             "title": doc.get("title") or entry["id"],
         })

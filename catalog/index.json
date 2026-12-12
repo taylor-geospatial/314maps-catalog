@@ -1,9 +1,9 @@
 {
   "id": "314maps",
   "title": "314maps — St. Louis Open Data",
-  "collection_count": 91,
-  "row_count": 15855285,
-  "updated": "2026-12-12T13:19:10Z",
+  "collection_count": 95,
+  "row_count": 15867138,
+  "updated": "2026-12-12T14:21:30Z",
   "subcatalogs": [
     {
       "id": "property-and-land",
@@ -15,13 +15,13 @@
       "id": "vacancy-and-blight",
       "title": "Vacancy & Blight",
       "href": "./vacancy-and-blight/catalog.json",
-      "description": "Land Reutilization Authority holdings, the city's parcel-level vacancy composite, and the Market Value Analysis — the three layers used together to map abandonment, blight, and reinvestment potential across St. Louis."
+      "description": "Land Reutilization Authority holdings, the city's parcel-level vacancy composite, the Building Division's vacant-building register, demolition permits, and the Market Value Analysis — the layers used together to map abandonment, blight, and reinvestment potential across St. Louis."
     },
     {
       "id": "housing-and-permits",
       "title": "Housing & Permits",
       "href": "./housing-and-permits/catalog.json",
-      "description": "Occupancy, electrical, mechanical, and plumbing permit records from the City of St. Louis Building Division — the permit trail behind construction, renovation, and reoccupation."
+      "description": "Occupancy, electrical, mechanical, plumbing and building permit records from the City of St. Louis Building Division, with the inspections that follow them — the permit and enforcement trail behind construction, renovation, and reoccupation."
     },
     {
       "id": "safety-and-emergency",
@@ -45,7 +45,7 @@
       "id": "environment-and-risk",
       "title": "Environment & Risk",
       "href": "./environment-and-risk/catalog.json",
-      "description": "Floodplains and flood control structures, the citywide street tree and Forest Park tree inventories, the Overture land, land cover, land use, and water extracts, and FEMA flood hazard areas for St. Louis County."
+      "description": "Floodplains, flood control structures and MSD combined sewer overflow areas, the citywide street tree and Forest Park tree inventories, the Overture land, land cover, land use, and water extracts, and FEMA flood hazard areas for St. Louis County."
     },
     {
       "id": "economy-and-business",
@@ -69,7 +69,7 @@
   "collections": [
     {
       "id": "parcels",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/parcels/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/parcels/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "Parcels",
@@ -100,7 +100,7 @@
     },
     {
       "id": "parcels-history",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/parcels-history/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/parcels-history/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "Parcels (Historical, 1997-2020)",
@@ -132,7 +132,7 @@
     },
     {
       "id": "land-use",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/land-use/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "Strategic Land Use Plan",
@@ -165,7 +165,7 @@
     },
     {
       "id": "zoning",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/zoning/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/zoning/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "Zoning",
@@ -195,7 +195,7 @@
     },
     {
       "id": "city-blocks",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-blocks/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/city-blocks/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "City Blocks",
@@ -226,7 +226,7 @@
     },
     {
       "id": "property-sales",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/property-sales/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "Property Sales",
@@ -258,7 +258,7 @@
     },
     {
       "id": "property-taxes",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/property-taxes/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/property-taxes/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "Property Taxes",
@@ -291,7 +291,7 @@
     },
     {
       "id": "tax-abated-parcels",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/tax-abated-parcels/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "Tax-abated Parcels",
@@ -321,7 +321,7 @@
     },
     {
       "id": "overture-addresses",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-addresses/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/overture-addresses/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "Overture Addresses",
@@ -354,7 +354,7 @@
     },
     {
       "id": "overture-buildings",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-buildings/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/overture-buildings/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "Overture Buildings",
@@ -388,7 +388,7 @@
     },
     {
       "id": "stlouis-county-zoning",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/stlouis-county-zoning/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "Zoning in Unincorporated Areas",
@@ -416,7 +416,7 @@
     },
     {
       "id": "stlouis-gazetteer",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/stlouis-gazetteer/collection.json",
       "subcatalog": "property-and-land",
       "subcatalog_title": "Property & Land",
       "title": "St. Louis Gazetteer & Address Index",
@@ -452,7 +452,7 @@
     },
     {
       "id": "lra-property",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/lra-property/collection.json",
       "subcatalog": "vacancy-and-blight",
       "subcatalog_title": "Vacancy & Blight",
       "title": "LRA Property",
@@ -487,7 +487,7 @@
     },
     {
       "id": "vacancy-composite",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacancy-composite/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/vacancy-composite/collection.json",
       "subcatalog": "vacancy-and-blight",
       "subcatalog_title": "Vacancy & Blight",
       "title": "Parcel Vacancy Composite",
@@ -519,7 +519,7 @@
     },
     {
       "id": "market-value-analysis",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/market-value-analysis/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/market-value-analysis/collection.json",
       "subcatalog": "vacancy-and-blight",
       "subcatalog_title": "Vacancy & Blight",
       "title": "2024 Market Value Analysis",
@@ -553,7 +553,7 @@
     },
     {
       "id": "demolition-permits",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/demolition-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/demolition-permits/collection.json",
       "subcatalog": "vacancy-and-blight",
       "subcatalog_title": "Vacancy & Blight",
       "title": "Demolition Permits",
@@ -588,8 +588,38 @@
       "upstream_id": "housing/demolition-permits"
     },
     {
+      "id": "vacant-buildings",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/vacant-buildings/collection.json",
+      "subcatalog": "vacancy-and-blight",
+      "subcatalog_title": "Vacancy & Blight",
+      "title": "Vacant Buildings",
+      "lead": "Contains a list of all vacant buildings as maintained by the Building Division inspectors, includes list of violations and invoices",
+      "description": "Contains a list of all vacant buildings as maintained by the Building Division inspectors, includes list of violations and invoices",
+      "keywords": [
+        "Building Commissioner"
+      ],
+      "producer": "City of St. Louis — Building Commissioner",
+      "license": "other",
+      "spatial": true,
+      "format": "geoparquet",
+      "crs": null,
+      "rows": 9162,
+      "bytes": 49985,
+      "bbox": [
+        -90.31800351133143,
+        38.53960863772232,
+        -90.18109218846367,
+        38.72909921502287
+      ],
+      "data": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacant-buildings/vacant-buildings.parquet",
+      "thumbnail": null,
+      "updated": "2026-12-12T13:47:30+00:00",
+      "source_catalog": "city",
+      "upstream_id": "urban-development-and-planning/vacant-buildings"
+    },
+    {
       "id": "occupancy-permits",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/occupancy-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/occupancy-permits/collection.json",
       "subcatalog": "housing-and-permits",
       "subcatalog_title": "Housing & Permits",
       "title": "Occupancy Permits",
@@ -624,7 +654,7 @@
     },
     {
       "id": "electrical-permits",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/electrical-permits/collection.json",
       "subcatalog": "housing-and-permits",
       "subcatalog_title": "Housing & Permits",
       "title": "Electrical Permits",
@@ -661,7 +691,7 @@
     },
     {
       "id": "mechanical-permits",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mechanical-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/mechanical-permits/collection.json",
       "subcatalog": "housing-and-permits",
       "subcatalog_title": "Housing & Permits",
       "title": "Mechanical Permits",
@@ -694,7 +724,7 @@
     },
     {
       "id": "plumbing-permits",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/plumbing-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/plumbing-permits/collection.json",
       "subcatalog": "housing-and-permits",
       "subcatalog_title": "Housing & Permits",
       "title": "Plumbing Permits",
@@ -728,7 +758,7 @@
     },
     {
       "id": "building-permits",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/building-permits/collection.json",
       "subcatalog": "housing-and-permits",
       "subcatalog_title": "Housing & Permits",
       "title": "Building Permits",
@@ -764,8 +794,68 @@
       "upstream_id": "housing/building-permits"
     },
     {
+      "id": "building-inspections",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/building-inspections/collection.json",
+      "subcatalog": "housing-and-permits",
+      "subcatalog_title": "Housing & Permits",
+      "title": "Building Inspections - Existing Structures",
+      "lead": "Includes building inspections that have had complaints lodged against them.",
+      "description": "Includes building inspections that have had complaints lodged against them. Includes results from violation letters to structural condemnations",
+      "keywords": [
+        "Building Commissioner"
+      ],
+      "producer": "City of St. Louis — Building Commissioner",
+      "license": "other",
+      "spatial": true,
+      "format": "geoparquet",
+      "crs": null,
+      "rows": 1277,
+      "bytes": 190234,
+      "bbox": [
+        -90.31663718063176,
+        38.54002528219566,
+        -90.18238196250417,
+        38.72502865300412
+      ],
+      "data": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/building-inspections.parquet",
+      "thumbnail": null,
+      "updated": "2026-12-12T13:47:30+00:00",
+      "source_catalog": "city",
+      "upstream_id": "housing/building-inspections"
+    },
+    {
+      "id": "housing-conservation-inspections",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/housing-conservation-inspections/collection.json",
+      "subcatalog": "housing-and-permits",
+      "subcatalog_title": "Housing & Permits",
+      "title": "Housing Conservation Inspections",
+      "lead": "List of housing conservation inspections performed by Building Division inspectors",
+      "description": "List of housing conservation inspections performed by Building Division inspectors",
+      "keywords": [
+        "Building Commissioner"
+      ],
+      "producer": "City of St. Louis — Building Commissioner",
+      "license": "other",
+      "spatial": true,
+      "format": "geoparquet",
+      "crs": null,
+      "rows": 1413,
+      "bytes": 132380,
+      "bbox": [
+        -90.31725061022719,
+        38.54002086337142,
+        -90.18627056982837,
+        38.72909921502287
+      ],
+      "data": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/housing-conservation-inspections/housing-conservation-inspections.parquet",
+      "thumbnail": null,
+      "updated": "2026-12-12T13:47:30+00:00",
+      "source_catalog": "city",
+      "upstream_id": "housing/housing-conservation-inspections"
+    },
+    {
       "id": "crime",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/crime/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/crime/collection.json",
       "subcatalog": "safety-and-emergency",
       "subcatalog_title": "Safety & Emergency",
       "title": "Crime (NIBRS)",
@@ -798,7 +888,7 @@
     },
     {
       "id": "police-districts",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/police-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/police-districts/collection.json",
       "subcatalog": "safety-and-emergency",
       "subcatalog_title": "Safety & Emergency",
       "title": "Police District Boundaries",
@@ -828,7 +918,7 @@
     },
     {
       "id": "siren-locations",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/siren-locations/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/siren-locations/collection.json",
       "subcatalog": "safety-and-emergency",
       "subcatalog_title": "Safety & Emergency",
       "title": "Siren Locations",
@@ -860,7 +950,7 @@
     },
     {
       "id": "tornado-damage-2025",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-damage-2025/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/tornado-damage-2025/collection.json",
       "subcatalog": "safety-and-emergency",
       "subcatalog_title": "Safety & Emergency",
       "title": "May 2025 Tornado Damage",
@@ -893,7 +983,7 @@
     },
     {
       "id": "esn-boundaries",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/esn-boundaries/collection.json",
       "subcatalog": "safety-and-emergency",
       "subcatalog_title": "Safety & Emergency",
       "title": "Emergency Service Number (ESN) Boundaries",
@@ -921,7 +1011,7 @@
     },
     {
       "id": "fire-districts",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/fire-districts/collection.json",
       "subcatalog": "safety-and-emergency",
       "subcatalog_title": "Safety & Emergency",
       "title": "Fire Districts",
@@ -949,7 +1039,7 @@
     },
     {
       "id": "patrol-areas",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/patrol-areas/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/patrol-areas/collection.json",
       "subcatalog": "safety-and-emergency",
       "subcatalog_title": "Safety & Emergency",
       "title": "County Police Patrol Areas",
@@ -977,7 +1067,7 @@
     },
     {
       "id": "police-departments",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/police-departments/collection.json",
       "subcatalog": "safety-and-emergency",
       "subcatalog_title": "Safety & Emergency",
       "title": "Police Departments",
@@ -1005,7 +1095,7 @@
     },
     {
       "id": "csb-311-requests",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/csb-311-requests/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "CSB Service Requests (311)",
@@ -1042,7 +1132,7 @@
     },
     {
       "id": "transit-stops",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-stops/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/transit-stops/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "Metro Transit Stops",
@@ -1078,7 +1168,7 @@
     },
     {
       "id": "transit-routes",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/transit-routes/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/transit-routes/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "Metro Transit Routes",
@@ -1114,7 +1204,7 @@
     },
     {
       "id": "streets",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/streets/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/streets/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "City Streets",
@@ -1145,7 +1235,7 @@
     },
     {
       "id": "street-permits",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/street-permits/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "Street Permits",
@@ -1177,7 +1267,7 @@
     },
     {
       "id": "street-sweeping",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/street-sweeping/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/street-sweeping/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "Street Sweeping Schedule",
@@ -1209,7 +1299,7 @@
     },
     {
       "id": "parking-meters",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/parking-meters/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/parking-meters/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "Parking Meters",
@@ -1241,7 +1331,7 @@
     },
     {
       "id": "bike-infrastructure",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/bike-infrastructure/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/bike-infrastructure/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "Bike Infrastructure",
@@ -1274,7 +1364,7 @@
     },
     {
       "id": "lead-service-lines",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/lead-service-lines/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "Lead Service Line Inventory",
@@ -1306,7 +1396,7 @@
     },
     {
       "id": "overture-infrastructure",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/overture-infrastructure/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/overture-infrastructure/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "Overture Infrastructure",
@@ -1339,7 +1429,7 @@
     },
     {
       "id": "overture-transportation",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/transportation-infrastructure-and-utilities/overture-transportation/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/overture-transportation/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "Overture Transportation",
@@ -1373,7 +1463,7 @@
     },
     {
       "id": "stlouis-county-streets",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/stlouis-county-streets/collection.json",
       "subcatalog": "services-and-infrastructure",
       "subcatalog_title": "Services & Infrastructure",
       "title": "Street Centerlines",
@@ -1401,7 +1491,7 @@
     },
     {
       "id": "acs-block-groups",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/acs-block-groups/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/acs-block-groups/collection.json",
       "subcatalog": "people-and-equity",
       "subcatalog_title": "People & Equity",
       "title": "ACS Demographics — Block Groups",
@@ -1437,7 +1527,7 @@
     },
     {
       "id": "acs-tracts",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/acs-tracts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/acs-tracts/collection.json",
       "subcatalog": "people-and-equity",
       "subcatalog_title": "People & Equity",
       "title": "ACS Demographics — Tracts",
@@ -1472,7 +1562,7 @@
     },
     {
       "id": "cdc-places",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/cdc-places/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/cdc-places/collection.json",
       "subcatalog": "people-and-equity",
       "subcatalog_title": "People & Equity",
       "title": "CDC PLACES Health Measures",
@@ -1505,7 +1595,7 @@
     },
     {
       "id": "holc-redlining",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/holc-redlining/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/holc-redlining/collection.json",
       "subcatalog": "people-and-equity",
       "subcatalog_title": "People & Equity",
       "title": "HOLC Redlining Grades (1930s)",
@@ -1539,7 +1629,7 @@
     },
     {
       "id": "lodes-commutes",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/lodes-commutes/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/lodes-commutes/collection.json",
       "subcatalog": "people-and-equity",
       "subcatalog_title": "People & Equity",
       "title": "LODES Commute Flows",
@@ -1573,7 +1663,7 @@
     },
     {
       "id": "lodes-jobs",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/lodes-jobs/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/lodes-jobs/collection.json",
       "subcatalog": "people-and-equity",
       "subcatalog_title": "People & Equity",
       "title": "LODES Jobs",
@@ -1607,7 +1697,7 @@
     },
     {
       "id": "animal-bites",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/animal-bites/collection.json",
       "subcatalog": "people-and-equity",
       "subcatalog_title": "People & Equity",
       "title": "Animal Bites",
@@ -1720,7 +1810,7 @@
     },
     {
       "id": "floodplain",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/floodplain/collection.json",
       "subcatalog": "environment-and-risk",
       "subcatalog_title": "Environment & Risk",
       "title": "Floodplain",
@@ -1752,7 +1842,7 @@
     },
     {
       "id": "flood-controls",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/flood-controls/collection.json",
       "subcatalog": "environment-and-risk",
       "subcatalog_title": "Environment & Risk",
       "title": "Flood Controls",
@@ -1782,8 +1872,38 @@
       "upstream_id": "environment/flood-controls"
     },
     {
+      "id": "msd-cso-areas",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/msd-cso-areas/collection.json",
+      "subcatalog": "environment-and-risk",
+      "subcatalog_title": "Environment & Risk",
+      "title": "MSD Combined Sewer Overflow Areas",
+      "lead": "There are five areas in Missouri that have an operational combined sewer system.",
+      "description": "There are five areas in Missouri that have an operational combined sewer system. The data represents the approximate extent of the infrastructure, as provided and updated by the designated authority.",
+      "keywords": [
+        "Metropolitan St. Louis Sewer District"
+      ],
+      "producer": "Missouri Department of Natural Resources",
+      "license": "other",
+      "spatial": true,
+      "format": "geoparquet",
+      "crs": null,
+      "rows": 1,
+      "bytes": 11224,
+      "bbox": [
+        -90.36235014309104,
+        38.53143215842443,
+        -90.1667918089124,
+        38.7740836718767
+      ],
+      "data": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/msd-cso-areas.parquet",
+      "thumbnail": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/msd-cso-areas.thumb.jpg",
+      "updated": "2026-12-12T13:47:30+00:00",
+      "source_catalog": "city",
+      "upstream_id": "environment/msd-cso-areas"
+    },
+    {
       "id": "city-trees",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/city-trees/collection.json",
       "subcatalog": "environment-and-risk",
       "subcatalog_title": "Environment & Risk",
       "title": "City Trees (Planting Sites)",
@@ -1813,7 +1933,7 @@
     },
     {
       "id": "forest-park-trees",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/forest-park-trees/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/forest-park-trees/collection.json",
       "subcatalog": "environment-and-risk",
       "subcatalog_title": "Environment & Risk",
       "title": "Forest Park Trees",
@@ -1846,7 +1966,7 @@
     },
     {
       "id": "overture-land",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-land/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/overture-land/collection.json",
       "subcatalog": "environment-and-risk",
       "subcatalog_title": "Environment & Risk",
       "title": "Overture Land",
@@ -1879,7 +1999,7 @@
     },
     {
       "id": "overture-land-cover",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-land-cover/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/overture-land-cover/collection.json",
       "subcatalog": "environment-and-risk",
       "subcatalog_title": "Environment & Risk",
       "title": "Overture Land Cover",
@@ -1912,7 +2032,7 @@
     },
     {
       "id": "overture-land-use",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-land-use/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/overture-land-use/collection.json",
       "subcatalog": "environment-and-risk",
       "subcatalog_title": "Environment & Risk",
       "title": "Overture Land Use",
@@ -1945,7 +2065,7 @@
     },
     {
       "id": "overture-water",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/overture-water/collection.json",
       "subcatalog": "environment-and-risk",
       "subcatalog_title": "Environment & Risk",
       "title": "Overture Water",
@@ -1978,7 +2098,7 @@
     },
     {
       "id": "stlouis-county-flood-hazard",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/natural-disaster-and-environmental/flood-hazard/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/stlouis-county-flood-hazard/collection.json",
       "subcatalog": "environment-and-risk",
       "subcatalog_title": "Environment & Risk",
       "title": "FEMA Flood Hazard Areas",
@@ -2162,7 +2282,7 @@
     },
     {
       "id": "business-licenses",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/business-licenses/collection.json",
       "subcatalog": "economy-and-business",
       "subcatalog_title": "Economy & Business",
       "title": "Business Licenses",
@@ -2195,7 +2315,7 @@
     },
     {
       "id": "community-improvement-districts",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/community-improvement-districts/collection.json",
       "subcatalog": "economy-and-business",
       "subcatalog_title": "Economy & Business",
       "title": "Community Improvement Districts (CIDs)",
@@ -2227,7 +2347,7 @@
     },
     {
       "id": "special-business-districts",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/special-business-districts/collection.json",
       "subcatalog": "economy-and-business",
       "subcatalog_title": "Economy & Business",
       "title": "Special Business Districts (SBDs)",
@@ -2259,7 +2379,7 @@
     },
     {
       "id": "tif-districts",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tif-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/tif-districts/collection.json",
       "subcatalog": "economy-and-business",
       "subcatalog_title": "Economy & Business",
       "title": "Tax Increment Financing (TIF) Districts",
@@ -2294,7 +2414,7 @@
     },
     {
       "id": "opportunity-zones",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/opportunity-zones/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/opportunity-zones/collection.json",
       "subcatalog": "economy-and-business",
       "subcatalog_title": "Economy & Business",
       "title": "Qualified Opportunity Zones",
@@ -2331,7 +2451,7 @@
     },
     {
       "id": "tax-sales",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/tax-sales/collection.json",
       "subcatalog": "economy-and-business",
       "subcatalog_title": "Economy & Business",
       "title": "Tax Sales",
@@ -2363,7 +2483,7 @@
     },
     {
       "id": "port-authority-district",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/port-authority-district/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/port-authority-district/collection.json",
       "subcatalog": "economy-and-business",
       "subcatalog_title": "Economy & Business",
       "title": "Port Authority District",
@@ -2395,7 +2515,7 @@
     },
     {
       "id": "overture-places",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/overture-places/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/overture-places/collection.json",
       "subcatalog": "economy-and-business",
       "subcatalog_title": "Economy & Business",
       "title": "Overture Places",
@@ -2428,7 +2548,7 @@
     },
     {
       "id": "city-boundary",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/city-boundary/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "City Boundary",
@@ -2460,7 +2580,7 @@
     },
     {
       "id": "neighborhoods",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/neighborhoods/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/neighborhoods/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "Neighborhood Boundaries",
@@ -2491,7 +2611,7 @@
     },
     {
       "id": "wards",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/wards/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "Ward Boundaries (2020)",
@@ -2521,7 +2641,7 @@
     },
     {
       "id": "wards-2010",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/wards-2010/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/wards-2010/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "Ward Boundaries (2010)",
@@ -2553,7 +2673,7 @@
     },
     {
       "id": "zip-codes",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/zip-codes/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/zip-codes/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "ZIP Codes",
@@ -2585,7 +2705,7 @@
     },
     {
       "id": "election-precincts",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-precincts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/election-precincts/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "Election Wards & Precincts",
@@ -2618,7 +2738,7 @@
     },
     {
       "id": "election-results-nov-2024",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/election-results-nov-2024/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "November 2024 Election Results by Precinct",
@@ -2651,7 +2771,7 @@
     },
     {
       "id": "polling-places",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/polling-places/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "Polling Centers",
@@ -2683,7 +2803,7 @@
     },
     {
       "id": "overture-divisions",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/overture-divisions/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/overture-divisions/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "Overture Divisions",
@@ -2718,7 +2838,7 @@
     },
     {
       "id": "county-boundary",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/county-boundary/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "County Boundary",
@@ -2746,7 +2866,7 @@
     },
     {
       "id": "municipal-boundaries",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/municipal-boundaries/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/municipal-boundaries/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "Municipal Boundaries",
@@ -2774,7 +2894,7 @@
     },
     {
       "id": "council-districts",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/council-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/council-districts/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "County Council Districts (2022 Plan)",
@@ -2802,7 +2922,7 @@
     },
     {
       "id": "tax-code-boundaries",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/tax-code-boundaries/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "Tax Code Boundaries",
@@ -2830,7 +2950,7 @@
     },
     {
       "id": "stlouis-county-zip-codes",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/zip-codes/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/stlouis-county-zip-codes/collection.json",
       "subcatalog": "civic-and-boundaries",
       "subcatalog_title": "Civic & Boundaries",
       "title": "ZIP Codes",
@@ -2858,7 +2978,7 @@
     },
     {
       "id": "schools",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/schools/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/schools/collection.json",
       "subcatalog": "community-and-culture",
       "subcatalog_title": "Community & Culture",
       "title": "City Public Schools",
@@ -2890,7 +3010,7 @@
     },
     {
       "id": "parks",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/leisure-and-culture/parks/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/parks/collection.json",
       "subcatalog": "community-and-culture",
       "subcatalog_title": "Community & Culture",
       "title": "City Parks",
@@ -2925,7 +3045,7 @@
     },
     {
       "id": "historic-districts",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/historic-districts/collection.json",
       "subcatalog": "community-and-culture",
       "subcatalog_title": "Community & Culture",
       "title": "Historic Districts",
@@ -2955,7 +3075,7 @@
     },
     {
       "id": "historic-landmarks",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/historic-landmarks/collection.json",
       "subcatalog": "community-and-culture",
       "subcatalog_title": "Community & Culture",
       "title": "Historic Landmarks",
@@ -2987,7 +3107,7 @@
     },
     {
       "id": "neighborhood-organizations",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/community/neighborhood-organizations/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/neighborhood-organizations/collection.json",
       "subcatalog": "community-and-culture",
       "subcatalog_title": "Community & Culture",
       "title": "Neighborhood Organizations",
@@ -3018,7 +3138,7 @@
     },
     {
       "id": "county-parks",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/parks/county-parks/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/county-parks/collection.json",
       "subcatalog": "community-and-culture",
       "subcatalog_title": "Community & Culture",
       "title": "County Park Boundaries",

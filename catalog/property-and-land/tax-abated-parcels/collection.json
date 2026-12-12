@@ -1,0 +1,802 @@
+{
+  "type": "Collection",
+  "id": "property-and-land/tax-abated-parcels",
+  "stac_version": "1.1.0",
+  "description": "Parcels within the City of Saint Louis that have obtained and activated an abatement on real estate taxes.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 1440,
+  "table:row_count": 1440,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int32"
+    },
+    {
+      "name": "LowerAsrParcelId",
+      "type": "string"
+    },
+    {
+      "name": "ColParcelId",
+      "type": "string"
+    },
+    {
+      "name": "ColCityBlock",
+      "type": "int32"
+    },
+    {
+      "name": "ColParcel",
+      "type": "int32"
+    },
+    {
+      "name": "PrimAddrRecNum",
+      "type": "int32"
+    },
+    {
+      "name": "AddrType",
+      "type": "string"
+    },
+    {
+      "name": "LowAddrNum",
+      "type": "int32"
+    },
+    {
+      "name": "LowAddrSuf",
+      "type": "string"
+    },
+    {
+      "name": "HighAddrNum",
+      "type": "int32"
+    },
+    {
+      "name": "HighAddrSuf",
+      "type": "string"
+    },
+    {
+      "name": "NLC",
+      "type": "int32"
+    },
+    {
+      "name": "PARITY",
+      "type": "string"
+    },
+    {
+      "name": "StPreDir",
+      "type": "string"
+    },
+    {
+      "name": "StName",
+      "type": "string"
+    },
+    {
+      "name": "StType",
+      "type": "string"
+    },
+    {
+      "name": "StSufDir",
+      "type": "string"
+    },
+    {
+      "name": "StdUnitNum",
+      "type": "string"
+    },
+    {
+      "name": "OWNERNAME",
+      "type": "string"
+    },
+    {
+      "name": "OWNERNAME2",
+      "type": "string"
+    },
+    {
+      "name": "OWNERADDR",
+      "type": "string"
+    },
+    {
+      "name": "OWNERCITY",
+      "type": "string"
+    },
+    {
+      "name": "OWNERSTATE",
+      "type": "string"
+    },
+    {
+      "name": "OwnerCountry",
+      "type": "string"
+    },
+    {
+      "name": "OWNERZIP",
+      "type": "string"
+    },
+    {
+      "name": "OwnerRank",
+      "type": "string"
+    },
+    {
+      "name": "LegalDesc1",
+      "type": "string"
+    },
+    {
+      "name": "LegalDesc2",
+      "type": "string"
+    },
+    {
+      "name": "LegalDesc3",
+      "type": "string"
+    },
+    {
+      "name": "LegalDesc4",
+      "type": "string"
+    },
+    {
+      "name": "LegalDesc5",
+      "type": "string"
+    },
+    {
+      "name": "AsrClassCode",
+      "type": "int32"
+    },
+    {
+      "name": "AsrLandUse1",
+      "type": "int32",
+      "description": "Assessor land-use code (city 'Assessor Land Use' vocabulary; see parcels.AsrLandUse1)."
+    },
+    {
+      "name": "AsrLanduse2",
+      "type": "int32"
+    },
+    {
+      "name": "RedevPhase",
+      "type": "int32"
+    },
+    {
+      "name": "RedevYearEnd",
+      "type": "int32"
+    },
+    {
+      "name": "RedevPhase2",
+      "type": "int32"
+    },
+    {
+      "name": "RedevYearEnd2",
+      "type": "int32"
+    },
+    {
+      "name": "VacantLot",
+      "type": "int32"
+    },
+    {
+      "name": "SpecBusDist",
+      "type": "int32"
+    },
+    {
+      "name": "SpecBusDist2",
+      "type": "int32"
+    },
+    {
+      "name": "TIFDist",
+      "type": "int32"
+    },
+    {
+      "name": "LendingAgcy",
+      "type": "int32"
+    },
+    {
+      "name": "Condominium",
+      "type": "int32"
+    },
+    {
+      "name": "NbrOfUnits",
+      "type": "int32"
+    },
+    {
+      "name": "NbrOfApts",
+      "type": "int32"
+    },
+    {
+      "name": "FRONTAGE",
+      "type": "double"
+    },
+    {
+      "name": "LANDAREA",
+      "type": "int32"
+    },
+    {
+      "name": "RecDailyDate",
+      "type": "int64"
+    },
+    {
+      "name": "RecDailyNum",
+      "type": "int32"
+    },
+    {
+      "name": "RecBookNum",
+      "type": "string"
+    },
+    {
+      "name": "RecPageNum",
+      "type": "int32"
+    },
+    {
+      "name": "AsdLand",
+      "type": "int32"
+    },
+    {
+      "name": "AsdImprove",
+      "type": "int32"
+    },
+    {
+      "name": "AsdTotal",
+      "type": "int32"
+    },
+    {
+      "name": "BillLand",
+      "type": "int32"
+    },
+    {
+      "name": "BillImprove",
+      "type": "int32"
+    },
+    {
+      "name": "BillTotal",
+      "type": "int32"
+    },
+    {
+      "name": "AprLand",
+      "type": "int32"
+    },
+    {
+      "name": "CostAprImprove",
+      "type": "int32"
+    },
+    {
+      "name": "AsmtAppealYear",
+      "type": "int32"
+    },
+    {
+      "name": "AsmtAppealNum",
+      "type": "int32"
+    },
+    {
+      "name": "AsmtAppealType",
+      "type": "string"
+    },
+    {
+      "name": "PriorAsdDate",
+      "type": "string"
+    },
+    {
+      "name": "PriorAsdLand",
+      "type": "int32"
+    },
+    {
+      "name": "PriorAsdImprove",
+      "type": "int32"
+    },
+    {
+      "name": "PriorAsdTotal",
+      "type": "int32"
+    },
+    {
+      "name": "PriorTaxAmt",
+      "type": "int32"
+    },
+    {
+      "name": "CDALandUse1",
+      "type": "int32"
+    },
+    {
+      "name": "CDALandUse2",
+      "type": "int32"
+    },
+    {
+      "name": "LRMSUnitNum",
+      "type": "string"
+    },
+    {
+      "name": "Zoning",
+      "type": "string"
+    },
+    {
+      "name": "NbrOfBldgsRes",
+      "type": "int32"
+    },
+    {
+      "name": "NbrOfBldgsCom",
+      "type": "int32"
+    },
+    {
+      "name": "FirstYearBuilt",
+      "type": "int32"
+    },
+    {
+      "name": "LastYearBuilt",
+      "type": "int32"
+    },
+    {
+      "name": "ResSalePrice",
+      "type": "int32"
+    },
+    {
+      "name": "ResSaleDate",
+      "type": "int64"
+    },
+    {
+      "name": "VacBldgYear",
+      "type": "int32"
+    },
+    {
+      "name": "GeoCityBlockPart",
+      "type": "double"
+    },
+    {
+      "name": "WARD10",
+      "type": "int32"
+    },
+    {
+      "name": "PRECINCT10",
+      "type": "int32"
+    },
+    {
+      "name": "INSPAREA10",
+      "type": "int32"
+    },
+    {
+      "name": "Ward00",
+      "type": "int32"
+    },
+    {
+      "name": "PRECINCT02",
+      "type": "int32"
+    },
+    {
+      "name": "PRECINCT04",
+      "type": "int32"
+    },
+    {
+      "name": "NBRHD",
+      "type": "int32"
+    },
+    {
+      "name": "CDADIST",
+      "type": "int32"
+    },
+    {
+      "name": "CDASUBDIST",
+      "type": "int32"
+    },
+    {
+      "name": "POLICEDIST",
+      "type": "int32"
+    },
+    {
+      "name": "CensTract10",
+      "type": "double"
+    },
+    {
+      "name": "CensBlock10",
+      "type": "int32"
+    },
+    {
+      "name": "CensBlock00",
+      "type": "double"
+    },
+    {
+      "name": "Ward90",
+      "type": "int32"
+    },
+    {
+      "name": "Precinct90",
+      "type": "int32"
+    },
+    {
+      "name": "CensBlock90",
+      "type": "double"
+    },
+    {
+      "name": "HouseConsDist",
+      "type": "int32"
+    },
+    {
+      "name": "ASRNBRHD",
+      "type": "int32"
+    },
+    {
+      "name": "EntZone",
+      "type": "int32"
+    },
+    {
+      "name": "IMPACTAREA",
+      "type": "int32"
+    },
+    {
+      "name": "CTDArea",
+      "type": "int32"
+    },
+    {
+      "name": "LEAFAREA",
+      "type": "int32"
+    },
+    {
+      "name": "ZIP",
+      "type": "int32"
+    },
+    {
+      "name": "OnFloodBlock",
+      "type": "int32"
+    },
+    {
+      "name": "SpecParcelType",
+      "type": "string"
+    },
+    {
+      "name": "SubParcelType",
+      "type": "string"
+    },
+    {
+      "name": "NbrOfSubAccts",
+      "type": "int32"
+    },
+    {
+      "name": "NbrOfCondos",
+      "type": "int32"
+    },
+    {
+      "name": "LRMSParcel",
+      "type": "int32"
+    },
+    {
+      "name": "AcctPrimary",
+      "type": "int32"
+    },
+    {
+      "name": "HANDLE",
+      "type": "string",
+      "description": "Citywide parcel handle (join key to the parcels collections)."
+    },
+    {
+      "name": "OWNEROCC",
+      "type": "string"
+    },
+    {
+      "name": "FirstDate",
+      "type": "int64"
+    },
+    {
+      "name": "LastDate",
+      "type": "int64"
+    },
+    {
+      "name": "OwnerUpdate",
+      "type": "int64"
+    },
+    {
+      "name": "OwnerCode",
+      "type": "int32"
+    },
+    {
+      "name": "SITEADDR",
+      "type": "string"
+    },
+    {
+      "name": "SQFT",
+      "type": "int32"
+    },
+    {
+      "name": "ParcelId",
+      "type": "string"
+    },
+    {
+      "name": "WARD",
+      "type": "int32"
+    },
+    {
+      "name": "TaxBalance",
+      "type": "double"
+    },
+    {
+      "name": "PropertyClassCode",
+      "type": "int32"
+    },
+    {
+      "name": "IsAbatedProperty",
+      "type": "int32",
+      "description": "Flag that the parcel has an active tax abatement (this collection shares the full assessor parcel schema — see the parcels collection for the other columns)."
+    },
+    {
+      "name": "AbatementStartYear",
+      "type": "int32",
+      "description": "First tax year of the abatement period."
+    },
+    {
+      "name": "AbatementEndYear",
+      "type": "int32",
+      "description": "Last tax year of the abatement period."
+    },
+    {
+      "name": "SpecBusDist3",
+      "type": "int32"
+    },
+    {
+      "name": "Ward20",
+      "type": "int32"
+    },
+    {
+      "name": "Precinct20",
+      "type": "int32"
+    },
+    {
+      "name": "InspArea20",
+      "type": "int32"
+    },
+    {
+      "name": "CensTract20",
+      "type": "int32"
+    },
+    {
+      "name": "CensBlock20",
+      "type": "int32"
+    },
+    {
+      "name": "MaintZoneWC",
+      "type": "int32"
+    },
+    {
+      "name": "TransDevDist",
+      "type": "int32"
+    },
+    {
+      "name": "CityBlock",
+      "type": "double"
+    },
+    {
+      "name": "Parcel",
+      "type": "int32"
+    },
+    {
+      "name": "Shape.STArea()",
+      "type": "double"
+    },
+    {
+      "name": "Shape.STLength()",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:styles": [
+    "styles/default"
+  ],
+  "updated": "2026-08-05T01:04:57+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "business-and-industry",
+          "title": "Business and Industry"
+        },
+        {
+          "id": "urban-development-and-planning",
+          "title": "Urban Development and Planning"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "st-louis-development-corporation",
+          "title": "St. Louis Development Corporation"
+        }
+      ]
+    }
+  ],
+  "title": "Tax-abated Parcels",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31351928596133,
+          38.53498170097803,
+          -90.18332955134359,
+          38.748069216321845
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "City of St. Louis — St. Louis Development Corporation",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=61"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "tax-abated-parcels": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/tax-abated-parcels.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Tax-abated Parcels (GeoParquet)",
+      "file:size": 468224,
+      "file:checksum": "1220d389acc8651c64da5c690d83195047a64c26a5143fb429512cc2c75923786ff4",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "tax-abated-parcels-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/tax-abated-parcels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "tax-abated-parcels (vector tiles)",
+      "file:size": 323920,
+      "file:checksum": "1220ff680fc33a6d929964a261ba8983ca9358c8bcafe4d7cb9f43855f5fc56673c6",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Abatements by start year",
+      "description": "1,440 parcels with active real-estate tax abatements, stepped by when the abatement began (2001-2025).",
+      "file:size": 1348,
+      "file:checksum": "1220ded37cede0838d6e47456757cde16f0e10702d1fc65fea133ab4945cbe8b6b01",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-expiring": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/styles/style-expiring.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Still abated after 2026?",
+      "description": "Green where the abatement runs past 2026, gray where it has expired or expires this year.",
+      "file:size": 1109,
+      "file:checksum": "1220b7b8a8434aa25ddd2416d1b544ce09e8cf695793012d0bda97bfa0a5573325c0",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-solid": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/styles/style-solid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "All abated parcels",
+      "description": "Every abated parcel in one color, for overlay on the parcel fabric.",
+      "file:size": 548,
+      "file:checksum": "12204ac439899ad1b76d8d35db41b9df92d96192daaec90bfe85d0f26d9928b384c3",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/thumbnail.png",
+      "type": "image/png",
+      "title": "Tax-abated Parcels rendered with the default style",
+      "file:size": 378332,
+      "file:checksum": "12200794c8469218627125fc24c71a01b746c06367b5e9fa60ff21e3aa7fd3ef0212",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source": {
+      "href": "https://static.stlouis-mo.gov/open-data/SLDC/TAX-ABATEMENT/taxabatedparcels.geojson",
+      "type": "application/geo+json",
+      "title": "Tax-abated parcels (GeoJSON)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 4354993,
+      "file:checksum": "1220c9e8b9595f259fb75f99e56c3631cbb96fb2ee0abaeeeb72d541710cfad2ac1d",
+      "description": "The file this collection was built from. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    },
+    "source-shapefile": {
+      "href": "https://static.stlouis-mo.gov/open-data/SLDC/TAX-ABATEMENT/taxabatedparcels.zip",
+      "type": "application/zip",
+      "title": "Tax-abated parcels (zipped Shapefile)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 577815,
+      "file:checksum": "1220240920acb1304ae4177ee9ca3be71fc429a4d3dd43cf25b951c5c2ee5a344180",
+      "description": "The city's own alternate distribution of this layer. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "keywords": [
+    "St. Louis Development Corporation"
+  ],
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/tax-abated-parcels/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Property & Land"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/tax-abated-parcels.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "tax-abated-parcels"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=61",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-abated-parcels/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=61",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    }
+  ]
+}

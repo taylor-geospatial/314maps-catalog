@@ -1,0 +1,281 @@
+{
+  "type": "Collection",
+  "id": "civic-and-boundaries/tax-code-boundaries",
+  "stac_version": "1.1.0",
+  "description": "Tax code areas in St. Louis County, Missouri. A tax code is the combination of taxing districts that applies to a property.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "MultiPolygon",
+  "geoparquet:feature_count": 126,
+  "table:row_count": 126,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int32",
+      "description": "Esri system row identifier. Unique within the layer but not stable across refreshes of the source, so do not use it as a join key between this mirror and a later copy."
+    },
+    {
+      "name": "MUNICIPALITY",
+      "type": "string",
+      "description": "Name of the municipality the feature falls in. Unincorporated county is represented differently per layer; check each collection's own notes before assuming a blank means unknown."
+    },
+    {
+      "name": "MUNI",
+      "type": "string",
+      "description": "Short municipality name or abbreviation used by the county."
+    },
+    {
+      "name": "MUNICODE",
+      "type": "string",
+      "description": "County municipality code, zero-padded to three characters. Derived: `000` marks unincorporated county and is the most common value."
+    },
+    {
+      "name": "LABELTXT",
+      "type": "int32",
+      "description": "Map label the county uses for the tax code polygon."
+    },
+    {
+      "name": "SQ_MILES",
+      "type": "double",
+      "description": "Area in square miles as published by the county. Computed upstream in the native State Plane CRS, so it is more trustworthy than an area recomputed from the reprojected WGS84 geometry in this file."
+    },
+    {
+      "name": "created_date",
+      "type": "timestamp[ms, tz=+00:00]",
+      "description": "Esri system timestamp: when the row was first created."
+    },
+    {
+      "name": "last_edited_date",
+      "type": "timestamp[ms, tz=+00:00]",
+      "description": "Esri system timestamp: when the row was last edited. The most reliable indication of how current an individual feature is, since the county publishes no per-layer currency statement."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "Esri globally unique row identifier (GUID). Unlike OBJECTID this is intended to be stable across edits, so it is the better key when comparing this mirror against a future refresh."
+    },
+    {
+      "name": "MUNICIP",
+      "type": "string",
+      "description": "Municipality name associated with the tax code area."
+    },
+    {
+      "name": "VEP_ID",
+      "type": "int32",
+      "description": "County tax code identifier. Undocumented: the county publishes no lookup table for these values, so the number cannot be resolved to a named taxing arrangement here. Derived: values run in the 1000s and are mostly unique per polygon."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 12,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.3076171,
+    38.7197965,
+    12
+  ],
+  "pmtiles:layers": [
+    "tax-code-boundaries"
+  ],
+  "title": "Tax Code Boundaries",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.7361761448005,
+          38.38780752558651,
+          -90.11769485575401,
+          38.891753
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County GIS Service Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/e29e81a922e6419abdcfa2c3300f03f3_3"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "tax-code-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/tax-code-boundaries.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Tax Code Boundaries — GeoParquet",
+      "description": "126 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. VEP_ID identifies the tax code, but the county publishes no lookup table for it.",
+      "file:size": 877445,
+      "file:checksum": "12207272f91d750c70188525480faafbf3c0a6e59f4ff3362be6afbc0d8f1ff63b62",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/README.md",
+      "type": "text/markdown",
+      "title": "Tax Code Boundaries — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 6695,
+      "file:checksum": "122014e9b4cd7c8574d48482a0fb6f8f38fab8105a6e41f18493e6e1203b9e04cbc5",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "tax-code-boundaries-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/tax-code-boundaries.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Tax Code Boundaries — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `tax-code-boundaries`, for use with this collection's styles. 126 polygons.",
+      "file:size": 461653,
+      "file:checksum": "1220edd18bd5329231f6e46c4f6eaebc9f82647eca796db3a39707d2cccdbf12db71",
+      "roles": [
+        "visual"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Tax code area",
+      "description": "The 126 tax code areas in St. Louis County, covering 88 distinct municipal codes. A tax code is the particular combination of taxing districts - school, fire, library, municipal - that applies to a property, so these boundaries are where a property's total levy changes.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1996,
+      "file:checksum": "122062ac33ce5669e31a821dfd86082b613fe2b6137e14451ca9914023b651f35cbf"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/tax-code-boundaries.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Tax Code Boundaries — thumbnail",
+      "description": "Preview of tax code boundaries rendered with this collection's default style at full extent.",
+      "file:size": 71214,
+      "file:checksum": "1220ab1336b7067d2dcc8e37423d86e5d2473a509d75987e209934dd7ba0ddd05eba",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "styles/style-area": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/styles/style-area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Tax code area size",
+      "description": "Area in square miles, in the same quartile steps as the municipal boundaries view so the two can be read side by side.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1453,
+      "file:checksum": "1220b7dc8cf942c49d3f63022ffb1894d2ec5e8437bd354ee870a2ca249004a03cb4"
+    },
+    "styles/style-incorporation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/styles/style-incorporation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Incorporated or unincorporated",
+      "description": "Tax code areas split by whether a municipality taxes them, which is the single biggest determinant of the levy. Compare with the Municipal Boundaries collection: the two do not align everywhere, because taxing districts are not municipal boundaries.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1299,
+      "file:checksum": "12206579372838ce98f3c724393d184cb50896dd160a9e1964267a4929bfe9ae94d1"
+    },
+    "styles/style-reference": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/styles/style-reference.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Outline reference",
+      "description": "Tax code outlines only, for overlaying on parcels or zoning.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1381,
+      "file:checksum": "1220ecaa02b261b4f00e70dac4958b223d7585a1a8c95ebcf6a4ff5ac782335357fc"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/tax-code-boundaries/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Civic & Boundaries"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/e29e81a922e6419abdcfa2c3300f03f3_3",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/county-services/tax-code-boundaries/tax-code-boundaries.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "tax-code-boundaries"
+      ]
+    }
+  ]
+}

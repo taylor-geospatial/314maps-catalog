@@ -1,0 +1,400 @@
+{
+  "type": "Collection",
+  "id": "economy-and-business/business-licenses",
+  "stac_version": "1.1.0",
+  "description": "Business licenses as of October 2025, from SLDC.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 6239,
+  "table:row_count": 6239,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "Score",
+      "type": "double"
+    },
+    {
+      "name": "Match_type",
+      "type": "string"
+    },
+    {
+      "name": "Match_addr",
+      "type": "string"
+    },
+    {
+      "name": "IN_SingleLine",
+      "type": "string",
+      "description": "The city's service labels this field 'Single Line Input'."
+    },
+    {
+      "name": "USER_Doc_Nbr_",
+      "type": "int32",
+      "description": "The city's service labels this field 'Doc Nbr.'."
+    },
+    {
+      "name": "USER_Tax_Year",
+      "type": "int32",
+      "description": "The city's service labels this field 'Tax Year'."
+    },
+    {
+      "name": "USER_Status_Cd_",
+      "type": "int32",
+      "description": "The city's service labels this field 'Status Cd.'."
+    },
+    {
+      "name": "USER_Trade_Name",
+      "type": "string",
+      "description": "The city's service labels this field 'Trade Name'."
+    },
+    {
+      "name": "USER_DocType",
+      "type": "string",
+      "description": "The city's service labels this field 'DocType'."
+    },
+    {
+      "name": "USER_Tax_Period",
+      "type": "int32",
+      "description": "The city's service labels this field 'Tax Period'."
+    },
+    {
+      "name": "USER_Date_Business_Started",
+      "type": "string",
+      "description": "The city's service labels this field 'Date Business Started'."
+    },
+    {
+      "name": "USER_House_Nbr_",
+      "type": "int32",
+      "description": "The city's service labels this field 'House Nbr.'."
+    },
+    {
+      "name": "USER_House_Sfx_",
+      "type": "string",
+      "description": "The city's service labels this field 'House Sfx.'."
+    },
+    {
+      "name": "USER_House_Unit",
+      "type": "string",
+      "description": "The city's service labels this field 'House Unit'."
+    },
+    {
+      "name": "USER_St__Dir_",
+      "type": "string",
+      "description": "The city's service labels this field 'St. Dir.'."
+    },
+    {
+      "name": "USER_Property_St__Name",
+      "type": "string",
+      "description": "The city's service labels this field 'Property St. Name'."
+    },
+    {
+      "name": "USER_St__Type",
+      "type": "string",
+      "description": "The city's service labels this field 'St. Type'."
+    },
+    {
+      "name": "USER_Zip_Cd_",
+      "type": "int32",
+      "description": "The city's service labels this field 'Zip Cd.'."
+    },
+    {
+      "name": "USER_Street_Address",
+      "type": "string",
+      "description": "The city's service labels this field 'Street Address'."
+    },
+    {
+      "name": "USER_HQ_Owner_Cd_",
+      "type": "string",
+      "description": "The city's service labels this field 'HQ Owner Cd.'."
+    },
+    {
+      "name": "USER_Owner_Business_HQ_Name",
+      "type": "string",
+      "description": "The city's service labels this field 'Owner/Business HQ Name'."
+    },
+    {
+      "name": "USER_Mailing_Address_Line_1",
+      "type": "string",
+      "description": "The city's service labels this field 'Mailing Address Line 1'."
+    },
+    {
+      "name": "USER_Mailing_Address_Line_2",
+      "type": "string",
+      "description": "The city's service labels this field 'Mailing Address Line 2'."
+    },
+    {
+      "name": "USER_Mailing_Address_Line_3",
+      "type": "string",
+      "description": "The city's service labels this field 'Mailing Address Line 3'."
+    },
+    {
+      "name": "USER_Ward_Nbr_",
+      "type": "int32",
+      "description": "The city's service labels this field 'Ward Nbr.'."
+    },
+    {
+      "name": "USER_City_Block",
+      "type": "int32",
+      "description": "The city's service labels this field 'City Block'."
+    },
+    {
+      "name": "USER_CDA_Neighborhood",
+      "type": "int32",
+      "description": "The city's service labels this field 'CDA Neighborhood'."
+    },
+    {
+      "name": "USER_CDA_Subdistrict",
+      "type": "int32",
+      "description": "The city's service labels this field 'CDA Subdistrict'."
+    },
+    {
+      "name": "USER_Nbr__Of_Employees",
+      "type": "int32",
+      "description": "The city's service labels this field 'Nbr. Of Employees'."
+    },
+    {
+      "name": "USER_Space_Use_Cd_",
+      "type": "int32",
+      "description": "The city's service labels this field 'Space Use Cd.'."
+    },
+    {
+      "name": "USER_Business_Phone",
+      "type": "string",
+      "description": "The city's service labels this field 'Business Phone'."
+    },
+    {
+      "name": "USER_Contact_Name",
+      "type": "string",
+      "description": "The city's service labels this field 'Contact Name'."
+    },
+    {
+      "name": "USER_Business_E_Mail",
+      "type": "string",
+      "description": "The city's service labels this field 'Business E-Mail'."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 806176,
+  "portolan:asset_count": 1,
+  "title": "Business Licenses",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31803288233131,
+          38.537709831821836,
+          -90.18101621192292,
+          38.76869128000458
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "assets": {
+    "business-licenses": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/business-licenses.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 806176,
+      "file:checksum": "1220ecb0208eb17e6686b2fae266b5a8b659344a83b3097818123bb1e506670ee52b",
+      "roles": [
+        "data"
+      ],
+      "title": "Business Licenses (GeoParquet)",
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "business-licenses-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/business-licenses.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Business Licenses (PMTiles)",
+      "file:size": 9740343,
+      "file:checksum": "122037dea341b606b34525d65b49f11b289a2ca679128465348c759b458441d7099a",
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Business licenses",
+      "description": "6,239 licensed businesses as of October 2025.",
+      "file:size": 823,
+      "file:checksum": "1220d8f7e518bed4a9a1b947fbbc1eca8c6b1bdcc408f64653fa0a5fd6dbb7a616e6"
+    },
+    "styles/style-bold": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/styles/style-bold.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "High-visibility",
+      "description": "Larger blue markers.",
+      "file:size": 810,
+      "file:checksum": "1220e49e649b85f47366f9d4d3bf1ae37b768d91de44b61502d74dc2ab93576a6800"
+    },
+    "styles/style-plain": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/styles/style-plain.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Locations only",
+      "description": "Neutral points.",
+      "file:size": 726,
+      "file:checksum": "122030df7de8eac87a453811555c167f118d0b31241a7bb84cab0934083bab23d8a3"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Business Licenses rendered with the default style",
+      "file:size": 246874,
+      "file:checksum": "12201c56836f04c36fb9c3e855800c766d218abff7a9c6050b4c1610b72126ce814e",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "styles/style-employees": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/styles/style-employees.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "By employees",
+      "description": "Graduated by the licence's reported employee count.",
+      "file:size": 1769,
+      "file:checksum": "12205c255bd6d053da626b822c0d3037365055d474e7b1996da89b3650b693fcf412"
+    }
+  },
+  "updated": "2026-08-05T19:58:51+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "business-and-industry",
+          "title": "Business and Industry"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "st-louis-development-corporation",
+          "title": "St. Louis Development Corporation"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "business",
+    "licenses",
+    "sldc",
+    "St. Louis Development Corporation"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — St. Louis Development Corporation",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/SLDC/Business_Licenses_as_of_October_2025/FeatureServer"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/business-licenses/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Economy & Business"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/SLDC/Business_Licenses_as_of_October_2025/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/business-licenses.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "business-licenses"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/SLDC/Business_Licenses_as_of_October_2025/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    }
+  ]
+}

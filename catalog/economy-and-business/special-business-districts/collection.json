@@ -1,0 +1,338 @@
+{
+  "type": "Collection",
+  "id": "economy-and-business/special-business-districts",
+  "stac_version": "1.1.0",
+  "description": "Special business districts (SBDs) within the City of Saint Louis. SBDs are established by Missouri statute. More Info: [http://revisor.mo.gov/main/OneChapter.aspx?chapter=67](http://revisor.mo.gov/main/OneChapter.aspx?chapter=67)",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Polygon",
+  "geoparquet:feature_count": 22,
+  "table:row_count": 22,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "Name",
+      "type": "string"
+    },
+    {
+      "name": "ASR_ID",
+      "type": "int64"
+    },
+    {
+      "name": "Active",
+      "type": "string"
+    },
+    {
+      "name": "DistrictTy",
+      "type": "string"
+    },
+    {
+      "name": "MainContac",
+      "type": "string"
+    },
+    {
+      "name": "MainCont_1",
+      "type": "string"
+    },
+    {
+      "name": "AltContact",
+      "type": "string"
+    },
+    {
+      "name": "AltConta_1",
+      "type": "string"
+    },
+    {
+      "name": "GeneralEma",
+      "type": "string"
+    },
+    {
+      "name": "MtgDateTim",
+      "type": "string"
+    },
+    {
+      "name": "MtgLocatio",
+      "type": "string"
+    },
+    {
+      "name": "F501c3",
+      "type": "string"
+    },
+    {
+      "name": "SLACO_Memb",
+      "type": "string"
+    },
+    {
+      "name": "Notes",
+      "type": "string"
+    },
+    {
+      "name": "LastUpdate",
+      "type": "string"
+    },
+    {
+      "name": "ID",
+      "type": "int64"
+    },
+    {
+      "name": "Ordinance",
+      "type": "int64"
+    },
+    {
+      "name": "BoardBill",
+      "type": "int64"
+    },
+    {
+      "name": "Session",
+      "type": "string"
+    },
+    {
+      "name": "OrdLink",
+      "type": "string"
+    },
+    {
+      "name": "Wards",
+      "type": "int64"
+    },
+    {
+      "name": "Active0424",
+      "type": "int64"
+    },
+    {
+      "name": "Shape__Are",
+      "type": "decimal128(18, 11)"
+    },
+    {
+      "name": "Shape__Len",
+      "type": "decimal128(18, 11)"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 75758,
+  "portolan:asset_count": 6,
+  "portolan:styles": [
+    "styles/default",
+    "styles/style-boundaries",
+    "styles/style-labeled"
+  ],
+  "updated": "2026-08-05T01:12:53+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "business-and-industry",
+          "title": "Business and Industry"
+        },
+        {
+          "id": "urban-development-and-planning",
+          "title": "Urban Development and Planning"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "st-louis-development-corporation",
+          "title": "St. Louis Development Corporation"
+        }
+      ]
+    }
+  ],
+  "title": "Special Business Districts (SBDs)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31400838630158,
+          38.562378757005,
+          -90.18091048460606,
+          38.716173826575705
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "sbd",
+    "taxing districts",
+    "St. Louis Development Corporation"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — St. Louis Development Corporation",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=62"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "special-business-districts": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/special-business-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Special Business Districts (SBDs) (GeoParquet)",
+      "file:size": 28824,
+      "file:checksum": "12207dd8f70e914722d6bb06439daffd311956be54deecf1673c244c43e7ea950f47",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "special-business-districts-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/special-business-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "special-business-districts (vector tiles)",
+      "file:size": 66737,
+      "file:checksum": "1220783186ae6749340a6e33032c3f4f8d61edbbee6d8b267ae27b696d24c02fde7c",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "SBDs by status",
+      "description": "The 22 special business districts by active status.",
+      "file:size": 1144,
+      "file:checksum": "1220a8916942c62050a14d1f8744a15320e55b461993a61efd9dd960c4c6babce3c5",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "District boundaries",
+      "description": "Outlines only.",
+      "file:size": 498,
+      "file:checksum": "12203828e01c6cf2584c6eae2819d31d6c511b28ee2bed7b3676efa8c69a0af8cc8b",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-labeled": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/styles/style-labeled.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Labeled SBDs",
+      "description": "Districts with names.",
+      "file:size": 1089,
+      "file:checksum": "1220cdcc43d159332ac778edbbf99453ce4e8675b6be48eaf1d4ecda273f9e349ad6",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/thumbnail.png",
+      "type": "image/png",
+      "title": "Special Business Districts (SBDs) rendered with the default style",
+      "file:size": 377626,
+      "file:checksum": "122091599d3f3c63bc1f6cb9cc0df571f82b409740a594118f1ee9d6e8de8a1a8fbc",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source": {
+      "href": "https://static.stlouis-mo.gov/open-data/SLDC/TAXING-DISTRICTS/SBD/STLSBDs_Shapefile.zip",
+      "type": "application/zip",
+      "title": "Special business districts (zipped Shapefile)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 26784,
+      "file:checksum": "1220436fc1683898a49a2da5298cb1c6e40b6fc958353d1868033276759bb247ec50",
+      "description": "The file this collection was built from. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/special-business-districts/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Economy & Business"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/special-business-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "special-business-districts"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=62",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=62",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    }
+  ]
+}

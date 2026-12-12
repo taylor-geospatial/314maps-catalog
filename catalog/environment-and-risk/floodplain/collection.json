@@ -1,0 +1,298 @@
+{
+  "type": "Collection",
+  "id": "environment-and-risk/floodplain",
+  "stac_version": "1.1.0",
+  "description": "Floodplain areas for the City of St. Louis, from the city's Floodplain map service.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Polygon",
+  "geoparquet:feature_count": 329,
+  "table:row_count": 329,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "FLD_AR_ID",
+      "type": "string"
+    },
+    {
+      "name": "FLD_ZONE",
+      "type": "string"
+    },
+    {
+      "name": "FLOODWAY",
+      "type": "string"
+    },
+    {
+      "name": "SFHA_TF",
+      "type": "string"
+    },
+    {
+      "name": "STATIC_BFE",
+      "type": "double"
+    },
+    {
+      "name": "V_DATUM",
+      "type": "string"
+    },
+    {
+      "name": "DEPTH",
+      "type": "double"
+    },
+    {
+      "name": "LEN_UNIT",
+      "type": "string"
+    },
+    {
+      "name": "VELOCITY",
+      "type": "double"
+    },
+    {
+      "name": "VEL_UNIT",
+      "type": "string"
+    },
+    {
+      "name": "AR_REVERT",
+      "type": "string"
+    },
+    {
+      "name": "BFE_REVERT",
+      "type": "double"
+    },
+    {
+      "name": "DEP_REVERT",
+      "type": "double"
+    },
+    {
+      "name": "SOURCE_CIT",
+      "type": "string"
+    },
+    {
+      "name": "FLOOD_TYPE",
+      "type": "string"
+    },
+    {
+      "name": "Shape",
+      "type": "binary"
+    },
+    {
+      "name": "Shape_Length",
+      "type": "double"
+    },
+    {
+      "name": "Shape_Area",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 3832336,
+  "portolan:asset_count": 1,
+  "updated": "2026-08-05T16:51:48+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "environment",
+          "title": "Environment"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "information-technology-services-agency",
+          "title": "Information Technology Services Agency"
+        }
+      ]
+    }
+  ],
+  "title": "Floodplain",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.3201259834653,
+          38.53185912114462,
+          -90.16641519244041,
+          38.7743561708264
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "floodplain",
+    "fema",
+    "Information Technology Services Agency"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Information Technology Services Agency",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/STLOUIS/Floodplain/MapServer"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "floodplain": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/floodplain.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Floodplain (GeoParquet)",
+      "file:size": 3832336,
+      "file:checksum": "12207447760874a87254c913b9004383433c9ccca8be98731bad37f014bef1344c49",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "floodplain-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/floodplain.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Floodplain (PMTiles)",
+      "file:size": 705708,
+      "file:checksum": "1220907922fd2aa141927e8d2d3582da24a0d6eac38027156cd0403862b410a8b8b2",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Flood zones",
+      "description": "FEMA flood zones: AE 1-percent-annual-chance in blue, 0.2-percent in light blue, levee-protected X zones teal.",
+      "file:size": 1319,
+      "file:checksum": "1220b07ba1aa98418e20ed257d6ef28b1c58a68173dfd33904748d386e9534370400",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Zone boundaries",
+      "description": "Outlines only.",
+      "file:size": 462,
+      "file:checksum": "122031b21afedf316e15e146b6b9f00afed2ccf451d5da97de92ecdf63fa2b4e4ecc",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-sfha": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/styles/style-sfha.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Special flood hazard area",
+      "description": "Just the regulatory SFHA (SFHA_TF = T) in blue against the rest.",
+      "file:size": 1034,
+      "file:checksum": "1220d0c79c3ccc61709ad964fab05938dac8e8f26fb7da0a0327ccbcdfe704abc904",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/thumbnail.png",
+      "type": "image/png",
+      "title": "Floodplain rendered with the default style",
+      "file:size": 393007,
+      "file:checksum": "1220977d67cba96e2ed041e9cdf598e6ce1335811b0642f6b0c21daab79922818fdd",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/floodplain/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/STLOUIS/Floodplain/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/floodplain/floodplain.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "floodplain"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/STLOUIS/Floodplain/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    }
+  ]
+}

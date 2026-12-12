@@ -191,15 +191,15 @@ GROUP_MAP = {
             {"source": "county", "upstream_group": "urban-planning", "id": "zoning",
              "index_id": "stlouis-county-zoning"},
             {"source": "city", "upstream_group": "government", "id": "stlouis-gazetteer"},
-            # TODO: demolition-permits when published upstream.
         ],
     },
     "vacancy-and-blight": {
         "title": "Vacancy & Blight",
         "description": (
             "Land Reutilization Authority holdings, the city's parcel-level "
-            "vacancy composite, and the Market Value Analysis — the three "
-            "layers used together to map abandonment, blight, and "
+            "vacancy composite, the Building Division's vacant-building "
+            "register, demolition permits, and the Market Value Analysis — "
+            "the layers used together to map abandonment, blight, and "
             "reinvestment potential across St. Louis."
         ),
         "collections": [
@@ -207,13 +207,20 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "urban-development-and-planning", "id": "vacancy-composite"},
             {"source": "city", "upstream_group": "housing", "id": "market-value-analysis"},
             {"source": "city", "upstream_group": "housing", "id": "demolition-permits"},
+            # The Building Division's vacant-building register, with its
+            # violations and invoices. Not in the app's pending-id drafts, so
+            # placed here rather than in housing-and-permits: it is an
+            # inventory of vacant structures, which is this group's subject,
+            # not a permit trail.
+            {"source": "city", "upstream_group": "urban-development-and-planning", "id": "vacant-buildings"},
         ],
     },
     "housing-and-permits": {
         "title": "Housing & Permits",
         "description": (
-            "Occupancy, electrical, mechanical, and plumbing permit records "
-            "from the City of St. Louis Building Division — the permit trail "
+            "Occupancy, electrical, mechanical, plumbing and building permit "
+            "records from the City of St. Louis Building Division, with the "
+            "inspections that follow them — the permit and enforcement trail "
             "behind construction, renovation, and reoccupation."
         ),
         "collections": [
@@ -222,6 +229,10 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "housing", "id": "mechanical-permits"},
             {"source": "city", "upstream_group": "housing", "id": "plumbing-permits"},
             {"source": "city", "upstream_group": "housing", "id": "building-permits"},
+            # Inspections, in the group the app's pending-id drafts assign
+            # them to (DATASET_SUBCATALOGS: 'housing-and-permits').
+            {"source": "city", "upstream_group": "housing", "id": "building-inspections"},
+            {"source": "city", "upstream_group": "housing", "id": "housing-conservation-inspections"},
         ],
     },
     "safety-and-emergency": {
@@ -267,7 +278,6 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "transportation-infrastructure-and-utilities", "id": "overture-transportation"},
             {"source": "county", "upstream_group": "transportation", "id": "streets",
              "index_id": "stlouis-county-streets"},
-            # TODO: transit-routes, transit-stops when published upstream.
         ],
     },
     "people-and-equity": {
@@ -296,14 +306,16 @@ GROUP_MAP = {
     "environment-and-risk": {
         "title": "Environment & Risk",
         "description": (
-            "Floodplains and flood control structures, the citywide street "
-            "tree and Forest Park tree inventories, the Overture land, land "
-            "cover, land use, and water extracts, and FEMA flood hazard areas "
-            "for St. Louis County."
+            "Floodplains, flood control structures and MSD combined sewer "
+            "overflow areas, the citywide street tree and Forest Park tree "
+            "inventories, the Overture land, land cover, land use, and water "
+            "extracts, and FEMA flood hazard areas for St. Louis County."
         ),
         "collections": [
             {"source": "city", "upstream_group": "environment", "id": "floodplain"},
             {"source": "city", "upstream_group": "environment", "id": "flood-controls"},
+            # DATASET_SUBCATALOGS in the app's drafts assigns this group.
+            {"source": "city", "upstream_group": "environment", "id": "msd-cso-areas"},
             {"source": "city", "upstream_group": "environment", "id": "city-trees"},
             {"source": "city", "upstream_group": "environment", "id": "forest-park-trees"},
             {"source": "city", "upstream_group": "environment", "id": "overture-land"},
@@ -409,8 +421,37 @@ def upstream_path(entry: dict) -> str:
 
 
 def collection_url(entry: dict) -> str:
-    """Absolute URL of the upstream collection.json this entry points at."""
+    """Absolute URL of the upstream collection.json this entry points at.
+
+    This is where the metadata is *read from*: the city or county mirror for a
+    city/county entry, and this product's own base for a stub (a stub has no
+    upstream — it is authored here). It is NOT what the group catalogs and
+    ``index.json`` link to; those use ``nested_collection_url`` below.
+    """
     return f"{source_base(entry['source'])}/{upstream_path(entry)}/collection.json"
+
+
+def nested_path(group_id: str, entry: dict) -> str:
+    """Path of this collection *inside this product*, no leading slash.
+
+    ``<group>/<index_id>`` — the path the 314maps app derives for a dataset by
+    string concatenation, so a file must exist there (see F6 in
+    ``build_groups.py``). For a stub this is identical to ``upstream_path``,
+    because a stub's ``upstream_group`` is the group it sits in here.
+    """
+    return f"{group_id}/{index_id(entry)}"
+
+
+def nested_collection_url(group_id: str, entry: dict) -> str:
+    """Absolute URL of this collection's nested copy under the 314maps base.
+
+    Every collection in this product — a national stub authored here, or a
+    metadata-only projection of an upstream collection written by
+    ``tools/build_collections.py`` — is reachable at this URL. The app refuses
+    to open a STAC document that is not nested under its catalogUrl, and all
+    of its internal dataset links resolve to exactly this shape.
+    """
+    return f"{CATALOG_BASE}/{nested_path(group_id, entry)}/collection.json"
 
 
 def asset_url(entry: dict, href: str) -> str:

@@ -1,0 +1,283 @@
+{
+  "type": "Collection",
+  "id": "environment-and-risk/overture-water",
+  "stac_version": "1.1.0",
+  "description": "Water features from the Overture base theme: ocean and inland water bodies, sourced from OpenStreetMap by translating its `natural` and `waterway` tags. For St. Louis that is above all the Mississippi River, plus the River des Peres, park lakes, and ponds, classified by `subtype` and `class`. Overture documents this data well: the [base theme guide](https://docs.overturemaps.org/guides/base/) covers what the theme models, how Overture builds it, and how to query it, and the schema reference gives every field of its feature type — [`water`](https://docs.overturemaps.org/schema/reference/base/water/).\n\nUnlike everything else in this catalog, this is **not** City of St. Louis data: it comes from the [Overture Maps Foundation](https://overturemaps.org/), a collaborative project building open, interoperable map data for the world. This collection is a St. Louis extract of that global dataset — everything inside the city's bounding box, which also takes in the Illinois shore of the Mississippi (East St. Louis, Cahokia Heights) — included here to demonstrate how a city's open-data catalog can blend in other St. Louis-relevant open data alongside the city's own. The GeoParquet was extracted from Overture release 2026-07-22.0. The map tiles reference Overture's own global PMTiles for release 2026-11-18.0 — the tiles behind [explore.overturemaps.org](https://explore.overturemaps.org/) — because Overture removes older tile builds from its bucket. The map can therefore show slightly newer features than the extract.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 1144,
+  "table:row_count": 1144,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Overture feature ID — per the schema, 'a feature ID. This may be an ID associated with the Global Entity Reference System (GERS) if—and-only-if the feature represents an entity that is part of GERS.' GERS IDs are intended to be stable across Overture's monthly releases, which makes this the key for attaching your own data to an Overture feature and for joining to any other GERS-enabled dataset. See the [GERS overview](https://docs.overturemaps.org/gers/)."
+    },
+    {
+      "name": "names",
+      "type": "struct<primary: string, common: map<string, string ('common')>, rules: list<element: struct<variant: string, language: string, perspectives: struct<mode: string, countries: list<element: string>>, value: string, between: list<element: double>, side: string>>>",
+      "description": "Names of the feature. `primary` is the most commonly used name; `common` holds translations keyed by IETF BCP-47 language tag; `rules` carries the variants that cannot be expressed as a simple common name (official, alternate, short), each optionally scoped to a `between` range along the geometry or to one `side` of a road. Schema reference: [names](https://docs.overturemaps.org/schema/reference/common/names/)."
+    },
+    {
+      "name": "subtype",
+      "type": "string",
+      "description": "The type of water body, such as a river, ocean or lake. One of canal, human_made, lake, ocean, physical, pond, reservoir, river, spring, stream, wastewater, water. Schema reference: [water_subtype](https://docs.overturemaps.org/schema/reference/base/types/water_subtype/)."
+    },
+    {
+      "name": "class",
+      "type": "string",
+      "description": "Further description of the type of water, a long list of values including river, stream, canal, ditch, drain, lake, pond, reservoir, basin, moat, swimming_pool, reflecting_pool, waterfall, spring and dock — translated from the OpenStreetMap `natural` and `waterway` tags. Schema reference: [water_class](https://docs.overturemaps.org/schema/reference/base/types/water_class/)."
+    },
+    {
+      "name": "sources",
+      "type": "list<element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, confidence: double, between: list<element: double>>>",
+      "description": "Per-property provenance. An array of source records, each naming the `property` it covers in JSON Pointer notation plus the source `dataset`, its `license` (an SPDX identifier where one is available; null means contact the data provider for terms), the `record_id` used, an `update_time`, and for ML-derived data a `confidence`. Every feature carries a root-level entry that is the default source for any property without a more specific one. Schema reference: [sources](https://docs.overturemaps.org/schema/reference/common/sources/)."
+    },
+    {
+      "name": "source_tags",
+      "type": "map<string, string ('source_tags')>",
+      "description": "Attributes from the original OpenStreetMap feature passed straight through as a string-to-string map. The base theme lifts the tags it models into typed columns (`height`, `surface`, `wikidata` and the rest); whatever is left but still relevant stays here. Schema reference: [source_tags](https://docs.overturemaps.org/schema/reference/base/types/source_tags/)."
+    },
+    {
+      "name": "level",
+      "type": "int32",
+      "description": "Z-order of the feature, where 0 is visual level — a stacking hint for rendering overlapping features. Not an above-or-below-ground flag: negative values may still be above ground. Schema reference: [level](https://docs.overturemaps.org/schema/reference/common/level/)."
+    },
+    {
+      "name": "wikidata",
+      "type": "string",
+      "description": "Wikidata item ID for the feature if available, as found on [wikidata.org](https://www.wikidata.org/) — the OpenStreetMap `wikidata` tag lifted to a top-level Overture property."
+    },
+    {
+      "name": "is_intermittent",
+      "type": "bool",
+      "description": "Whether the feature is intermittent — dry for part of the year."
+    },
+    {
+      "name": "is_salt",
+      "type": "bool",
+      "description": "Whether the feature is salt water."
+    },
+    {
+      "name": "version",
+      "type": "int32",
+      "description": "Version number of the feature, incremented in each Overture release where the geometry or attributes of this feature changed. Schema reference: [feature_version](https://docs.overturemaps.org/schema/reference/common/feature_version/)."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "WKB geometry in EPSG:4326: polygons for water bodies, lines for watercourse centerlines, points for features such as springs. Geometries crossing the edge of the St. Louis bounding box were clipped to it, so the Mississippi and its Illinois-side channels stop at the box."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Covering bounding box (xmin, ymin, xmax, ymax) for the row's geometry. Not an Overture schema column: Overture's own bbox was dropped and this one rebuilt by gpio during conversion, with row-group statistics, so a spatial filter can skip most of the file over the network."
+    }
+  ],
+  "portolan:total_size_bytes": 480195,
+  "portolan:asset_count": 1,
+  "title": "Overture Water",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32051856117901,
+          38.53199630293254,
+          -90.16630892212817,
+          38.77434671879855
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-07-22T00:00:00Z",
+          "2026-07-22T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "license": "ODbL-1.0",
+  "assets": {
+    "overture-water": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/overture-water.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 480195,
+      "file:checksum": "1220f5d58e154e631d7acac257d162ad400ec1a6be22fc92d649d634afc863cb7b8a",
+      "roles": [
+        "data"
+      ],
+      "title": "Overture Water (GeoParquet)",
+      "description": "St. Louis bounding-box extract of this Overture theme's release GeoParquet, geometries clipped to the box."
+    },
+    "overture-water-tiles": {
+      "href": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/base.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Overture base theme (PMTiles, global)",
+      "description": "Overture's global vector tiles for the base theme, release 2026-11-18.0 — newer than the 2026-07-22.0 GeoParquet extract, because Overture removes older tile builds from its bucket. Served from the Overture Maps Foundation's public bucket, not from this mirror, and not clipped to St. Louis. The styles select this collection's layers (water) from them."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Water by subtype",
+      "description": "The Mississippi in deep blue, park lakes and ponds lighter, streams and canals teal — and the city's 374 swimming pools in purple. Lines (streams, drains) draw as lines, everything else as polygons.",
+      "file:size": 3518,
+      "file:checksum": "1220a45e1ee2431a40c1b453bd1bef62beceb2ee66cb0888f3deab7fed63c61f2006"
+    },
+    "styles/style-explorer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/styles/style-explorer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Explorer water",
+      "description": "One flat Explorer blue for every water feature — the basemap look.",
+      "file:size": 1085,
+      "file:checksum": "12207dd118805cae89220bc987d8ebde78d7d970d0fdaac3665bbe7699c50f1b56dc"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Overture Water rendered with the default style",
+      "file:size": 399249,
+      "file:checksum": "1220c39bbeaf303811ad49364762a60a06e18e23517f171ac5a7d51ef90ce0c173e5",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "updated": "2026-08-14T11:21:05+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "environment",
+          "title": "Environment"
+        }
+      ]
+    },
+    {
+      "scheme": "https://docs.overturemaps.org/guides/",
+      "concepts": [
+        {
+          "id": "base",
+          "title": "Overture base theme"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "overture",
+    "Overture Maps Foundation",
+    "base",
+    "water"
+  ],
+  "providers": [
+    {
+      "name": "Overture Maps Foundation",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://overturemaps.org/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "geoparquet:geometry_types": [
+    "LineString",
+    "MultiLineString",
+    "MultiPolygon",
+    "Point",
+    "Polygon"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/overture-water/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/overture-water/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://docs.overturemaps.org/attribution/",
+      "type": "text/html",
+      "title": "Overture attribution and licensing"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://docs.overturemaps.org/guides/base/",
+      "type": "text/html",
+      "title": "Overture base theme guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://docs.overturemaps.org/schema/reference/base/water/",
+      "type": "text/html",
+      "title": "Overture schema reference: water"
+    },
+    {
+      "rel": "via",
+      "href": "s3://overturemaps-us-west-2/release/2026-07-22.0/theme=base/",
+      "type": "text/html",
+      "title": "Overture release 2026-07-22.0 GeoParquet (theme=base) on S3"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/base.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "water"
+      ]
+    }
+  ]
+}

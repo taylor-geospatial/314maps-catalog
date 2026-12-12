@@ -1,0 +1,272 @@
+{
+  "type": "Collection",
+  "id": "housing-and-permits/building-permits",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "description": "Data on commercial, industrial, and residential building permits in the City of St. Louis",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.3204988703377,
+          38.53298868754094,
+          -90.17505144558082,
+          38.77434508151282
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2021-01-01T00:00:00Z",
+          "2026-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "table:row_count": 91,
+  "table:columns": [
+    {
+      "name": "Neighborhood",
+      "type": "string",
+      "description": "Neighborhood name as published on the portal's \"Building Permits By Neighborhood\" dashboard."
+    },
+    {
+      "name": "TotalNumber",
+      "type": "int64",
+      "description": "Total building permits issued in this neighborhood over the dashboard's default 2021-2026 range."
+    },
+    {
+      "name": "TotalValue",
+      "type": "double",
+      "description": "Total dollar value of building permits in this neighborhood over the same 2021-2026 range."
+    },
+    {
+      "name": "AvgDaysToIssue",
+      "type": "int64",
+      "description": "Average number of days from application to issuance for this neighborhood's permits, same range."
+    }
+  ],
+  "assets": {
+    "building-permits": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/building-permits.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Building Permits (Parquet)",
+      "description": "Plain Parquet with no geometry column, as the city publishes this data. AGENTS.md states the join that maps it.",
+      "file:size": 2486,
+      "file:checksum": "12200d77f06ec892ee397789d24fd7da53a99b8c866a28399eda2d680bb3bdcbd3e2"
+    },
+    "building-permits-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/building-permits.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Building Permits (PMTiles)",
+      "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
+      "file:size": 192576,
+      "file:checksum": "1220ae89b4ffe5c3b8e2049abb836c5079d2652903ce3d816d67871001f354cfadd5"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Building permits by neighborhood",
+      "description": "Building permits aggregated to neighborhoods — the portal's only distribution for this dataset is this pre-aggregated dashboard table, scraped verbatim: total permit count per neighborhood, 2021-2026.",
+      "file:size": 1663,
+      "file:checksum": "1220975af5d4247c8cd8d96c5520398d0fd097c5db43ec77905e5fae5a2766f586f7"
+    },
+    "styles/style-days-to-issue": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/styles/style-days-to-issue.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Average days to issue",
+      "description": "Average days from application to issuance per neighborhood — yellow (fast) to dark red (slow), light to heavy review/inspection load.",
+      "file:size": 1697,
+      "file:checksum": "1220b7512a8c1976a1b3602924ea55e99803586d5380b29bd78a254e6f5993c308e1"
+    },
+    "styles/style-solid": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/styles/style-solid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Covered neighborhoods",
+      "description": "Every neighborhood with a building-permit total in the dashboard.",
+      "file:size": 545,
+      "file:checksum": "1220484fd97c14a185d9df2010297d8a2680a08d7ad76c8f843c685d9ae1d657fe69"
+    },
+    "styles/style-value": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/styles/style-value.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Total permit value",
+      "description": "Total dollar value of building permits per neighborhood, 2021-2026 — the tornado corridor's share of the city's rebuilding spend reads clearly here even in this aggregate view.",
+      "file:size": 1777,
+      "file:checksum": "122054d362fc69f6c438cc87242b09c4a39b1039b4cd2ab3e3368cabcf29e51e842d"
+    },
+    "building-permits-joined": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/building-permits-joined.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Building Permits joined to neighborhoods (GeoParquet)",
+      "description": "The documented join of this table with the neighborhoods collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 88,
+      "table:columns": [
+        {
+          "name": "NHD_NAME",
+          "type": "string",
+          "description": "Neighborhood name from the neighborhoods collection."
+        },
+        {
+          "name": "TotalNumber",
+          "type": "int64",
+          "description": "Total building permits issued in this neighborhood over the dashboard's default 2021-2026 range."
+        },
+        {
+          "name": "TotalValue",
+          "type": "double",
+          "description": "Total dollar value of building permits in this neighborhood over the same 2021-2026 range."
+        },
+        {
+          "name": "AvgDaysToIssue",
+          "type": "int64",
+          "description": "Average number of days from application to issuance for this neighborhood's permits, same range."
+        },
+        {
+          "name": "geometry",
+          "type": "geometry('ogc:crs84')",
+          "description": "Geometry of the joined neighborhoods feature (WGS84)."
+        },
+        {
+          "name": "bbox",
+          "type": "struct(xmin double, ymin double, xmax double, ymax double)",
+          "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+        }
+      ],
+      "file:size": 44715,
+      "file:checksum": "1220f3e60feca325b0053eea4ea27e5b6a3b53d0f0980b2c8d9d5b4d88ac701ff066"
+    }
+  },
+  "title": "Building Permits",
+  "updated": "2026-12-12T12:41:33+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "building-commissioner",
+          "title": "Building Commissioner"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "asset-building",
+    "asset-parcel",
+    "contractor",
+    "inspections",
+    "permits",
+    "property address",
+    "property owner",
+    "Building Commissioner"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Building Commissioner",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=1"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/building-permits/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Housing & Permits"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/README.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=1",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=1",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/dashboards/building-permits/neighborhoods.cfm",
+      "type": "text/html",
+      "title": "Building Permits By Neighborhood — the city's own dashboard table this collection mirrors verbatim"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/building-permits.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "building-permits"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "type": "Collection",
+  "id": "property-and-land/land-use",
+  "stac_version": "1.1.0",
+  "description": "Strategic land use (SLUP),parcel, and zoning data",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 11567,
+  "table:row_count": 11567,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "FID",
+      "type": "int64"
+    },
+    {
+      "name": "OBJECTID_1",
+      "type": "int32"
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Status of the plan geography (all rows are 'Active' via the Boundary field in the current extract)."
+    },
+    {
+      "name": "SLUP_LATES",
+      "type": "string",
+      "description": "Strategic Land Use Plan category code (latest designation): NPA Neighborhood Preservation Area, NDA Neighborhood Development Area, NCA Neighborhood Commercial Area, RCA Regional Commercial Area, BIPA Business/Industrial Preservation Area, BIDA Business/Industrial Development Area, IPDA Institutional Preservation and Development Area, ROSPDA Recreational/Open Space Preservation and Development Area, SMUA Specialty Mixed Use Area, OA Opportunity Area (category names from the city's adopted 2005 Strategic Land Use Plan document)."
+    },
+    {
+      "name": "SUM_COUNTE",
+      "type": "double"
+    },
+    {
+      "name": "ORIG_FID",
+      "type": "int32"
+    },
+    {
+      "name": "Boundary",
+      "type": "string",
+      "description": "Whether the geography is the active plan boundary ('Active' in current data)."
+    },
+    {
+      "name": "NOCATS",
+      "type": "string"
+    },
+    {
+      "name": "NAME",
+      "type": "string",
+      "description": "Name of the SLUP amendment area the polygon belongs to, where applicable (e.g. '26 Midtown Corridor'); blank for unamended base-plan areas."
+    },
+    {
+      "name": "PLANNER",
+      "type": "string",
+      "description": "Planning staff member associated with the amendment record."
+    },
+    {
+      "name": "UPDATED",
+      "type": "timestamp[us]",
+      "description": "Date the record was last updated."
+    },
+    {
+      "name": "COMMENTS",
+      "type": "string",
+      "description": "Planner's free-text comments on the amendment/designation."
+    },
+    {
+      "name": "PDA_RESOLU",
+      "type": "string",
+      "description": "Planning agency resolution reference for the amendment that set this designation (PDA_RESOL_ is the truncated companion field; inferred from name)."
+    },
+    {
+      "name": "PDA_RESOL_",
+      "type": "string"
+    },
+    {
+      "name": "APPROVED",
+      "type": "string",
+      "description": "Approval date/flag for the amendment (name-based)."
+    },
+    {
+      "name": "WIP_MTG_DA",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "GEOGRAPHY",
+      "type": "string",
+      "description": "List of city block numbers / census identifiers the amendment covers (observed values are space-separated block numbers)."
+    },
+    {
+      "name": "Shape_Leng",
+      "type": "double"
+    },
+    {
+      "name": "Shape_Area",
+      "type": "double"
+    },
+    {
+      "name": "Acres",
+      "type": "double",
+      "description": "Polygon area in acres."
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "Feature area as computed by the service (ESRI Shape.STArea(), in the service's projection units)."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "Feature perimeter or length as computed by the service (ESRI Shape.STLength(), in the service's projection units)."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 5599054,
+  "portolan:asset_count": 1,
+  "updated": "2026-08-05T16:51:48+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "urban-development-and-planning",
+          "title": "Urban Development and Planning"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "planning-and-urban-design",
+          "title": "Planning and Urban Design"
+        }
+      ]
+    }
+  ],
+  "title": "Strategic Land Use Plan",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.3205682511757,
+          38.5332830931291,
+          -90.1751264641654,
+          38.7743467187954
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "slup",
+    "planning",
+    "land use",
+    "Planning and Urban Design"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Planning and Urban Design",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=78"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "land-use": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/land-use.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Strategic Land Use Plan (GeoParquet)",
+      "file:size": 5599054,
+      "file:checksum": "1220dfbfaa378923225d5c2d44b4221a929bd343ae65b5aa02b91e9a7b5e739a7003",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "land-use-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/land-use.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Strategic Land Use Plan (PMTiles)",
+      "file:size": 8363562,
+      "file:checksum": "1220aef68863c472ba83f2e90d20c037d9e29efeb8ad8c8b1a515b859a8bcf5e1255",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Strategic land use categories",
+      "description": "The Strategic Land Use Plan by its category codes (NPA neighborhood preservation is the bulk; the source publishes codes only).",
+      "file:size": 1802,
+      "file:checksum": "1220ed8edd567e2395837e30f6e8547c485668288740100f54343ef9be96707f1d6c",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-amendments": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/styles/style-amendments.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Plan amendments",
+      "description": "Where the 2005 plan has been amended (orange/red) against untouched Original designations (light).",
+      "file:size": 1237,
+      "file:checksum": "1220021c03a08eb897f30ddc5aaca59afd9641ab38fd73f03df9552b6411df21a757",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Category boundaries",
+      "description": "Outlines only.",
+      "file:size": 462,
+      "file:checksum": "122028fc3221fe17a3fe5c3f067eaeb58c67f9765bb5ee137a7c27a53d339942aa50",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/thumbnail.png",
+      "type": "image/png",
+      "title": "Strategic Land Use Plan rendered with the default style",
+      "file:size": 476957,
+      "file:checksum": "12203f9f50b041ce72ad997a5e2e8286eb7e0c6bafc5ba0af598f96cab34ab43cd0f",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source-shapefile": {
+      "href": "https://www.stlouis-mo.gov/data/upload/data-files/SLUPShapefiles2019.zip",
+      "type": "application/zip",
+      "title": "Strategic Land Use Plan 2019 (zipped Shapefiles)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 4608842,
+      "file:checksum": "1220aea74851f252d90c013786eed115539afc505e6ef4406e1f666354b521c3c4e5",
+      "description": "The 2019 SLUP shapefiles. The collection itself mirrors the 2025 plan from the live service. The city's own alternate distribution of this layer. Served upstream by www.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/land-use/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Property & Land"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=78",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/land-use/land-use.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "land-use"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=78",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Strategic_Land_Use_Plan/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

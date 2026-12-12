@@ -1,0 +1,345 @@
+{
+  "type": "Collection",
+  "id": "property-and-land/property-sales",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "description": "Dataset describes real estate sale prices for recent property sales in the city. A separate table describes codes for different type of sales.",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31943555901456,
+          38.53357652607961,
+          -90.17908577360657,
+          38.77308924033859
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1986-12-31T00:00:00Z",
+          "2026-01-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "table:row_count": 191829,
+  "table:columns": [
+    {
+      "name": "CityBlock",
+      "type": "double",
+      "description": "City block component of the sold parcel's key; Parcel and OwnerCode complete the key (see parcels)."
+    },
+    {
+      "name": "Parcel",
+      "type": "int64"
+    },
+    {
+      "name": "OwnerCode",
+      "type": "int64"
+    },
+    {
+      "name": "SaleNum",
+      "type": "int64",
+      "description": "Sequential sale number for the parcel."
+    },
+    {
+      "name": "AsrParcelId",
+      "type": "string",
+      "description": "Assessor's parcel ID (2021 numbering schema)."
+    },
+    {
+      "name": "SaleType",
+      "type": "int64",
+      "description": "Coded sale type from the city 'Sale Type' vocabulary, e.g. 11 Investor, 25 House/Vacant Lot, 36/37 Condo with/without parking, 42 Government, 46 Gift, 47-49 Exempt, 70 Foreclosure, 80 Foreclosure Sale, 61 Inter-Corporate; SaleTypeDescr carries the decoded description and SaleTypeOther any free-text type."
+    },
+    {
+      "name": "SaleTypeOther",
+      "type": "string"
+    },
+    {
+      "name": "SaleDate",
+      "type": "string",
+      "description": "Date of the sale; LRMSSaleDate is the sale date as carried in the LRMS land-records system."
+    },
+    {
+      "name": "SalePrice",
+      "type": "double",
+      "description": "Sale price in dollars."
+    },
+    {
+      "name": "NbrOfParcels",
+      "type": "int64",
+      "description": "Number of parcels included in the transaction; SalePricePerParcel is SalePrice divided across them."
+    },
+    {
+      "name": "SalePricePerParcel",
+      "type": "double"
+    },
+    {
+      "name": "SaleDocNum",
+      "type": "int64",
+      "description": "Recorder of Deeds document number for the sale."
+    },
+    {
+      "name": "LRMSSaleDate",
+      "type": "string"
+    },
+    {
+      "name": "SaleTypeDescr",
+      "type": "string"
+    }
+  ],
+  "assets": {
+    "property-sales": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/property-sales.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Property Sales (Parquet)",
+      "description": "Plain Parquet with no geometry column, as the city publishes this data. AGENTS.md states the join that maps it.",
+      "file:size": 2462849,
+      "file:checksum": "122088e0e4fe6a9ec288e2fe1fff7fb627f1905d09ee1b1672b8977d6d260a8c5f7d"
+    },
+    "property-sales-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/property-sales.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Property Sales (PMTiles)",
+      "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
+      "file:size": 14417857,
+      "file:checksum": "122081938be9ede3dfd994cdb32c3d7fc218007c667fb0512f137fc900fd748c3e49"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Property Sales rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing.",
+      "file:size": 440682,
+      "file:checksum": "1220484d6d05202ed60ab96183b95306427a3ec1b4041e6c868844d965b4d2ebb853"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Sale price",
+      "description": "Recorded sales joined to parcel geometry, stepped by sale price; a parcel appears once per sale.",
+      "file:size": 1386,
+      "file:checksum": "12209323c67f7f71325303f4f27a7ed69527dd4a91a5952f79d6f6cae0ef315e9103"
+    },
+    "styles/style-price-per-sqft": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/styles/style-price-per-sqft.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Price per square foot",
+      "description": "Sale price divided by the parcel's lot area — the cleanest way to compare land value across parcel sizes (steps at $1, $4, $10, $25, $60 per sq ft of lot).",
+      "file:size": 1541,
+      "file:checksum": "12201bc2360ac354d06b4b00b5065d90deec331a10a4f8b97648f436bfabd2f65d43"
+    },
+    "styles/style-solid": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/styles/style-solid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "All sold parcels",
+      "description": "Every parcel with a recorded sale.",
+      "file:size": 507,
+      "file:checksum": "122052fe2aab6ea3586ff61f970f82030fa92c02c2dccd6490a7cd1a7ca62cf6b4f8"
+    },
+    "styles/style-year": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/styles/style-year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Sale year",
+      "description": "Sales stepped by decade, 2020s in red.",
+      "file:size": 1237,
+      "file:checksum": "1220cdf948972743d64bea79c3b5b6e77aeb486d8edd4af81ccbe4b978465e482787"
+    },
+    "property-sales-joined": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/property-sales-joined.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Property Sales joined to parcels (GeoParquet)",
+      "description": "The documented join of this table with the parcels collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 191040,
+      "table:columns": [
+        {
+          "name": "AsrParcelId",
+          "type": "string",
+          "description": "Assessor's parcel ID (2021 numbering schema)."
+        },
+        {
+          "name": "SalePrice",
+          "type": "double",
+          "description": "Sale price in dollars."
+        },
+        {
+          "name": "SaleTypeDescr",
+          "type": "string",
+          "description": "Sale type name joined from the source MDB's CdSaleType lookup table."
+        },
+        {
+          "name": "SALE_YEAR",
+          "type": "int32",
+          "description": "Year parsed from SaleDate."
+        },
+        {
+          "name": "PricePerSqFt",
+          "type": "double",
+          "description": "SalePrice divided by the joined parcel's LANDAREA, rounded to two decimals."
+        },
+        {
+          "name": "geometry",
+          "type": "blob",
+          "description": "Geometry of the joined parcels feature (WGS84)."
+        },
+        {
+          "name": "bbox",
+          "type": "struct(xmin double, ymin double, xmax double, ymax double)",
+          "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+        }
+      ],
+      "file:size": 9900282,
+      "file:checksum": "12209bdb48adea51c595f648a9b259fe38791a65f5a9e9b9b2ffc4259c2c78de324b"
+    },
+    "source": {
+      "href": "https://www.stlouis-mo.gov/data/upload/data-files/prclsale.zip",
+      "type": "application/zip",
+      "title": "Property sales (zipped Microsoft Access database)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 6716955,
+      "file:checksum": "1220ef374b13fb6fa4a0bec92a63845232575fed227b7edec24e68875d8b428d2389",
+      "description": "The file this collection was built from. Served upstream by www.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "title": "Property Sales",
+  "updated": "2026-12-09T12:51:55+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "housing",
+          "title": "Housing"
+        },
+        {
+          "id": "urban-development-and-planning",
+          "title": "Urban Development and Planning"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "assessor-s-office",
+          "title": "Assessor's Office"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "asset-parcel",
+    "property address",
+    "Assessor's Office"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Assessor's Office",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=31"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/property-sales/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Property & Land"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/README.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=31",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/property-sales.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "property-sales"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=31",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    }
+  ]
+}

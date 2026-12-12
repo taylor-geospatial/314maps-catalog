@@ -1,0 +1,271 @@
+{
+  "type": "Collection",
+  "id": "safety-and-emergency/fire-districts",
+  "stac_version": "1.1.0",
+  "description": "Fire protection service areas within St. Louis County, Missouri.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "MultiPolygon",
+  "geoparquet:feature_count": 60,
+  "table:row_count": 60,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64",
+      "description": "Esri system row identifier. Unique within the layer but not stable across refreshes of the source, so do not use it as a join key between this mirror and a later copy."
+    },
+    {
+      "name": "FD_TYPE",
+      "type": "string",
+      "description": "Type of fire service provider. Derived: the county misspells one category, giving 'FIRE PROTECTION DISTRCT' on 25 rows and 'FIRE PROTECTION DISTRICT' on 2, alongside 'MUNICIPAL FIRE DEPARTMENT' 19 and 'CONTRACT' 12, with 2 null. Use DISTRICT_TYPE for styling."
+    },
+    {
+      "name": "PROVIDER",
+      "type": "string",
+      "description": "Service provider category. Derived: overlaps FD_TYPE but does not match it row for row - it has no CONTRACT rows and a different split between the two spellings of 'FIRE PROTECTION DISTRICT'. The county does not document how the two columns differ."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "Esri globally unique row identifier (GUID). Unlike OBJECTID this is intended to be stable across edits, so it is the better key when comparing this mirror against a future refresh."
+    },
+    {
+      "name": "FIRE_DISTRICT",
+      "type": "string",
+      "description": "Name of the fire district or department."
+    },
+    {
+      "name": "created_date",
+      "type": "timestamp[ms, tz=+00:00]",
+      "description": "Esri system timestamp: when the row was first created."
+    },
+    {
+      "name": "last_edited_date",
+      "type": "timestamp[ms, tz=+00:00]",
+      "description": "Esri system timestamp: when the row was last edited. The most reliable indication of how current an individual feature is, since the county publishes no per-layer currency statement."
+    },
+    {
+      "name": "SQ_MILES",
+      "type": "double",
+      "description": "Area in square miles as published by the county. Computed upstream in the native State Plane CRS, so it is more trustworthy than an area recomputed from the reprojected WGS84 geometry in this file."
+    },
+    {
+      "name": "DISTRICT_TYPE",
+      "type": "string",
+      "description": "Derived during assembly: FD_TYPE with the misspelling normalized to 'FIRE PROTECTION DISTRICT' and the two null rows mapped to 'UNRECORDED', so a legend shows one entry per real category. Styles use this column."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 12,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.3076171,
+    38.7197965,
+    12
+  ],
+  "pmtiles:layers": [
+    "fire-districts"
+  ],
+  "title": "Fire Districts",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.73620515240516,
+          38.387795,
+          -90.11769074127315,
+          38.891742
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County GIS Service Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/467a7d2cbf1d4975b59816c0e7aa5e36_0"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "fire-districts": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/fire-districts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Fire Districts — GeoParquet",
+      "description": "60 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. Use DISTRICT_TYPE, not FD_TYPE, which the county misspells on 25 of 60 rows.",
+      "file:size": 484596,
+      "file:checksum": "122067b933ee08583543fe536f8687a75881e449c34c389b725b561e9cfb4d62368c",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/README.md",
+      "type": "text/markdown",
+      "title": "Fire Districts — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 6758,
+      "file:checksum": "122047442fdb4ca69454e09b1ac2a2257e8030afb9ee36f4108cec8de79a222416bf",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "fire-districts-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/fire-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Fire Districts — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `fire-districts`, for use with this collection's styles. 60 polygons.",
+      "file:size": 278595,
+      "file:checksum": "1220a0e26d5c80923f134e3bef4ba7c05c1c81064d108f74cd558ddc7892181f8396",
+      "roles": [
+        "visual"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "How fire service is provided",
+      "description": "Three ways St. Louis County gets fire protection: 27 independent fire protection districts (taxing bodies with elected boards), 19 municipal fire departments, and 12 areas served under contract. Two polygons record no type. Built from a derived column because the county's own field spells 'district' two different ways.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2239,
+      "file:checksum": "12200c247798844d1906e2b39157b4ca671fc18dd7ac2cf809d76b0aaa5e1587ec8b"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/fire-districts.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Fire Districts — thumbnail",
+      "description": "Preview of fire districts rendered with this collection's default style at full extent.",
+      "file:size": 72399,
+      "file:checksum": "1220f577537fc3e290de55713cc66e58e7f2c42876001a8394d0613f8f6b6bb34563",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "styles/style-area": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/styles/style-area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "District area",
+      "description": "Service area in square miles, quartile steps: under 0.67, to 3.9, to 9.22, and above, up to 62.6. The small dark-free areas are municipal departments covering one city; the large ones are rural-edge protection districts.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1458,
+      "file:checksum": "1220e255969753f32af4b4ba362fe1118e9b421f1432ac549aa4ee029bf8c5753fb3"
+    },
+    "styles/style-district": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/styles/style-district.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "District",
+      "description": "Each of the 60 fire service areas in its own colour, labelled. Use this to find a named district; use the default view to understand how it is organised.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1860,
+      "file:checksum": "1220800d0d689ff90a4d89986aea0a48b1839f27d22cd627220a23256ae677a0fc5d"
+    },
+    "styles/style-reference": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/styles/style-reference.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Outline reference",
+      "description": "District outlines only, for overlaying on the ESN boundaries or the street network.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1385,
+      "file:checksum": "1220e5bb4e41b4f1e5d1b8b329d0050e92e449a26ff1333b33a9c1504c1d8bac7012"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/fire-districts/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Safety & Emergency"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/467a7d2cbf1d4975b59816c0e7aa5e36_0",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/fire-districts.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "fire-districts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "type": "Collection",
+  "id": "environment-and-risk/flood-controls",
+  "stac_version": "1.1.0",
+  "description": "Floods Controls",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 71,
+  "table:row_count": 71,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "source_layer",
+      "type": "string"
+    },
+    {
+      "name": "LOCATION",
+      "type": "string"
+    },
+    {
+      "name": "REACH",
+      "type": "int16"
+    },
+    {
+      "name": "TYPE",
+      "type": "string"
+    },
+    {
+      "name": "CLOSING_SEQUENCE",
+      "type": "int16"
+    },
+    {
+      "name": "FLOOD_STAGE",
+      "type": "int16"
+    },
+    {
+      "name": "OBSERVED_STAGE",
+      "type": "double"
+    },
+    {
+      "name": "NOTES",
+      "type": "string"
+    },
+    {
+      "name": "CONTROL",
+      "type": "string"
+    },
+    {
+      "name": "STATE",
+      "type": "string"
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 14896,
+  "portolan:asset_count": 1,
+  "updated": "2026-08-05T16:51:48+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "environment",
+          "title": "Environment"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "board-of-public-service",
+          "title": "Board of Public Service"
+        }
+      ]
+    }
+  ],
+  "title": "Flood Controls",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.2223726044086,
+          38.5844398324763,
+          -90.1806104959672,
+          38.7300608602076
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "floodwall",
+    "Board of Public Service"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Board of Public Service",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://stlcity.maps.arcgis.com/home/item.html?id=4a08499ad4054caca42215e4c51aac0e"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "flood-controls": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/flood-controls.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Flood Controls (GeoParquet)",
+      "file:size": 14896,
+      "file:checksum": "12206a435498deaa44f168a038b9b08db83f137c4b160a69de3670cad56da79a552d",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "flood-controls-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/flood-controls.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Flood Controls (PMTiles)",
+      "file:size": 29059,
+      "file:checksum": "1220327430e427e5ade78cd24da3efe0d20a131c5e4dcd148c27162299ac0224f2e5",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Floodwall and closures",
+      "description": "The riverfront floodwall (blue lines) with its 29 closure structures (red points).",
+      "file:size": 1522,
+      "file:checksum": "12209e5f5530cc910a8a298d203f6b634ac50802bf3d905dfbac0bab75d144b2232f",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-closing-stage": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/styles/style-closing-stage.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Closure flood stage",
+      "description": "Closure structures stepped by the river stage at which they close (feet on the St. Louis gage).",
+      "file:size": 1918,
+      "file:checksum": "12203011e5c92a038edbd79a78d4c3675f79442dd08ea3845cb38c05423ea219182e",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-plain": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/styles/style-plain.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Structures only",
+      "description": "Neutral rendering for overlays.",
+      "file:size": 969,
+      "file:checksum": "122011731c92ac621f9882eda749528310adaa730933236a291ee83f8fd2b333426c",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/thumbnail.png",
+      "type": "image/png",
+      "title": "Flood Controls rendered with the default style",
+      "file:size": 348320,
+      "file:checksum": "1220659763cba643ef486261e013565910f02197ad6c0f12efae5dc86b8db1280b0f",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "geoparquet:geometry_types": [
+    "LineString",
+    "Point"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/flood-controls/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=4a08499ad4054caca42215e4c51aac0e",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/flood-controls/flood-controls.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "flood-controls"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=4a08499ad4054caca42215e4c51aac0e",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "via",
+      "href": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Flood_Controls_WFL1/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

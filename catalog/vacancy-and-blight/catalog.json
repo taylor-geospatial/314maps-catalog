@@ -6,7 +6,7 @@
   ],
   "id": "vacancy-and-blight",
   "title": "Vacancy & Blight",
-  "description": "Land Reutilization Authority holdings, the city's parcel-level vacancy composite, and the Market Value Analysis — the three layers used together to map abandonment, blight, and reinvestment potential across St. Louis.",
+  "description": "Land Reutilization Authority holdings, the city's parcel-level vacancy composite, the Building Division's vacant-building register, demolition permits, and the Market Value Analysis — the layers used together to map abandonment, blight, and reinvestment potential across St. Louis.",
   "links": [
     {
       "rel": "self",
@@ -27,29 +27,35 @@
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/lra-property/collection.json",
       "type": "application/json",
       "title": "LRA Property"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/vacancy-composite/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/vacancy-composite/collection.json",
       "type": "application/json",
       "title": "Parcel Vacancy Composite"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/market-value-analysis/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/market-value-analysis/collection.json",
       "type": "application/json",
       "title": "2024 Market Value Analysis"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/demolition-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/demolition-permits/collection.json",
       "type": "application/json",
       "title": "Demolition Permits"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/vacant-buildings/collection.json",
+      "type": "application/json",
+      "title": "Vacant Buildings"
     }
   ],
-  "portolan:collection_count": 4,
-  "updated": "2026-12-12T13:19:10Z"
+  "portolan:collection_count": 5,
+  "updated": "2026-12-12T14:21:30Z"
 }

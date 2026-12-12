@@ -1,0 +1,327 @@
+{
+  "type": "Collection",
+  "id": "safety-and-emergency/esn-boundaries",
+  "stac_version": "1.1.0",
+  "description": "Emergency Service Number boundaries within St. Louis County, Missouri. Each polygon records which municipality, police agency, fire district, EMS provider and PSAP (public safety answering point) serve it, so a 911 call from that area routes correctly.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "MultiPolygon",
+  "geoparquet:feature_count": 151,
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 12,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.3076171,
+    38.7197965,
+    12
+  ],
+  "pmtiles:layers": [
+    "esn-boundaries"
+  ],
+  "table:row_count": 151,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int32",
+      "description": "Esri system row identifier. Unique within the layer but not stable across refreshes of the source, so do not use it as a join key between this mirror and a later copy."
+    },
+    {
+      "name": "ESN",
+      "type": "int32",
+      "description": "Emergency Service Number: the identifier for one combination of responding agencies, used to route a 911 call. Derived: 151 distinct values across 151 polygons, so it is unique per row in this collection."
+    },
+    {
+      "name": "MUNICIPALITY",
+      "type": "string",
+      "description": "Name of the municipality the feature falls in. Unincorporated county is represented differently per layer; check each collection's own notes before assuming a blank means unknown."
+    },
+    {
+      "name": "PSAP",
+      "type": "string",
+      "description": "Public Safety Answering Point - the dispatch centre that answers 911 calls for the area. Carries stray whitespace upstream; use PSAP_CLEAN."
+    },
+    {
+      "name": "POLICE",
+      "type": "string",
+      "description": "Police agency responding in the area. Use POLICE_CLEAN."
+    },
+    {
+      "name": "FIRE",
+      "type": "string",
+      "description": "Fire agency responding in the area. Use FIRE_CLEAN."
+    },
+    {
+      "name": "EMS",
+      "type": "string",
+      "description": "EMS agency responding in the area. Use EMS_CLEAN."
+    },
+    {
+      "name": "created_date",
+      "type": "date32[day]",
+      "description": "Esri system timestamp: when the row was first created."
+    },
+    {
+      "name": "last_edited_date",
+      "type": "date32[day]",
+      "description": "Esri system timestamp: when the row was last edited. The most reliable indication of how current an individual feature is, since the county publishes no per-layer currency statement."
+    },
+    {
+      "name": "FIREDISPATCH",
+      "type": "string",
+      "description": "Agency that dispatches the fire response."
+    },
+    {
+      "name": "EMSDISPATCH",
+      "type": "string",
+      "description": "Agency that dispatches the EMS response."
+    },
+    {
+      "name": "VOIP_ESN",
+      "type": "string",
+      "description": "Descriptive label for the VoIP routing entry, formatted as 'VOIP <municipality> - <fire district>'. Derived: populated on every row and effectively unique per row."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "Esri globally unique row identifier (GUID). Unlike OBJECTID this is intended to be stable across edits, so it is the better key when comparing this mirror against a future refresh."
+    },
+    {
+      "name": "PRECINCT",
+      "type": "string",
+      "description": "Null on every one of the 151 rows. Kept so the schema matches the source. No style uses it."
+    },
+    {
+      "name": "PSAP_CLEAN",
+      "type": "string",
+      "description": "Derived during assembly: PSAP with whitespace trimmed and internal runs collapsed. The raw column has 14 distinct values for 13 real agencies, because one 'FLORISSANT PD' carries a trailing carriage return and newline. Styles use this column."
+    },
+    {
+      "name": "POLICE_CLEAN",
+      "type": "string",
+      "description": "Derived: POLICE with whitespace normalized."
+    },
+    {
+      "name": "FIRE_CLEAN",
+      "type": "string",
+      "description": "Derived: FIRE with whitespace normalized."
+    },
+    {
+      "name": "EMS_CLEAN",
+      "type": "string",
+      "description": "Derived: EMS with whitespace normalized."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "title": "Emergency Service Number (ESN) Boundaries",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.7356102267872,
+          38.387796,
+          -90.11769074122003,
+          38.891742
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County Emergency Communications",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/ccf15b92ade24e72b8dbdc249e053471_1"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "esn-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/esn-boundaries.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Emergency Service Number (ESN) Boundaries — GeoParquet",
+      "description": "151 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. Use the _CLEAN agency columns: the raw ones carry whitespace that splits 13 agencies into 14 raw values.",
+      "file:size": 1095625,
+      "file:checksum": "12200bcb2a36f63de9e3f1187d9953352c7b575560dc91bf062da59e77ca8f7f4ac2",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/README.md",
+      "type": "text/markdown",
+      "title": "Emergency Service Number (ESN) Boundaries — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 9189,
+      "file:checksum": "1220b6d75778ad4a66889203cb27ce6bf0168cff94bfe3adbb3d76e82039e3069242",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/esn-boundaries.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Emergency Service Number (ESN) Boundaries — thumbnail",
+      "description": "Preview of emergency service number (esn) boundaries rendered with this collection's default style at full extent.",
+      "file:size": 77762,
+      "file:checksum": "1220fba9913ef809d025b2f3b26f3d6bc55c050157bc2c2658d55c905d8947cd8b6d",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "esn-boundaries-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/esn-boundaries.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Emergency Service Number (ESN) Boundaries — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `esn-boundaries`, for use with this collection's styles. 151 polygons, one per Emergency Service Number.",
+      "file:size": 595267,
+      "file:checksum": "12204e621d2776ba56f61d6794ce7dd27441ef73c3b2f388cb9ba43c8ec73d79ba1e",
+      "roles": [
+        "visual"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Answering point (PSAP)",
+      "description": "Which public safety answering point takes a 911 call from each area. The county police department answers for 83 of the 151 ESN areas; the rest go to twelve municipal departments and regional dispatch consortia. Colour is driven by a derived trimmed column because the county's own values carry stray whitespace.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3142,
+      "file:checksum": "12207e62e9e3e1af9b839e547183a71b73eefea9f2a4c4ebebe4b25fb1746a6aefe3"
+    },
+    "styles/style-ems-provider": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/styles/style-ems-provider.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "EMS provider",
+      "description": "The responding ambulance service per area - 35 distinct providers. Colours separate neighbours; labels name the provider. Together with the police and fire views this shows how rarely the three services share one boundary.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2002,
+      "file:checksum": "122019a029c3dcf3c30252dcf9f0489017aff2854e4007e64114fda7f2349ac4049b"
+    },
+    "styles/style-fire-dispatch": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/styles/style-fire-dispatch.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fire dispatch centre",
+      "description": "Who dispatches fire apparatus: Central County Fire (CCF) covers 136 of 151 areas, East Central Dispatch (ECDC) nine, with Kirkwood, Glendale and the airport fire department handling their own. The county publishes these as abbreviations and no expansion of them, so the codes are shown as given.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1671,
+      "file:checksum": "1220799eb9d25c346bd39d1eae00d35ea77310102bbf5151bbee451390f037be2388"
+    },
+    "styles/style-fire-district": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/styles/style-fire-district.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fire district",
+      "description": "The responding fire district per area - 42 distinct across 151 polygons. Colours separate neighbours rather than encode a category; labels name the district. Compare with the Fire Districts collection, which maps the districts as their own 60 polygons.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2034,
+      "file:checksum": "122045f906286fc781b33a50a46cb5b753015e97e0a7f1113356224fdc66ffb93f79"
+    },
+    "styles/style-police-agency": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/styles/style-police-agency.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Police agency",
+      "description": "The responding police agency per area - 55 distinct agencies across 151 polygons, which is too many for a legend, so colours only separate neighbours. Labels carry the municipality; read `POLICE` in the data for the agency itself.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1936,
+      "file:checksum": "1220f3cf6167c5357e23f5be7a5cc424752dde379073212e3cf9e2b7b58008e4061a"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/esn-boundaries/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Safety & Emergency"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/ccf15b92ade24e72b8dbdc249e053471_1",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/esn-boundaries/esn-boundaries.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "esn-boundaries"
+      ]
+    }
+  ]
+}

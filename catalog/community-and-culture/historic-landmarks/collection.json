@@ -1,0 +1,321 @@
+{
+  "type": "Collection",
+  "id": "community-and-culture/historic-landmarks",
+  "stac_version": "1.1.0",
+  "description": "Historic sites and landmarks from the city's Historic Landmarks map service.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 512,
+  "table:row_count": 512,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "SITE_ID",
+      "type": "string"
+    },
+    {
+      "name": "SITE_TYPE",
+      "type": "string"
+    },
+    {
+      "name": "SITE_TYPE_",
+      "type": "string"
+    },
+    {
+      "name": "SITE_NAME",
+      "type": "string"
+    },
+    {
+      "name": "SITE_ADDR",
+      "type": "string"
+    },
+    {
+      "name": "SHORT_NAME",
+      "type": "string"
+    },
+    {
+      "name": "SITE_DATE",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "SITE_NOTE",
+      "type": "string"
+    },
+    {
+      "name": "UPDATED",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "EDITOR",
+      "type": "string"
+    },
+    {
+      "name": "SOURCE",
+      "type": "string"
+    },
+    {
+      "name": "OWNERNAME",
+      "type": "string"
+    },
+    {
+      "name": "ParcelId",
+      "type": "string"
+    },
+    {
+      "name": "HANDLE",
+      "type": "string"
+    },
+    {
+      "name": "NBRHD",
+      "type": "int32"
+    },
+    {
+      "name": "ZIP",
+      "type": "int32"
+    },
+    {
+      "name": "Ward20",
+      "type": "int32"
+    },
+    {
+      "name": "CensBlock2",
+      "type": "int32"
+    },
+    {
+      "name": "X_CENTROID",
+      "type": "double"
+    },
+    {
+      "name": "Y_CENTROID",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 75930,
+  "portolan:asset_count": 1,
+  "title": "Historic Landmarks",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31299246632479,
+          38.54029843413226,
+          -90.17579907436986,
+          38.76262604727227
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "assets": {
+    "historic-landmarks": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/historic-landmarks.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 75930,
+      "file:checksum": "1220f2978cf89dbeacee0cd0436dd927c622af49e7dd0b4f8ef001add0df07acd8b9",
+      "roles": [
+        "data"
+      ],
+      "title": "Historic Landmarks (GeoParquet)",
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "historic-landmarks-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/historic-landmarks.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Historic Landmarks (PMTiles)",
+      "file:size": 1002473,
+      "file:checksum": "12200427094ea7aaa1d09599f029b10318e65a5d2cf755c70a67ededce1f942605b0",
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/city-renderer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/styles/city-renderer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "City renderer",
+      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
+      "file:size": 1349,
+      "file:checksum": "1220572c1b309aefeb8b202c806515c28a54b03ed2fde4e8c0ed98682f03a37591c9"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Historic sites",
+      "description": "512 historic sites: National Register (blue), City Landmarks (red), National Landmarks (purple) — codes from the source layer.",
+      "file:size": 1593,
+      "file:checksum": "122004b242f6f74f84e6473ae5c3e627a48931f9e0a00eab69a56d2e1fd7dc86b086"
+    },
+    "styles/style-national-register": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/styles/style-national-register.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "National Register sites",
+      "description": "Just the NR-listed sites.",
+      "file:size": 1250,
+      "file:checksum": "12209f2ecea8c04328143e9f87028110d75baa6e51f4068b2328fb18f8d734bc4e61"
+    },
+    "styles/style-plain": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/styles/style-plain.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Locations only",
+      "description": "Neutral points for overlays.",
+      "file:size": 741,
+      "file:checksum": "122059d0cb754ecea38771b8d8c701d07b47889301c0f07c33bcf1dff77e5e367afe"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Historic Landmarks rendered with the default style",
+      "file:size": 206642,
+      "file:checksum": "12205cd46c3e782fd4a820072f644ea61297cdfceb053b16189c3333229bb78e80de",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "updated": "2026-08-05T19:58:51+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "community",
+          "title": "Community"
+        },
+        {
+          "id": "leisure-and-culture",
+          "title": "Leisure and Culture"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "planning-and-urban-design",
+          "title": "Planning and Urban Design"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "landmarks",
+    "history",
+    "Planning and Urban Design"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Planning and Urban Design",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/PDA/Historic_Landmarks/FeatureServer"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/historic-landmarks/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Community & Culture"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/PDA/Historic_Landmarks/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/historic-landmarks/historic-landmarks.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "historic-landmarks"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/PDA/Historic_Landmarks/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    }
+  ]
+}

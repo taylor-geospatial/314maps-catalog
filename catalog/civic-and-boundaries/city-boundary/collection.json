@@ -1,0 +1,266 @@
+{
+  "type": "Collection",
+  "id": "civic-and-boundaries/city-boundary",
+  "stac_version": "1.1.0",
+  "description": "St. Louis City limits",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Polygon",
+  "geoparquet:feature_count": 1,
+  "table:row_count": 1,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "LAYER",
+      "type": "string"
+    },
+    {
+      "name": "AREA_SQMI",
+      "type": "double"
+    },
+    {
+      "name": "Shape",
+      "type": "binary"
+    },
+    {
+      "name": "Shape_Length",
+      "type": "double"
+    },
+    {
+      "name": "Shape_Area",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:styles": [
+    "styles/default",
+    "styles/city-renderer",
+    "styles/style-dashed",
+    "styles/style-filled"
+  ],
+  "updated": "2026-08-05T01:04:57+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "urban-development-and-planning",
+          "title": "Urban Development and Planning"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "information-technology-services-agency",
+          "title": "Information Technology Services Agency"
+        }
+      ]
+    }
+  ],
+  "title": "City Boundary",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32051856117901,
+          38.53199630293254,
+          -90.16630892212817,
+          38.77434671879855
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "boundary",
+    "limit",
+    "Information Technology Services Agency"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Information Technology Services Agency",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=67"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "city-boundary": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/city-boundary.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "City Boundary (GeoParquet)",
+      "file:size": 16691,
+      "file:checksum": "1220da821494e1c93d32c53b85c42c772c11d8520ddf67742d934433d32e61b95889",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "city-boundary-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/city-boundary.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "city-boundary (vector tiles)",
+      "file:size": 21543,
+      "file:checksum": "12204ef4831f83c54f77634227258fb9a9d1b02eec95235842b584589b4680c16916",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "City boundary",
+      "description": "The city limits — St. Louis is an independent city, in no county since 1876.",
+      "file:size": 533,
+      "file:checksum": "122008134b130cf8dca3451ed6f5b7b4d87dd542219b1f8171fdd327f76720243424",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-dashed": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/styles/style-dashed.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Dashed context line",
+      "description": "Dashed outline for basemap-heavy contexts.",
+      "file:size": 564,
+      "file:checksum": "1220a66ee00c137179f1814a8620c05023bc5a42e264b8aecfb81dc6ea8b87890d67",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-filled": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/styles/style-filled.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Filled",
+      "description": "Boundary with a light tint.",
+      "file:size": 717,
+      "file:checksum": "12201fcce7bb376200ddd0b37adcce19a6e16f697f092ff710f3f86d85e3f5bce5f1",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/thumbnail.png",
+      "type": "image/png",
+      "title": "City Boundary rendered with the default style",
+      "file:size": 321518,
+      "file:checksum": "122075c63958c254f0af2c24dc8a591ac58ed47f2e6acfb6a5139caba233ec01ef00",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source-shapefile": {
+      "href": "https://www.stlouis-mo.gov/data/upload/data-files/stl_boundary.zip",
+      "type": "application/zip",
+      "title": "City boundary (zipped Shapefile)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 5251,
+      "file:checksum": "122042a054ef3a77ce5ea948b857ad2d7c7787a775863e22a1d4abefdc4fc308b91c",
+      "description": "The city's own alternate distribution of this layer. Served upstream by www.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/city-boundary/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Civic & Boundaries"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/city-boundary.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "city-boundary"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=67",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/city-boundary/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=67",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/STLOUIS/BOUNDARIES/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "type": "Collection",
+  "id": "civic-and-boundaries/polling-places",
+  "stac_version": "1.1.0",
+  "description": "Polling Centers",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 152,
+  "table:row_count": 152,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "ParcelId",
+      "type": "string",
+      "description": "Parcel ID of the polling location (joinable to the parcels collections); handle is the parcel handle."
+    },
+    {
+      "name": "Wait_Time__Minutes_",
+      "type": "int16",
+      "description": "Reported wait time in minutes."
+    },
+    {
+      "name": "Phone",
+      "type": "string"
+    },
+    {
+      "name": "Operational_Hours",
+      "type": "string"
+    },
+    {
+      "name": "Early_Voting_Available",
+      "type": "string",
+      "description": "Whether early voting is available at the site; noExcuseVoting and cityWideVoting flag no-excuse absentee and any-voter citywide voting sites."
+    },
+    {
+      "name": "pollingPlaceID",
+      "type": "int32"
+    },
+    {
+      "name": "pollingPlace",
+      "type": "string",
+      "description": "Name of the polling place; pollingPlaceAddress and pollingPlaceZipCode locate it and pollingPlaceID identifies it."
+    },
+    {
+      "name": "pollingPlaceAddress",
+      "type": "string"
+    },
+    {
+      "name": "pollingPlaceZipCode",
+      "type": "string"
+    },
+    {
+      "name": "cityWideVoting",
+      "type": "int16"
+    },
+    {
+      "name": "noExcuseVoting",
+      "type": "int16"
+    },
+    {
+      "name": "disabledentry",
+      "type": "string",
+      "description": "Accessible-entry flag for the site; entrydetails carries entry directions."
+    },
+    {
+      "name": "entrydetails",
+      "type": "string"
+    },
+    {
+      "name": "handle",
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "type": "int16"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 21526,
+  "portolan:asset_count": 1,
+  "updated": "2026-12-09T09:57:53+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "government",
+          "title": "Government"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "board-of-election-commissioners",
+          "title": "Board of Election Commissioners"
+        }
+      ]
+    }
+  ],
+  "title": "Polling Centers",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.30500049041171,
+          38.55475636250894,
+          -90.18908140104203,
+          38.72132174718343
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "polling centers",
+    "elections",
+    "Board of Election Commissioners"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Board of Election Commissioners",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://stlcity.maps.arcgis.com/home/item.html?id=87bc5cf8db58428295792e690397ed75"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "polling-places": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/polling-places.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Polling Centers (GeoParquet)",
+      "file:size": 21532,
+      "file:checksum": "1220ec26d93f690027a3dc4ae9f2ca9348f57889cce914b291e713d233f2692d5f8f",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "polling-places-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/polling-places.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Polling Centers (PMTiles)",
+      "file:size": 208690,
+      "file:checksum": "1220055f5d31101fb7afa288bae2dcd996ea76c7f5b5007ffd969092a90d62ec201a",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Polling centers",
+      "description": "The 152 polling centers, labeled.",
+      "file:size": 1361,
+      "file:checksum": "122038b36713540c1275d43d501c96e03ec047aa00b32758e1b941d91ed52e4d3e3c",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-accessible": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/styles/style-accessible.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Accessible entry",
+      "description": "Centers whose record names an accessible entrance (green); gray where the record reads 'None'.",
+      "file:size": 1374,
+      "file:checksum": "1220c74a625cfdfa7e1ae6db3822d90d5343936700a1c23a3fb25ece65df992bb4c0",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-citywide": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/styles/style-citywide.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Citywide voting sites",
+      "description": "Centers where any city voter can vote (1, blue) against precinct-bound sites (0, light); the source records the flag as 0/1.",
+      "file:size": 1469,
+      "file:checksum": "1220930e115102e6cb67b641a933be593dad727988f3647c095f7c2cb352e4cd72cf",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/thumbnail.png",
+      "type": "image/png",
+      "title": "Polling Centers rendered with the default style",
+      "file:size": 383978,
+      "file:checksum": "1220a0391554931154f19ab28719e61a9eb0288c7482fdc736afcd869bbab991db1f",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/polling-places/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Civic & Boundaries"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=87bc5cf8db58428295792e690397ed75",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/polling-places.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "polling-places"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=87bc5cf8db58428295792e690397ed75",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "via",
+      "href": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Polling_Centers_WFL1/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

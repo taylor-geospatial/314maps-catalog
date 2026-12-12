@@ -1,0 +1,443 @@
+{
+  "type": "Collection",
+  "id": "housing-and-permits/building-inspections",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "description": "Includes building inspections that have had complaints lodged against them. Includes results from violation letters to structural condemnations",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31663718063176,
+          38.54002528219566,
+          -90.18238196250417,
+          38.72502865300412
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-09T00:00:00Z",
+          "2026-12-11T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "table:row_count": 1277,
+  "table:columns": [
+    {
+      "name": "InspectionID",
+      "type": "int64",
+      "description": "stlcitypermits.com internal record id for the inspection."
+    },
+    {
+      "name": "InspectionType",
+      "type": "string",
+      "description": "Inspection type name as recorded by this feed."
+    },
+    {
+      "name": "InspectionTypeID",
+      "type": "int64",
+      "description": "stlcitypermits.com internal type code for InspectionType."
+    },
+    {
+      "name": "ProjectAddress",
+      "type": "string",
+      "description": "Site street address."
+    },
+    {
+      "name": "ProjectAKAAddress",
+      "type": "string",
+      "description": "Alternate/also-known-as address for the site."
+    },
+    {
+      "name": "UnitNumber",
+      "type": "string",
+      "description": "Unit number inspected, where the site is multi-unit (blank otherwise)."
+    },
+    {
+      "name": "CreatedDate",
+      "type": "date",
+      "description": "Date the inspection record was created in the city's system."
+    },
+    {
+      "name": "ModifiedDate",
+      "type": "date",
+      "description": "Date the inspection record was last modified."
+    },
+    {
+      "name": "COINumber",
+      "type": "string",
+      "description": "Certificate of Inspection/Occupancy number tied to this inspection, where one exists."
+    },
+    {
+      "name": "CurrentResult",
+      "type": "string",
+      "description": "Current status/result of the inspection, e.g. Pending, as recorded by this feed."
+    },
+    {
+      "name": "CurrentResultID",
+      "type": "int64",
+      "description": "stlcitypermits.com internal code for CurrentResult."
+    },
+    {
+      "name": "CurrentResultDate",
+      "type": "date",
+      "description": "Date CurrentResult was last set."
+    },
+    {
+      "name": "ProjectCity",
+      "type": "string",
+      "description": "Site city (St. Louis for every row in practice)."
+    },
+    {
+      "name": "ProjectState",
+      "type": "string",
+      "description": "Site state."
+    },
+    {
+      "name": "ProjectZipCode",
+      "type": "string",
+      "description": "Site ZIP code."
+    },
+    {
+      "name": "ProjectParcelID",
+      "type": "string",
+      "description": "Assessor parcel id of the project site."
+    },
+    {
+      "name": "ProjectASRParcelID",
+      "type": "string",
+      "description": "Assessor's own parcel id format for the site."
+    },
+    {
+      "name": "ProjectHandle",
+      "type": "string",
+      "description": "Parcel handle for the site — joins to the parcels collection's HANDLE."
+    },
+    {
+      "name": "ProjectWard",
+      "type": "string",
+      "description": "Ward of the project site (blank on some records)."
+    },
+    {
+      "name": "ProjectNeighborhood",
+      "type": "string",
+      "description": "Neighborhood name of the project site, as recorded by this feed."
+    },
+    {
+      "name": "ProjectNeighborhoodNumber",
+      "type": "string",
+      "description": "City neighborhood number of the project site."
+    },
+    {
+      "name": "ProjectX",
+      "type": "string",
+      "description": "Site easting, MO State Plane East (ESRI:102696, feet) — not reprojected; use ProjectHandle to map this data instead."
+    },
+    {
+      "name": "ProjectY",
+      "type": "string",
+      "description": "Site northing, MO State Plane East (ESRI:102696, feet) — not reprojected; use ProjectHandle to map this data instead."
+    },
+    {
+      "name": "OwnerName",
+      "type": "string",
+      "description": "Property owner of record."
+    },
+    {
+      "name": "OwnerAddress",
+      "type": "string",
+      "description": "Owner mailing address."
+    },
+    {
+      "name": "OwnerCity",
+      "type": "string",
+      "description": "Owner mailing city."
+    },
+    {
+      "name": "OwnerState",
+      "type": "string",
+      "description": "Owner mailing state."
+    },
+    {
+      "name": "OwnerZipCode",
+      "type": "string",
+      "description": "Owner mailing ZIP code."
+    },
+    {
+      "name": "NumberOfStories",
+      "type": "string",
+      "description": "Number of stories recorded for the structure."
+    },
+    {
+      "name": "NumberOfUnits",
+      "type": "string",
+      "description": "Number of units recorded for the structure."
+    },
+    {
+      "name": "UseCode",
+      "type": "string",
+      "description": "Use/occupancy code recorded for the structure, where set."
+    },
+    {
+      "name": "UseCodeID",
+      "type": "int64",
+      "description": "stlcitypermits.com internal code for UseCode."
+    },
+    {
+      "name": "Construction",
+      "type": "string",
+      "description": "Construction type recorded for the structure, where set."
+    },
+    {
+      "name": "ConstructionID",
+      "type": "int64",
+      "description": "stlcitypermits.com internal code for Construction."
+    },
+    {
+      "name": "OccupancyLimitNumber",
+      "type": "string",
+      "description": "Occupancy limit recorded for the unit, where set."
+    },
+    {
+      "name": "Violations",
+      "type": "struct(inspectionid bigint, violationlocation varchar, violationlocationid bigint, violationtype varchar, violationtypeid bigint, violationitem varchar, violationitemid bigint, violationanswer varchar, violationseverity varchar, violationseverityid bigint, violationresolution varchar, violationresolutionid bigint, violationpmcode varchar, violationtext varchar, violationinspectornotes varchar)[]",
+      "description": "Nested list of violation records attached to this inspection, as the API returns them (often empty in this feed)."
+    },
+    {
+      "name": "Results",
+      "type": "struct(inspectionid bigint, currentresult varchar, currentresultid bigint)[]",
+      "description": "Nested list of result records attached to this inspection (status history)."
+    },
+    {
+      "name": "Images",
+      "type": "json[]",
+      "description": "Nested list of image attachments on this inspection, where any were uploaded."
+    },
+    {
+      "name": "Documents",
+      "type": "json[]",
+      "description": "Nested list of document attachments on this inspection, where any were uploaded."
+    }
+  ],
+  "assets": {
+    "building-inspections": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/building-inspections.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Building Inspections - Existing Structures (Parquet)",
+      "description": "Plain Parquet with no geometry column, as the city publishes this data. AGENTS.md states the join that maps it.",
+      "file:size": 190234,
+      "file:checksum": "12203f9dcde6864acb38289904b0383129d34f95d6c9b2048dcedf9a74f5231da803"
+    },
+    "building-inspections-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/building-inspections.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Building Inspections - Existing Structures (PMTiles)",
+      "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
+      "file:size": 549733,
+      "file:checksum": "122023e53e120de218288130fd4c7f65c990f2a63f2a92f432d6ce961ae5fe6e3a78"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "complaint-based inspection by current status",
+      "description": "Parcels with a complaint-based inspection in this rolling ~30-day feed, colored by the city's current status for it (joined to the parcels layer on HANDLE; a parcel appears once per inspection record) — not a historical log.",
+      "file:size": 2479,
+      "file:checksum": "1220ed18b67124bb2b702e049ed1a70c767920d15ed834b1f6f5bb6aaee895998abf"
+    },
+    "styles/style-solid": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/styles/style-solid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "All inspected parcels",
+      "description": "Every joined parcel in one color, for overlays.",
+      "file:size": 538,
+      "file:checksum": "12200a029e124a6e70b355d540d1df1659fc3abbc4685ac6d65a71390cd0eb4d1d2e"
+    },
+    "building-inspections-joined": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/building-inspections-joined.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Building Inspections - Existing Structures joined to parcels (GeoParquet)",
+      "description": "The documented join of this table with the parcels collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1277,
+      "table:columns": [
+        {
+          "name": "HANDLE",
+          "type": "string",
+          "description": "Zero-padded citywide parcel identifier used as the common join key across St. Louis parcel datasets; the portal's field notes describe it as 'a numbering schema originally introduced to aid in the handling of condominiums' and mark it DEPRECATED."
+        },
+        {
+          "name": "InspectionID",
+          "type": "int64",
+          "description": "stlcitypermits.com internal record id for the inspection."
+        },
+        {
+          "name": "InspectionType",
+          "type": "string",
+          "description": "Inspection type name as recorded by this feed."
+        },
+        {
+          "name": "ProjectAddress",
+          "type": "string",
+          "description": "Site street address."
+        },
+        {
+          "name": "ProjectNeighborhood",
+          "type": "string",
+          "description": "Neighborhood name of the project site, as recorded by this feed."
+        },
+        {
+          "name": "OwnerName",
+          "type": "string",
+          "description": "Property owner of record."
+        },
+        {
+          "name": "CurrentResult",
+          "type": "string",
+          "description": "Current status/result of the inspection, e.g. Pending, as recorded by this feed."
+        },
+        {
+          "name": "CurrentResultDate",
+          "type": "date",
+          "description": "Date CurrentResult was last set."
+        },
+        {
+          "name": "geometry",
+          "type": "geometry('ogc:crs84')",
+          "description": "Geometry of the joined parcels feature (WGS84)."
+        },
+        {
+          "name": "bbox",
+          "type": "struct(xmin double, ymin double, xmax double, ymax double)",
+          "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+        }
+      ],
+      "file:size": 209398,
+      "file:checksum": "1220b667afbfeb7028d2c45d6c4c147b2ab44d02a4f6ecdfb6da24a8c4b60189d9d1"
+    },
+    "source": {
+      "href": "https://www.stlcitypermits.com/API/HCES/GetExistingStructureInspections",
+      "type": "application/json",
+      "title": "Building inspections — existing structures, rolling ~30-day window (JSON, live feed; the portal lists no historical bulk download for this dataset)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 3835612,
+      "file:checksum": "12203514812e272e6705ff2d01551c0156ca3e1b936fcfcd2ce5a6f19bee2412a40d",
+      "description": "The file this collection was built from. Served upstream by www.stlcitypermits.com, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "title": "Building Inspections - Existing Structures",
+  "updated": "2026-12-12T13:47:30+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "building-commissioner",
+          "title": "Building Commissioner"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "Building Commissioner"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Building Commissioner",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=11"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/building-inspections/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Housing & Permits"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/README.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=11",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=11",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-inspections/building-inspections.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "building-inspections"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "type": "Collection",
+  "id": "services-and-infrastructure/csb-311-requests",
+  "stac_version": "1.1.0",
+  "description": "The Citizens' Service Bureau (CSB) is the customer service department for the City of St. Louis. This dataset provides access to some of the data collected when services are requested. The X/Y coordinates are in WGS 84 Web Mercator (EPSG:3857). File new service request here: [https://www.stlouis-mo.gov/government/departments/public-safety/neighborhood-stabilization-office/citizens-service-bureau/csb-request-submit.cfm](https://www.stlouis-mo.gov/government/departments/public-safety/neighborhood-stabilization-office/citizens-service-bureau/csb-request-submit.cfm)",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 1518085,
+  "table:row_count": 1518085,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "CALLERTYPE",
+      "type": "string",
+      "description": "Method used by the customer to report the issue — Phone, Web, Twitter, CSB LTR, CSB VCML, etc. (portal field definition)."
+    },
+    {
+      "name": "CITY",
+      "type": "string"
+    },
+    {
+      "name": "DATECANCELLED",
+      "type": "timestamp[ms]",
+      "description": "Date cancelled — indicates the request was a duplicate, cancelled by the caller, or entered in error (portal field definition)."
+    },
+    {
+      "name": "DATEINVTDONE",
+      "type": "timestamp[ms]",
+      "description": "Date the investigation/inspection was done, which may differ from when a clerk closed the request (portal field definition)."
+    },
+    {
+      "name": "DATETIMECLOSED",
+      "type": "timestamp[ms]",
+      "description": "Date/time the request was closed, auto-stamped when an employee closed it (portal field definition)."
+    },
+    {
+      "name": "DATETIMEINIT",
+      "type": "timestamp[ms]",
+      "description": "Date/time the request was initiated, auto-stamped when saved or submitted online (portal field definition)."
+    },
+    {
+      "name": "DESCRIPTION",
+      "type": "string",
+      "description": "Same as the problem code or a more specific explanation of it (portal field definition)."
+    },
+    {
+      "name": "EXPLANATION",
+      "type": "string",
+      "description": "Additional details about the problem code, including the conditions under which it should be used (portal field definition)."
+    },
+    {
+      "name": "GRANDPARENT_ID",
+      "type": "int32"
+    },
+    {
+      "name": "GRANDPARENT_NODE",
+      "type": "string"
+    },
+    {
+      "name": "GROUP",
+      "type": "string",
+      "description": "Category the Citizens' Service Bureau currently groups that request type within (portal field definition)."
+    },
+    {
+      "name": "NEIGHBORHOOD",
+      "type": "string",
+      "description": "City neighborhood number 1-79 of the problem location (portal field definition, city 'Neighborhood' vocabulary)."
+    },
+    {
+      "name": "PARENT_ID",
+      "type": "int32",
+      "description": "Identifier of the parent problem-code node in the CSB problem-code hierarchy (GRANDPARENT_ID/PARENT_NODE/GRANDPARENT_NODE are the higher levels; inferred from names — not in the portal field list)."
+    },
+    {
+      "name": "PARENT_NODE",
+      "type": "string"
+    },
+    {
+      "name": "PLAIN_ENGLISH_NAME_FOR_PROBLEMCODE",
+      "type": "string"
+    },
+    {
+      "name": "PRJCOMPLETEDATE",
+      "type": "timestamp[ms]",
+      "description": "Projected completion date — the date by which the responsible division (SUBMITTO) should have the initial inspection completed (portal field definition)."
+    },
+    {
+      "name": "PROBADDRESS",
+      "type": "string",
+      "description": "Address or intersection where the problem is occurring (portal field definition)."
+    },
+    {
+      "name": "PROBADDTYPE",
+      "type": "string",
+      "description": "Problem address type: A = Parcel, B = Intersection (portal field definition)."
+    },
+    {
+      "name": "PROBLEMCODE",
+      "type": "string",
+      "description": "Type of report — the CSB problem code (portal field definition); PLAIN_ENGLISH_NAME_FOR_PROBLEMCODE is its public title."
+    },
+    {
+      "name": "PROBLEMSID",
+      "type": "int32",
+      "description": "Internal identifier of the problem record (name-based; not in the portal field list)."
+    },
+    {
+      "name": "PROBZIP",
+      "type": "string",
+      "description": "ZIP code of the problem location, often blank (portal field definition)."
+    },
+    {
+      "name": "PUBLICRESOLUTION",
+      "type": "string",
+      "description": "Public-facing resolution text recorded when the request was resolved (name-based; not in the portal field list)."
+    },
+    {
+      "name": "REQUESTID",
+      "type": "int32",
+      "description": "System-generated unique record number for the service request (portal field definition)."
+    },
+    {
+      "name": "STATUS",
+      "type": "string",
+      "description": "Status of the request (portal field definition)."
+    },
+    {
+      "name": "SUBMITTO",
+      "type": "string",
+      "description": "City division or department responsible for handling the request (portal field definition)."
+    },
+    {
+      "name": "WARD",
+      "type": "string",
+      "description": "Ward number of the problem location (portal field definition)."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:styles": [
+    "styles/default",
+    "styles/style-category",
+    "styles/style-channel",
+    "styles/style-open"
+  ],
+  "portolan:total_size_bytes": 268904224,
+  "portolan:asset_count": 8,
+  "updated": "2026-12-09T12:36:18+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "government",
+          "title": "Government"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "neighborhood-stabilization--csb",
+          "title": "Neighborhood Stabilization / CSB"
+        }
+      ]
+    }
+  ],
+  "title": "CSB Service Requests (311)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.3196727,
+          38.5338176,
+          -90.1808012,
+          38.7741115
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "asset-parcel",
+    "asset-street maintenance",
+    "department",
+    "intersection",
+    "neighborhood",
+    "property address",
+    "ward",
+    "Neighborhood Stabilization / CSB"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Neighborhood Stabilization / CSB",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=5"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "csb-311-requests": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/csb-311-requests.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "CSB Service Requests (311) (GeoParquet)",
+      "file:size": 83652949,
+      "file:checksum": "12200fbb4172f903b78c12e5042d07e40e2d9d000399d104a7516c83ba3ab99bc846",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "csb-311-requests-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/csb-311-requests.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "csb-311-requests (vector tiles)",
+      "file:size": 56599848,
+      "file:checksum": "1220666cbd18aa8cf93c2a7068a450ed6a438cd6814641bd41c337533dea29cb09fc",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "311 service requests",
+      "description": "1.48 million Citizens' Service Bureau requests since 2008, as a dense point field.",
+      "file:size": 845,
+      "file:checksum": "1220cbed61a992dee8263e693163c6d1cc19509e0cb7feb88d6fdca919ac91885b82",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-category": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/styles/style-category.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Request category",
+      "description": "The eight biggest request groups — trash/debris leads with 400k, then right-of-way, trees, vehicles, street lights.",
+      "file:size": 2039,
+      "file:checksum": "122020fe23e11ead2ce9bbe7bf4c4d4e787be28441ebddce5e8b59133ee7f9ebf44b",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-channel": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/styles/style-channel.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Reporting channel",
+      "description": "How requests arrive: web vs. phone vs. NSO staff vs. the Twitter era.",
+      "file:size": 1718,
+      "file:checksum": "12201e1515b0dd42b90713a81eb9c4468c59e5599840980756bc187020cf531691fa",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-open": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/styles/style-open.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Open vs. resolved",
+      "description": "Requests not yet closed or cancelled in red — the live backlog against 1.4M resolved (light).",
+      "file:size": 1575,
+      "file:checksum": "1220181d4924107e356b7fd55d2ddc5ca31563f0361f6e8cf10501b314be54e904aa",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/thumbnail.png",
+      "type": "image/png",
+      "title": "CSB Service Requests (311) rendered with the default style",
+      "file:size": 558482,
+      "file:checksum": "122009c091bfbb0e954398d1506930a312a18c81925e5882023fba422aadaada7287",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source": {
+      "href": "https://www.stlouis-mo.gov/data/upload/data-files/csb.zip",
+      "type": "application/zip",
+      "title": "Citizens' Service Bureau requests (zipped CSVs, one per year)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 126232594,
+      "file:checksum": "1220dd704169448c3894eb3e7054c4dbe73baaaa4187d4b5a3bf83ade9d5bb1a202e",
+      "description": "The file this collection was built from. Served upstream by www.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/csb-311-requests/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Services & Infrastructure"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/csb-311-requests.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "csb-311-requests"
+      ]
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=5",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/csb-311-requests/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=5",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    }
+  ]
+}

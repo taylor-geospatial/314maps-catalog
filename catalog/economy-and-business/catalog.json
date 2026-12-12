@@ -27,53 +27,53 @@
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/business-licenses/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/business-licenses/collection.json",
       "type": "application/json",
       "title": "Business Licenses"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/community-improvement-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/community-improvement-districts/collection.json",
       "type": "application/json",
       "title": "Community Improvement Districts (CIDs)"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/special-business-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/special-business-districts/collection.json",
       "type": "application/json",
       "title": "Special Business Districts (SBDs)"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tif-districts/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/tif-districts/collection.json",
       "type": "application/json",
       "title": "Tax Increment Financing (TIF) Districts"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/opportunity-zones/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/opportunity-zones/collection.json",
       "type": "application/json",
       "title": "Qualified Opportunity Zones"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/tax-sales/collection.json",
       "type": "application/json",
       "title": "Tax Sales"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/port-authority-district/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/port-authority-district/collection.json",
       "type": "application/json",
       "title": "Port Authority District"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/overture-places/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/overture-places/collection.json",
       "type": "application/json",
       "title": "Overture Places"
     }
   ],
   "portolan:collection_count": 8,
-  "updated": "2026-12-12T13:19:10Z"
+  "updated": "2026-12-12T14:21:30Z"
 }

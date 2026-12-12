@@ -1,0 +1,374 @@
+{
+  "type": "Collection",
+  "id": "environment-and-risk/city-trees",
+  "stac_version": "1.1.0",
+  "description": "All mapped planting sites within the city for tree plantings managed by the Forestry Division. Street tree planting sites are re-used, while park tree sites tend not to be. This data contains vacant sites, as well.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 135241,
+  "table:row_count": 135241,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "Shape",
+      "type": "binary"
+    },
+    {
+      "name": "GDB_GEOMATTR_DATA",
+      "type": "binary"
+    },
+    {
+      "name": "GUID",
+      "type": "string"
+    },
+    {
+      "name": "ON_",
+      "type": "string"
+    },
+    {
+      "name": "STREET_NUM",
+      "type": "string"
+    },
+    {
+      "name": "STREET",
+      "type": "string"
+    },
+    {
+      "name": "COMMON",
+      "type": "string"
+    },
+    {
+      "name": "DBH",
+      "type": "int32"
+    },
+    {
+      "name": "STEMS",
+      "type": "int32"
+    },
+    {
+      "name": "CONDITION",
+      "type": "string"
+    },
+    {
+      "name": "STORM_DAMAGE",
+      "type": "string"
+    },
+    {
+      "name": "HARDSCAPE_DAMAGE",
+      "type": "string"
+    },
+    {
+      "name": "OVERHEAD_UTILITY",
+      "type": "string"
+    },
+    {
+      "name": "CLEARANCE",
+      "type": "string"
+    },
+    {
+      "name": "ADDRESS",
+      "type": "string"
+    },
+    {
+      "name": "ELIGIBLE",
+      "type": "string"
+    },
+    {
+      "name": "REPLANT",
+      "type": "string"
+    },
+    {
+      "name": "TREATED",
+      "type": "string"
+    },
+    {
+      "name": "LOCATION_TYPE",
+      "type": "string"
+    },
+    {
+      "name": "LOCATION",
+      "type": "string"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:styles": [
+    "styles/default",
+    "styles/city-renderer"
+  ],
+  "updated": "2026-12-09T09:57:53+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "community",
+          "title": "Community"
+        },
+        {
+          "id": "leisure-and-culture",
+          "title": "Leisure and Culture"
+        },
+        {
+          "id": "transportation-infrastructure-and-utilities",
+          "title": "Transportation, Infrastructure, and Utilities"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "forestry",
+          "title": "Forestry"
+        }
+      ]
+    }
+  ],
+  "title": "City Trees (Planting Sites)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31904392699794,
+          38.53802648580809,
+          -90.18165914755824,
+          38.77227180490985
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "City of St. Louis — Forestry",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=121"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "city-trees": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/city-trees.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "City Trees (Planting Sites) (GeoParquet)",
+      "file:size": 12069867,
+      "file:checksum": "122014d271aefb00b08ea55acc536842bb1c3b6679f5f73a97f242ce0f7b817689a4",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "city-trees-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/city-trees.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "city-trees (vector tiles)",
+      "file:size": 3108986,
+      "file:checksum": "122057dd7fe8fa60f3f35d41fc04bc8a8ac0cbb5d7a573ea3865360696be6f3554f5",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/city-renderer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/styles/city-renderer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "City renderer",
+      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
+      "file:size": 2551,
+      "file:checksum": "122078e058354244d78388bac7b0ea40e242b40f18314547d3de7ae49a60f12de55c",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Street trees",
+      "description": "All 135,241 tree and planting sites managed by Forestry, sized by zoom.",
+      "file:size": 815,
+      "file:checksum": "12206b1bf03ff5e49d68b3a73f7a64399216dfced7223caaeb7e1dfb31943cc03a13",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-condition": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/styles/style-condition.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Tree condition",
+      "description": "Forestry's condition rating from Excellent (dark green) through Dead (red) and Stump (brown); N/A is mostly vacant planting sites.",
+      "file:size": 2036,
+      "file:checksum": "1220e15a6f056e6250746c9d7e22d0fc3ac6fb31b03cf7b6308a5305eb5a42a1d7bf",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-planting-sites": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/styles/style-planting-sites.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Vacant planting sites",
+      "description": "31,994 sites recorded as Vacant (orange) against existing trees (green) — where the next street tree could go.",
+      "file:size": 1296,
+      "file:checksum": "1220b55a12fb5fd1cc2f3f3d7c9503c6be4d0c70360131496fec8994ad042e3c0e30",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-size": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/styles/style-size.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Trunk diameter",
+      "description": "DBH (diameter at breast height, inches) in quartile steps 2/6/14/24 — darker means older, bigger canopy.",
+      "file:size": 1547,
+      "file:checksum": "1220448e43575122ec9ae7d0f26f5752bf7e65373cb8b8f33e8c4e2473bf1cd027d9",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-species": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/styles/style-species.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Common species",
+      "description": "The eight most common species; everything else gray. Callery pear and green ash tell maintenance stories (invasives, emerald ash borer).",
+      "file:size": 2044,
+      "file:checksum": "1220b8a56073953b617ab20fa2414b5ab6b135d186d1827df9532ad5eddbe2c23c75",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/thumbnail.png",
+      "type": "image/png",
+      "title": "City Trees (Planting Sites) rendered with the default style",
+      "file:size": 395491,
+      "file:checksum": "122050ba5069627533ed63d0c0b93ea5d81e81e997f1217558abcf74a2675b5f012e",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source-geojson": {
+      "href": "https://static.stlouis-mo.gov/open-data/FORESTRY/CITY_TREES.geojson",
+      "type": "application/geo+json",
+      "title": "City trees (GeoJSON)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 76271338,
+      "file:checksum": "12208b86199940ac6ba4ab2bf2316d5269e444965da1553ddf2aa5f5eda87ac57e08",
+      "description": "The city's own alternate distribution of this layer. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    },
+    "source-shapefile": {
+      "href": "https://static.stlouis-mo.gov/open-data/FORESTRY/CITY_TREES.zip",
+      "type": "application/zip",
+      "title": "City trees (zipped Shapefile)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 13155282,
+      "file:checksum": "1220c43fcd431b29abc542dbe31b10b30c5e9714f9585157263ffb6d997c6f6cc816",
+      "description": "The city's own alternate distribution of this layer. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "keywords": [
+    "Forestry"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/city-trees/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/city-trees.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "city-trees"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=121",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/city-trees/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=121",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps9.stlouis-mo.gov/arcgis/rest/services/FORESTRY/FORESTRY_TREES/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "type": "Collection",
+  "id": "property-and-land/stlouis-gazetteer",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://cholmes.github.io/stac-gazetteer/gazetteer/v1.0.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json"
+  ],
+  "title": "St. Louis Gazetteer & Address Index",
+  "description": "A searchable names index for the St. Louis region: 786,159 municipalities, neighborhoods, wards, ZIP codes, election precincts, historic districts, police districts, landmarks, parks, schools, places, street names and street addresses, each with a bounding box. Derived from this mirror's own collections (city boundary, neighborhoods, wards 2020 and 2010, ZIP codes, election precincts, historic districts and landmarks, police districts, parks, schools, Overture places, street centerlines and parcel situs addresses), the St. Louis County mirror's municipal boundaries, and the USDOT National Address Database (release 24, Missouri) for addresses outside the city line. Follows the STAC Gazetteer extension v1.0.0: rows ascend by the UTF-8 bytes of `name_norm` (normalization `nfd-strip-marks-lower/1`) in 4,096-row row groups, so a browser can prefix-search it over HTTP Range requests with no server, no database and no full download. Not an official city geocoder: parcel and centerline addresses are as the city publishes them, and the Overture rows are Overture's data, not the city's.",
+  "license": "other",
+  "keywords": [
+    "gazetteer",
+    "geocoding",
+    "addresses",
+    "place names",
+    "search",
+    "St. Louis",
+    "stac-gazetteer"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Information Technology Services Agency",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/"
+    },
+    {
+      "name": "St. Louis County — Office of Geographic Information Systems",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data-stlcogis.opendata.arcgis.com/"
+    },
+    {
+      "name": "U.S. Department of Transportation — National Address Database",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.transportation.gov/gis/national-address-database"
+    },
+    {
+      "name": "Overture Maps Foundation",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://overturemaps.org/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.75,
+          38.35,
+          -89.95,
+          38.95
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-12T11:54:26Z",
+          "2026-12-12T11:54:26Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-12T11:54:26Z",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "government",
+          "title": "Government"
+        }
+      ]
+    }
+  ],
+  "gazetteer:levels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gazetteer:normalization": "nfd-strip-marks-lower/1",
+  "gazetteer:sort": [
+    "name_norm",
+    "level"
+  ],
+  "gazetteer:dropped_unnamed": 0,
+  "table:row_count": 786159,
+  "table:columns": [
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Display name or formatted street address."
+    },
+    {
+      "name": "name_norm",
+      "type": "string",
+      "description": "Normalized sort key (nfd-strip-marks-lower/1), sorted byte-wise UTF-8 ascending."
+    },
+    {
+      "name": "level",
+      "type": "int32",
+      "description": "Gazetteer hierarchy level: 0=municipality, 1=neighborhood/ward/ZIP/precinct/district, 2=street/landmark/park/school/place, 3=street address."
+    },
+    {
+      "name": "feature_id",
+      "type": "string",
+      "description": "Stable feature identifier from the source layer."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "WGS84 (EPSG:4326) bounding box struct {xmin, ymin, xmax, ymax} as float32."
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "description": "ISO country code (US)."
+    },
+    {
+      "name": "parent_name",
+      "type": "string",
+      "description": "Parent municipality, ZIP, or feature-type context for dropdown display."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Catalog collection id supplying this gazetteer row."
+    },
+    {
+      "name": "class",
+      "type": "string",
+      "description": "Feature class (address, street, city, municipality, neighborhood, ward, zip, precinct, historic_district, police_district, landmark, park, school, poi)."
+    },
+    {
+      "name": "alt_of",
+      "type": "string",
+      "description": "Primary feature_id when this row is an alternate name alias."
+    }
+  ],
+  "assets": {
+    "stlouis-gazetteer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/stlouis-gazetteer.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "St. Louis sorted gazetteer index (Parquet)",
+      "description": "Plain Parquet with no geometry column: a names index sorted byte-wise UTF-8 on `name_norm` in 4,096-row row groups, so a client can binary-search it with HTTP Range requests and never download the file.",
+      "roles": [
+        "data",
+        "gazetteer-index"
+      ],
+      "file:size": 35698378,
+      "file:checksum": "1220bad9fea9c98e5b32d8a0f82fddf09146563de08562a4431abbefd4b724a84905",
+      "table:row_count": 786159,
+      "table:columns": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Display name or formatted street address."
+        },
+        {
+          "name": "name_norm",
+          "type": "string",
+          "description": "Normalized sort key (nfd-strip-marks-lower/1), sorted byte-wise UTF-8 ascending."
+        },
+        {
+          "name": "level",
+          "type": "int32",
+          "description": "Gazetteer hierarchy level: 0=municipality, 1=neighborhood/ward/ZIP/precinct/district, 2=street/landmark/park/school/place, 3=street address."
+        },
+        {
+          "name": "feature_id",
+          "type": "string",
+          "description": "Stable feature identifier from the source layer."
+        },
+        {
+          "name": "bbox",
+          "type": "struct",
+          "description": "WGS84 (EPSG:4326) bounding box struct {xmin, ymin, xmax, ymax} as float32."
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "description": "ISO country code (US)."
+        },
+        {
+          "name": "parent_name",
+          "type": "string",
+          "description": "Parent municipality, ZIP, or feature-type context for dropdown display."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "description": "Catalog collection id supplying this gazetteer row."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Feature class (address, street, city, municipality, neighborhood, ward, zip, precinct, historic_district, police_district, landmark, park, school, poi)."
+        },
+        {
+          "name": "alt_of",
+          "type": "string",
+          "description": "Primary feature_id when this row is an alternate name alias."
+        }
+      ],
+      "gazetteer:feature_id_column": "feature_id",
+      "gazetteer:row_groups": 192,
+      "gazetteer:row_group_rows": 4096,
+      "gazetteer:footer_metadata_bytes": 167506
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/stlouis-gazetteer/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Property & Land"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/",
+      "type": "text/html",
+      "title": "City of St. Louis open data portal — no explicit license is published for the city layers this index is derived from"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/",
+      "type": "text/html",
+      "title": "City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://parquetry.geomermaids.com/addresses/catalog/nad/collection.json",
+      "type": "application/json",
+      "title": "USDOT National Address Database r24 (GeoParquet, Geomermaids) — the address supplement"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://cholmes.github.io/stac-gazetteer/gazetteer/v1.0.0/",
+      "type": "text/html",
+      "title": "STAC Gazetteer extension v1.0.0"
+    }
+  ]
+}

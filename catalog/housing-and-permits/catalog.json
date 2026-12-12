@@ -6,7 +6,7 @@
   ],
   "id": "housing-and-permits",
   "title": "Housing & Permits",
-  "description": "Occupancy, electrical, mechanical, and plumbing permit records from the City of St. Louis Building Division — the permit trail behind construction, renovation, and reoccupation.",
+  "description": "Occupancy, electrical, mechanical, plumbing and building permit records from the City of St. Louis Building Division, with the inspections that follow them — the permit and enforcement trail behind construction, renovation, and reoccupation.",
   "links": [
     {
       "rel": "self",
@@ -27,35 +27,47 @@
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/occupancy-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/occupancy-permits/collection.json",
       "type": "application/json",
       "title": "Occupancy Permits"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/electrical-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/electrical-permits/collection.json",
       "type": "application/json",
       "title": "Electrical Permits"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mechanical-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/mechanical-permits/collection.json",
       "type": "application/json",
       "title": "Mechanical Permits"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/plumbing-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/plumbing-permits/collection.json",
       "type": "application/json",
       "title": "Plumbing Permits"
     },
     {
       "rel": "child",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/building-permits/collection.json",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/building-permits/collection.json",
       "type": "application/json",
       "title": "Building Permits"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/building-inspections/collection.json",
+      "type": "application/json",
+      "title": "Building Inspections - Existing Structures"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/housing-conservation-inspections/collection.json",
+      "type": "application/json",
+      "title": "Housing Conservation Inspections"
     }
   ],
-  "portolan:collection_count": 5,
-  "updated": "2026-12-12T13:19:10Z"
+  "portolan:collection_count": 7,
+  "updated": "2026-12-12T14:21:30Z"
 }

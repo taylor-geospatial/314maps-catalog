@@ -1,0 +1,277 @@
+{
+  "type": "Collection",
+  "id": "services-and-infrastructure/lead-service-lines",
+  "stac_version": "1.1.0",
+  "description": "Lead Service Line Inventory Feature Layer Service",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 112950,
+  "table:row_count": 112950,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "address",
+      "type": "string",
+      "description": "Street address of the water service connection (layer field alias 'Address')."
+    },
+    {
+      "name": "utilmaterial",
+      "type": "int16",
+      "description": "Pipe material of the utility-owned (public right-of-way) side of the service line, coded: 0 Unknown, 81 Asbestos Cement, 83 Cast Iron, 84 Copper, 88 Ductile Iron, 89 Galvanized Pipe, 93 Polyethylene, 94 PVC, 109 Lead, 110 Brass (ArcGIS coded-value domain; alias 'Right of Way Material')."
+    },
+    {
+      "name": "utilsource",
+      "type": "int16",
+      "description": "How the right-of-way side's material was determined: 1 Existing Records, 2 Test Results, 3 Visual Confirmation, 5 Assumed (ArcGIS coded-value domain 'Utility_Source') — the material-determination basis EPA's Lead and Copper Rule Revisions service-line inventories require."
+    },
+    {
+      "name": "utilstatus",
+      "type": "int16",
+      "description": "Lead classification of the right-of-way side: 0 Unknown, 1 Lead, 2 Non-Lead, 3 Galvanized Requiring Replacement (ArcGIS domain; these are the four service-line categories of the EPA LCRR service line inventory)."
+    },
+    {
+      "name": "custmaterial",
+      "type": "int16",
+      "description": "Pipe material of the customer-owned (building) side of the service line, same material codes as utilmaterial (ArcGIS domain 'Water_Service_Material'; alias 'Building Side Material')."
+    },
+    {
+      "name": "custsource",
+      "type": "int16",
+      "description": "How the building side's material was determined: 1 Existing Records, 2 Test Results, 3 Visual Confirmation, 4 Notified by Customer, 5 Assumed (ArcGIS domain 'Customer_Source')."
+    },
+    {
+      "name": "custstatus",
+      "type": "int16",
+      "description": "Lead classification of the building side: 0 Unknown, 1 Lead, 2 Non-Lead, 3 Galvanized Requiring Replacement (ArcGIS domain 'Status'; EPA LCRR inventory categories)."
+    },
+    {
+      "name": "OBJECTID",
+      "type": "int64",
+      "description": "ArcGIS feature object ID."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "ArcGIS global unique identifier for the feature."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 8781788,
+  "portolan:asset_count": 1,
+  "updated": "2026-12-09T09:57:53+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "environment",
+          "title": "Environment"
+        },
+        {
+          "id": "health",
+          "title": "Health"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "water-division",
+          "title": "Water Division"
+        }
+      ]
+    }
+  ],
+  "title": "Lead Service Line Inventory",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31966647594233,
+          38.53400871619736,
+          -90.18101002674041,
+          38.764534534857155
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "water",
+    "lead",
+    "Water Division"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Water Division",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://stlcity.maps.arcgis.com/home/item.html?id=80c69343cc2d418fb1796a342a863aac"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "lead-service-lines": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/lead-service-lines.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Lead Service Line Inventory (GeoParquet)",
+      "file:size": 8875793,
+      "file:checksum": "1220c4251232522bcf2404ba5443d659d69ecf7e806cf32fa937ebb7e51ca766e1ff",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "lead-service-lines-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/lead-service-lines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Lead Service Line Inventory (PMTiles)",
+      "file:size": 2343296,
+      "file:checksum": "12206dff187a49e836b668789972da0f8ffc4a8b635f9c773dd05008971b82422c05",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Utility-side service line status",
+      "description": "Every water service line by the utility-side status from the Water Division's EPA lead inventory: Lead red, Galvanized-requiring-replacement orange, Non-Lead green, Unknown gray (names decoded from the service's own coded-value domain).",
+      "file:size": 1885,
+      "file:checksum": "122090dd0be274463360b4647308334d9b4ab1212dd19d904a89cc52f024387f7bb3",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-customer-side": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/styles/style-customer-side.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Customer-side status",
+      "description": "Same classification for the customer-owned side of each service line.",
+      "file:size": 1706,
+      "file:checksum": "1220e2ad8bc9ff20a1c95a429f2f10677ef0d91ece073fba6c7d0df917eb84a11061",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-material": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/styles/style-material.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Pipe material",
+      "description": "Utility-side pipe material, decoded from the service's own domain: Lead red, Galvanized orange, Copper green, iron teal/purple, plastics light, Unknown gray.",
+      "file:size": 2043,
+      "file:checksum": "12208e90bda88e6dc44a0587444713161841685fe940d57b83c2765f63bce1212a05",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/thumbnail.png",
+      "type": "image/png",
+      "title": "Lead Service Line Inventory rendered with the default style",
+      "file:size": 386457,
+      "file:checksum": "1220706a3b94b5b2006419e19aa7f3494ca000202142b7d6ed1513be84d991611ac6",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/lead-service-lines/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Services & Infrastructure"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=80c69343cc2d418fb1796a342a863aac",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/lead-service-lines/lead-service-lines.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "lead-service-lines"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=80c69343cc2d418fb1796a342a863aac",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "via",
+      "href": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/STLWD_LSLI__Read_Only_View/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

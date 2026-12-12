@@ -1,0 +1,351 @@
+{
+  "type": "Collection",
+  "id": "services-and-infrastructure/stlouis-county-streets",
+  "stac_version": "1.1.0",
+  "description": "Street centerlines with address ranges within St. Louis County and St. Louis City, Missouri. The County maintains this file for the whole metropolitan core, so it reaches beyond the county line - see `COUNTYLEFT` and `COUNTYRIGHT`.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "MultiLineString",
+  "geoparquet:feature_count": 81361,
+  "table:row_count": 81361,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int32",
+      "description": "Esri system row identifier. Unique within the layer but not stable across refreshes of the source, so do not use it as a join key between this mirror and a later copy."
+    },
+    {
+      "name": "STRDIR",
+      "type": "string",
+      "description": "Directional prefix or suffix, for example N or SW."
+    },
+    {
+      "name": "STRNAME",
+      "type": "string",
+      "description": "Street name without direction or suffix."
+    },
+    {
+      "name": "STRSUF",
+      "type": "string",
+      "description": "Street type suffix, for example AVE, RD, BLVD."
+    },
+    {
+      "name": "FULL_NAME",
+      "type": "string",
+      "description": "Assembled street name. Derived: the most useful single column for labelling, since it combines direction, name and suffix."
+    },
+    {
+      "name": "ALIAS",
+      "type": "string",
+      "description": "Alternate name for the segment, where one exists."
+    },
+    {
+      "name": "LEFTADD1",
+      "type": "int32",
+      "description": "Low address number in the left-side range."
+    },
+    {
+      "name": "LEFTADD2",
+      "type": "int32",
+      "description": "High address number in the left-side range."
+    },
+    {
+      "name": "RIGHTADD1",
+      "type": "int32",
+      "description": "Low address number in the right-side range."
+    },
+    {
+      "name": "RIGHTADD2",
+      "type": "int32",
+      "description": "High address number in the right-side range."
+    },
+    {
+      "name": "CITYLEFT",
+      "type": "string",
+      "description": "Municipality on the left side of the segment."
+    },
+    {
+      "name": "CITYRIGHT",
+      "type": "string",
+      "description": "Municipality on the right side of the segment."
+    },
+    {
+      "name": "ZIPLEFT",
+      "type": "string",
+      "description": "ZIP Code on the left side of the segment."
+    },
+    {
+      "name": "ZIPRIGHT",
+      "type": "string",
+      "description": "ZIP Code on the right side of the segment."
+    },
+    {
+      "name": "SYMBOL",
+      "type": "int32",
+      "description": "Cartographic symbol code, 1 through 8. Undocumented: the county publishes no legend for these values, so they are treated as opaque classes rather than given invented names. Derived: class 2 covers 66,040 of 81,361 segments."
+    },
+    {
+      "name": "HWYCLASS",
+      "type": "string",
+      "description": "Highway classification code. Undocumented: the county publishes no code list for these values. Derived distribution: null on 65,466 of 81,361 segments, then `CRS` 9,322, `ARS` 4,260, `CRS2` 1,722, `PKS` 201 and `PVT` 196. Because four in five segments are unclassified, a map styled on this column is mostly fallback colour; the style that uses it says so."
+    },
+    {
+      "name": "RAMPFROM",
+      "type": "string",
+      "description": "Road the ramp leaves, where the segment is a ramp."
+    },
+    {
+      "name": "RAMPTO",
+      "type": "string",
+      "description": "Road the ramp joins, where the segment is a ramp."
+    },
+    {
+      "name": "EXITNO",
+      "type": "string",
+      "description": "Highway exit number, where the segment is an exit."
+    },
+    {
+      "name": "last_edited_date",
+      "type": "timestamp[us, tz=UTC]",
+      "description": "Esri system timestamp: when the row was last edited. The most reliable indication of how current an individual feature is, since the county publishes no per-layer currency statement."
+    },
+    {
+      "name": "COUNTYLEFT",
+      "type": "string",
+      "description": "County on the left side of the segment. Derived: this is how the overlap with the City of St. Louis is visible - 65,415 segments are in St. Louis County and 15,484 in St. Louis City, which is a separate jurisdiction covered by the companion city catalog. See the root README."
+    },
+    {
+      "name": "COUNTYRIGHT",
+      "type": "string",
+      "description": "County on the right side of the segment."
+    },
+    {
+      "name": "MSAG_COMMUNITY_LEFT",
+      "type": "string",
+      "description": "Master Street Address Guide community on the left side, used for 911 address validation."
+    },
+    {
+      "name": "MSAG_COMMUNITY_RIGHT",
+      "type": "string",
+      "description": "Master Street Address Guide community on the right side."
+    },
+    {
+      "name": "STATUS",
+      "type": "string",
+      "description": "Segment status. Derived: `Current` 80,850, `Historical` 297, `Preliminary` 118, null 96. A consumer mapping the present street network should filter to Current."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 12,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.4833984,
+    38.5825179,
+    12
+  ],
+  "pmtiles:layers": [
+    "streets"
+  ],
+  "title": "Street Centerlines",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.749155,
+          38.39373568758516,
+          -90.123906,
+          38.881941480998485
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County GIS Service Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/7bdfd2d7880c4a52b765cc1e7192cee8_1"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "streets": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/streets.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Street Centerlines — GeoParquet",
+      "description": "81,361 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. Not county-only, and HWYCLASS is null on four-fifths of the segments.",
+      "file:size": 9081443,
+      "file:checksum": "12203c14ace808b9e7cceb8d28f9d0b0f61ade7a12221136737668f2bfe16fb9399d",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/README.md",
+      "type": "text/markdown",
+      "title": "Street Centerlines — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 8194,
+      "file:checksum": "1220dba1319c43f8e0f065771d66f96b746f9b3e199761b89f11d374b3ee3a99799e",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "streets-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/streets.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Street Centerlines — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `streets`, for use with this collection's styles. 81,361 line segments, including 15,484 inside the City of St. Louis. Filter on STATUS and COUNTYLEFT before reading this as the county's current network.",
+      "file:size": 40843323,
+      "file:checksum": "12205cbdd38b6d4bc70d299de7cc9b19b594b4eec09e90f195657e5303550ad9119e",
+      "roles": [
+        "visual"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Jurisdiction",
+      "description": "Which jurisdiction each centreline falls in, from `COUNTYLEFT`. The county maintains this file for the wider metropolitan core, so it is not county-only: 65,415 segments are in St. Louis County, 15,484 in St. Louis City, and 462 reach into Jefferson, Franklin, St. Charles and Madison counties. The city segments are the one intentional overlap with the companion City of St. Louis catalog.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2081,
+      "file:checksum": "1220438f08829e358f0b39eedcc445b8d7b65000524bf2c516e85fff18a748adf96b"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/streets.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Street Centerlines — thumbnail",
+      "description": "Preview of street centerlines rendered with this collection's default style at full extent.",
+      "file:size": 117818,
+      "file:checksum": "122094a9af065f620efcd5199285adb3dc352b246aac91a0320c2d116a9ab1ab6299",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "styles/style-cartographic-class": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/styles/style-cartographic-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Cartographic class (SYMBOL)",
+      "description": "The county's own `SYMBOL` drawing class, populated on every segment but one: class 2 carries 66,040 ordinary streets, while classes 1, 3, 4 and 7 pick out the highway and ramp hierarchy. The county publishes no key for these integers, so they are shown as the numbers they are rather than given invented names.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2284,
+      "file:checksum": "1220ebadd8a418b7efea3ac60a9444f338e8a52e60a2dc7f0c584cac9de4533411ce"
+    },
+    "styles/style-highway-class": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/styles/style-highway-class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Highway class",
+      "description": "The county's `HWYCLASS` road classification: arterial (ARS, 4,260), collector (CRS 9,322 and CRS2 1,722), park (PKS 201), private (PVT 196), incorporated (INC 124), public (PUB 30), vacated (VAC 21) and parking (PRK 19). The county leaves this field empty on 65,466 of 81,361 segments - those render pale, and that gap is the layer's, not this mirror's.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2109,
+      "file:checksum": "12205da1759e73d5913c40014004c5edb205a962de34cbf1e593dafaa710b0fe9985"
+    },
+    "styles/style-status": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/styles/style-status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Record status",
+      "description": "`STATUS` flags 297 historical and 118 preliminary segments against 80,850 current ones, with 96 unflagged. Nearly everything is current, so this view is for finding the exceptions - retired alignments and streets platted but not yet built - not for reading the network.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1601,
+      "file:checksum": "1220227590004e72564f48f2d4c915180651430a43938549d9e9b5b0031e6c75c687"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/services-and-infrastructure/stlouis-county-streets/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Services & Infrastructure"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/7bdfd2d7880c4a52b765cc1e7192cee8_1",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/transportation/streets/streets.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "streets"
+      ]
+    }
+  ]
+}

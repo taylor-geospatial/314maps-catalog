@@ -279,10 +279,15 @@
   },
   "links": [
     {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/usa-structures-mo/collection.json",
+      "type": "application/json"
+    },
+    {
       "rel": "root",
       "href": "../../catalog.json",
       "type": "application/json",
-      "title": "314maps \u2014 St. Louis Open Data"
+      "title": "314maps — St. Louis Open Data"
     },
     {
       "rel": "parent",

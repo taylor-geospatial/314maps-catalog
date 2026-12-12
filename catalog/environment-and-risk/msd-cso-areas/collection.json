@@ -1,0 +1,239 @@
+{
+  "type": "Collection",
+  "id": "environment-and-risk/msd-cso-areas",
+  "stac_version": "1.1.0",
+  "description": "There are five areas in Missouri that have an operational combined sewer system. The data represents the approximate extent of the infrastructure, as provided and updated by the designated authority.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Polygon",
+  "geoparquet:feature_count": 1,
+  "table:row_count": 1,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64",
+      "description": "ArcGIS internal object id for the feature."
+    },
+    {
+      "name": "SHAPE_LENG",
+      "type": "double",
+      "description": "Perimeter length in meters (EPSG:26915, the service's native CRS), as the service computes it."
+    },
+    {
+      "name": "CA_NAME",
+      "type": "string",
+      "description": "Always 'Metropolitan St. Louis Sewer District' in this collection — the service's other four jurisdictions were filtered out before publishing."
+    },
+    {
+      "name": "SHAPE",
+      "type": "binary",
+      "description": "Raw geometry column as the service returns it; superseded by the `geometry` column in this GeoParquet."
+    },
+    {
+      "name": "SHAPE_Area",
+      "type": "double",
+      "description": "Polygon area in square meters (EPSG:26915), as the service computes it."
+    },
+    {
+      "name": "SHAPE_Length",
+      "type": "double",
+      "description": "Perimeter length in meters (EPSG:26915), as the service computes it — duplicates SHAPE_LENG under ArcGIS's newer field name."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "title": "MSD Combined Sewer Overflow Areas",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.36235014309104,
+          38.53143215842443,
+          -90.1667918089124,
+          38.7740836718767
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "Missouri Department of Natural Resources",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://dnr.mo.gov/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "msd-cso-areas": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/msd-cso-areas.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 11224,
+      "file:checksum": "12208ebf293996ac679f18864b96e4c9e9e6666a315e95db995b7ab9774a2701f51f",
+      "roles": [
+        "data"
+      ],
+      "title": "MSD Combined Sewer Overflow Areas (GeoParquet)",
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "msd-cso-areas-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/msd-cso-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "msd-cso-areas (vector tiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 4960,
+      "file:checksum": "12207fbe9aaeb7402b2df5e0cc89f4da4aa12b1b90a4b635a31032237bfb486fbd42",
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "MSD Combined Sewer Overflow Area",
+      "file:size": 935,
+      "file:checksum": "1220155e7f4c7d78afec6df96879727657a6e0e816e8206206f7c080157eab6c6af7",
+      "description": "The combined-sewer extent of the Metropolitan St. Louis Sewer District, one polygon selected from Missouri DNR's statewide CSO_Areas service (the other four features are other Missouri jurisdictions, not mirrored here)."
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/msd-cso-areas.thumb.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 9229,
+      "file:checksum": "122072bad1779b757ca3e0af094a46b4b608bc090d0e9d045a0befb36ed7023d4a6e",
+      "title": "MSD Combined Sewer Overflow Areas rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "styles/style-dashed": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/styles/style-dashed.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Dashed context line",
+      "description": "For overlay on other layers without obscuring them.",
+      "file:size": 573,
+      "file:checksum": "122094c2ad4927d260bdef96eaaecfb58c5121e6d5ff0da85d513956b6a3824ae681"
+    },
+    "styles/style-outline": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/styles/style-outline.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Outline",
+      "description": "Boundary line only.",
+      "file:size": 465,
+      "file:checksum": "122052ce81b9a0ecd05769b8fee87e8f303679e5cfa3a90eb507390e8f19eed66bd4"
+    }
+  },
+  "updated": "2026-12-12T13:47:30+00:00",
+  "themes": [
+    {
+      "scheme": "https://dnr.mo.gov/",
+      "concepts": [
+        {
+          "id": "missouri-department-of-natural-resources",
+          "title": "Missouri Department of Natural Resources"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "Metropolitan St. Louis Sewer District"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/msd-cso-areas/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/msd-cso-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "msd-cso-areas"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.dnr.mo.gov/host/rest/services/waste/CSO_Areas/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.dnr.mo.gov/host/rest/services/waste/CSO_Areas/MapServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    }
+  ]
+}

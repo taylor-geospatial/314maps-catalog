@@ -1,0 +1,444 @@
+{
+  "type": "Collection",
+  "id": "civic-and-boundaries/election-results-nov-2024",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "description": "This is the detailed vote extract (dve) from the November 5, 2024, General Municipal Election for the City of St. Louis.",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32051059298894,
+          38.532024890458636,
+          -90.16636362934655,
+          38.774375299544545
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2024-11-05T00:00:00Z",
+          "2024-11-05T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "table:row_count": 24030,
+  "table:columns": [
+    {
+      "name": "F_Precinct",
+      "type": "string",
+      "description": "Precinct label as reported in the November 2024 canvass file."
+    },
+    {
+      "name": "Precinct_ID",
+      "type": "int64",
+      "description": "Precinct identifier."
+    },
+    {
+      "name": "Precinct_Reporting",
+      "type": "string",
+      "description": "Whether/what share of the precinct had reported."
+    },
+    {
+      "name": "Registered_Voters",
+      "type": "int64",
+      "description": "Registered voters in the precinct."
+    },
+    {
+      "name": "Ballots_Cast",
+      "type": "int64",
+      "description": "Ballots cast in the precinct; Turnout_Percentage is Ballots_Cast over Registered_Voters."
+    },
+    {
+      "name": "Turnout_Percentage",
+      "type": "double"
+    },
+    {
+      "name": "Contest_Title",
+      "type": "string",
+      "description": "Name of the contest (office or question); Contest_ID and Contest_Party identify it and its party where applicable."
+    },
+    {
+      "name": "Contest_ID",
+      "type": "int64"
+    },
+    {
+      "name": "Contest_Party",
+      "type": "json"
+    },
+    {
+      "name": "Choice_Name",
+      "type": "string",
+      "description": "Candidate or ballot-choice name; Choice_ID and Choice_Party identify it."
+    },
+    {
+      "name": "Choice_ID",
+      "type": "int64"
+    },
+    {
+      "name": "Choice_Party",
+      "type": "string"
+    },
+    {
+      "name": "Total_Votes",
+      "type": "int64",
+      "description": "Total votes for the choice in the precinct across all voting modes."
+    },
+    {
+      "name": "Total_Overvotes",
+      "type": "int64",
+      "description": "Overvotes — ballots where more choices were marked than allowed, so no vote counted (standard U.S. election tabulation term)."
+    },
+    {
+      "name": "Total_Undervotes",
+      "type": "int64",
+      "description": "Undervotes — ballots where fewer choices were marked than allowed (including blank), so a potential vote was not cast."
+    },
+    {
+      "name": "Total_Invalid_Votes",
+      "type": "int64"
+    },
+    {
+      "name": "Absentee_Voting_Votes",
+      "type": "int64",
+      "description": "Votes for the choice cast by mail absentee; the parallel *_Overvotes/*_Undervotes/*_Invalid_Votes columns break those measures out per voting mode."
+    },
+    {
+      "name": "Absentee_Voting_Overvotes",
+      "type": "int64"
+    },
+    {
+      "name": "Absentee_Voting_Undervotes",
+      "type": "int64"
+    },
+    {
+      "name": "Absentee_Voting_Invalid_Votes",
+      "type": "int64"
+    },
+    {
+      "name": "Absentee_Voting___In_Person_Vot",
+      "type": "int64",
+      "description": "Votes cast by in-person (no-excuse) absentee voting (column name truncated by the source; the __Ove/__Und/__Inv companions are its overvote/undervote/invalid counts)."
+    },
+    {
+      "name": "Absentee_Voting___In_Person_Ove",
+      "type": "int64"
+    },
+    {
+      "name": "Absentee_Voting___In_Person_Und",
+      "type": "int64"
+    },
+    {
+      "name": "Absentee_Voting___In_Person_Inv",
+      "type": "int64"
+    },
+    {
+      "name": "Election_Day_Voting_Votes",
+      "type": "int64",
+      "description": "Votes for the choice cast at the polls on election day."
+    },
+    {
+      "name": "Election_Day_Voting_Overvotes",
+      "type": "int64"
+    },
+    {
+      "name": "Election_Day_Voting_Undervotes",
+      "type": "int64"
+    },
+    {
+      "name": "Election_Day_Voting_Invalid_Vot",
+      "type": "int64"
+    },
+    {
+      "name": "Provisional_Voting_Votes",
+      "type": "int64",
+      "description": "Votes for the choice cast on provisional ballots."
+    },
+    {
+      "name": "Provisional_Voting_Overvotes",
+      "type": "int64"
+    },
+    {
+      "name": "Provisional_Voting_Undervotes",
+      "type": "int64"
+    },
+    {
+      "name": "Provisional_Voting_Invalid_Vote",
+      "type": "int64"
+    },
+    {
+      "name": "House_Votes_Votes",
+      "type": "int64"
+    },
+    {
+      "name": "House_Votes_Overvotes",
+      "type": "int64"
+    },
+    {
+      "name": "House_Votes_Undervotes",
+      "type": "int64"
+    },
+    {
+      "name": "House_Votes_Invalid_Votes",
+      "type": "int64"
+    },
+    {
+      "name": "ObjectId",
+      "type": "int64"
+    }
+  ],
+  "assets": {
+    "election-results-nov-2024": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/election-results-nov-2024.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "November 2024 Election Results by Precinct (Parquet)",
+      "description": "Plain Parquet with no geometry column, as the city publishes this data. AGENTS.md states the join that maps it.",
+      "file:size": 326504,
+      "file:checksum": "1220e10febd3491a6fe2df2862b7cb3eb4d001c6e65db81162e064226b3fffb05a11"
+    },
+    "election-results-nov-2024-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/election-results-nov-2024.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "November 2024 Election Results by Precinct (PMTiles)",
+      "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
+      "file:size": 494184,
+      "file:checksum": "122077fec398120efbe3210a8703e7ee5616260c9fecd0102993ed941c3a016e8e17"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "November 2024 Election Results by Precinct rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing.",
+      "file:size": 386790,
+      "file:checksum": "12209d524265cd41ba3778ccdbc6eb66e1e5d457191ce925f9c5b1ec93c191e26175"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Turnout by precinct",
+      "description": "November 2024 general election turnout percentage by precinct (precinct-level summary of the vote-totals table, joined to precinct geometry).",
+      "file:size": 1637,
+      "file:checksum": "1220e244bdbb344bc84e7f36f9e9d510ff0066743bffb29a4145050bb8743f79edbb"
+    },
+    "styles/style-ballots": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/styles/style-ballots.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Ballots cast",
+      "description": "Ballots cast per precinct.",
+      "file:size": 1270,
+      "file:checksum": "1220a466882d5e1c9cf7aab9b2427c7909c4465843c684d8d6777b075769124f9b3f"
+    },
+    "styles/style-presidential": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/styles/style-presidential.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Presidential two-party share",
+      "description": "Harris share of the two-party presidential vote by precinct (Harris and Trump votes only; steps at 50, 70, 85, and 95 percent — red below 50).",
+      "file:size": 1671,
+      "file:checksum": "1220a85d668fc21fc611bb2ef5875846ab89c523e9915bd12cf8d4014a42994f885b"
+    },
+    "styles/style-registered": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/styles/style-registered.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Registered voters",
+      "description": "Registered voters per precinct in steps.",
+      "file:size": 1303,
+      "file:checksum": "12203cc4b6de28296b76933b927d21f05c887f549d6c73160081860a7f27bf756c0f"
+    },
+    "election-results-nov-2024-joined": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/election-results-nov-2024-joined.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "November 2024 Election Results by Precinct joined to election-precincts (GeoParquet)",
+      "description": "The documented join of this table with the election-precincts collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 185,
+      "table:columns": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Precinct name/identifier for the election precinct polygon."
+        },
+        {
+          "name": "Registered_Voters",
+          "type": "int64",
+          "description": "Registered voters in the precinct."
+        },
+        {
+          "name": "Ballots_Cast",
+          "type": "int64",
+          "description": "Ballots cast in the precinct; Turnout_Percentage is Ballots_Cast over Registered_Voters."
+        },
+        {
+          "name": "Turnout_Percentage",
+          "type": "double"
+        },
+        {
+          "name": "Pres_Harris",
+          "type": "double",
+          "description": "Sum of Total_Votes over choices naming HARRIS."
+        },
+        {
+          "name": "Pres_Trump",
+          "type": "double",
+          "description": "Sum of Total_Votes over choices naming TRUMP."
+        },
+        {
+          "name": "Pres_Dem_TwoPartyShare",
+          "type": "double",
+          "description": "Pres_Harris divided by Pres_Harris plus Pres_Trump."
+        },
+        {
+          "name": "geometry",
+          "type": "blob",
+          "description": "Geometry of the joined election-precincts feature (WGS84)."
+        },
+        {
+          "name": "bbox",
+          "type": "struct(xmin double, ymin double, xmax double, ymax double)",
+          "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+        }
+      ],
+      "file:size": 258389,
+      "file:checksum": "12206e09ba6a6545fe78dff4623a50884420ea79cfcfdd994c7db673454718b3e8df"
+    }
+  },
+  "title": "November 2024 Election Results by Precinct",
+  "updated": "2026-08-05T17:00:27+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "government",
+          "title": "Government"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "board-of-election-commissioners",
+          "title": "Board of Election Commissioners"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "elections",
+    "voting",
+    "precincts",
+    "Board of Election Commissioners"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — Board of Election Commissioners",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://stlcity.maps.arcgis.com/home/item.html?id=6e72fa855cd445f7af37d79615f602d0"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/election-results-nov-2024/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Civic & Boundaries"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/README.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "license",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=6e72fa855cd445f7af37d79615f602d0",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/election-results-nov-2024.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "election-results-nov-2024"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://stlcity.maps.arcgis.com/home/item.html?id=6e72fa855cd445f7af37d79615f602d0",
+      "type": "text/html",
+      "title": "Dataset page in the city's ArcGIS Online organization"
+    },
+    {
+      "rel": "via",
+      "href": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Nov24_Detailed_Vote_Totals_Test/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

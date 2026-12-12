@@ -1,0 +1,558 @@
+{
+  "type": "Collection",
+  "id": "vacancy-and-blight/lra-property",
+  "stac_version": "1.1.0",
+  "description": "Land Reutilization Authority data and search.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 9467,
+  "table:row_count": 9467,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "PropNS_Status",
+      "type": "string",
+      "description": "Status of the property in the Proposition NS program (the voter-approved Neighborhood Stabilization bond program that stabilizes LRA-owned vacant buildings)."
+    },
+    {
+      "name": "Case_Status",
+      "type": "string"
+    },
+    {
+      "name": "Address",
+      "type": "string"
+    },
+    {
+      "name": "AddrNum",
+      "type": "string"
+    },
+    {
+      "name": "LowAddrNum",
+      "type": "int32"
+    },
+    {
+      "name": "LowAddrSuf",
+      "type": "string"
+    },
+    {
+      "name": "HighAddrNum",
+      "type": "int32"
+    },
+    {
+      "name": "HighAddrSuf",
+      "type": "string"
+    },
+    {
+      "name": "StPreDir",
+      "type": "string"
+    },
+    {
+      "name": "StName",
+      "type": "string"
+    },
+    {
+      "name": "StType",
+      "type": "string"
+    },
+    {
+      "name": "StSufDir",
+      "type": "string"
+    },
+    {
+      "name": "Handle",
+      "type": "string",
+      "description": "Citywide parcel handle (join key to the parcels collections); CityBlock/Parcel/ParcelId are the parcel key fields."
+    },
+    {
+      "name": "CityBlock",
+      "type": "double"
+    },
+    {
+      "name": "Parcel",
+      "type": "int32"
+    },
+    {
+      "name": "ParcelId",
+      "type": "string"
+    },
+    {
+      "name": "GUID",
+      "type": "string"
+    },
+    {
+      "name": "LRA",
+      "type": "string",
+      "description": "Flag/identifier that the property is in the Land Reutilization Authority (LRA) inventory — the city land bank's holdings."
+    },
+    {
+      "name": "WARD",
+      "type": "int16"
+    },
+    {
+      "name": "NEIGHBORHOOD_NUM",
+      "type": "int16"
+    },
+    {
+      "name": "ZipCode",
+      "type": "double"
+    },
+    {
+      "name": "SQFT",
+      "type": "int32"
+    },
+    {
+      "name": "Suit_Number",
+      "type": "string"
+    },
+    {
+      "name": "Cost",
+      "type": "double"
+    },
+    {
+      "name": "Property_Source",
+      "type": "string"
+    },
+    {
+      "name": "Irregular_Lot",
+      "type": "string"
+    },
+    {
+      "name": "Description",
+      "type": "string"
+    },
+    {
+      "name": "Acres",
+      "type": "double"
+    },
+    {
+      "name": "Status",
+      "type": "string",
+      "description": "Inventory status of the LRA property."
+    },
+    {
+      "name": "Usage",
+      "type": "string",
+      "description": "Current/intended usage classification of the property in the LRA inventory."
+    },
+    {
+      "name": "Demolition",
+      "type": "string",
+      "description": "Demolition status/flag for the structure."
+    },
+    {
+      "name": "Environmental",
+      "type": "string"
+    },
+    {
+      "name": "Value",
+      "type": "int32"
+    },
+    {
+      "name": "Value_Estimated",
+      "type": "int32"
+    },
+    {
+      "name": "Class",
+      "type": "string"
+    },
+    {
+      "name": "AppraisedVal",
+      "type": "string",
+      "description": "Appraised value of the property; AssessorsTotal is the assessor's total assessed value."
+    },
+    {
+      "name": "LRA_PRICING",
+      "type": "double",
+      "description": "LRA pricing category or price for the property."
+    },
+    {
+      "name": "Featured",
+      "type": "string"
+    },
+    {
+      "name": "ACQUISITION_DATE",
+      "type": "timestamp[ms]",
+      "description": "Date the LRA acquired the property."
+    },
+    {
+      "name": "AssessorsTotal",
+      "type": "double"
+    },
+    {
+      "name": "Frontage",
+      "type": "double"
+    },
+    {
+      "name": "NbrOfUnits",
+      "type": "int16"
+    },
+    {
+      "name": "LegalDescription",
+      "type": "string"
+    },
+    {
+      "name": "AssessorsNbrhdNum",
+      "type": "int16"
+    },
+    {
+      "name": "LOCATION",
+      "type": "string"
+    },
+    {
+      "name": "Sequence",
+      "type": "int32"
+    },
+    {
+      "name": "Notes",
+      "type": "string"
+    },
+    {
+      "name": "PublicNotice",
+      "type": "string"
+    },
+    {
+      "name": "BuildingCount",
+      "type": "int16"
+    },
+    {
+      "name": "GreenLienStatus",
+      "type": "string",
+      "description": "Status of any 'green lien' (vacant-lot greening assessment) on the property (name-based)."
+    },
+    {
+      "name": "BuriedMaterials",
+      "type": "string"
+    },
+    {
+      "name": "PropertyType",
+      "type": "string"
+    },
+    {
+      "name": "SideLotEligible",
+      "type": "string",
+      "description": "Whether the lot qualifies for the LRA side-lot program (sale of vacant lots to adjacent owners)."
+    },
+    {
+      "name": "Stories",
+      "type": "float"
+    },
+    {
+      "name": "CDBG_Source",
+      "type": "string"
+    },
+    {
+      "name": "CDBG_Amount",
+      "type": "int32"
+    },
+    {
+      "name": "SALEPRICE",
+      "type": "double",
+      "description": "Sale price when the property was sold out of the inventory; CLOSING_COMPLETED marks completed closings."
+    },
+    {
+      "name": "CLOSING_COMPLETED",
+      "type": "timestamp[ms]"
+    },
+    {
+      "name": "CASE_NUMBER",
+      "type": "string"
+    },
+    {
+      "name": "Maintenance",
+      "type": "string"
+    },
+    {
+      "name": "PCA_Date",
+      "type": "timestamp[ms]",
+      "description": "Date of the property condition assessment (name-based)."
+    },
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "Feature area as computed by the service (ESRI Shape.STArea(), in the service's projection units)."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "Feature perimeter or length as computed by the service (ESRI Shape.STLength(), in the service's projection units)."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:styles": [
+    "styles/default",
+    "styles/city-renderer"
+  ],
+  "updated": "2026-08-05T01:04:57+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "government",
+          "title": "Government"
+        },
+        {
+          "id": "housing",
+          "title": "Housing"
+        },
+        {
+          "id": "urban-development-and-planning",
+          "title": "Urban Development and Planning"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "st-louis-development-corporation",
+          "title": "St. Louis Development Corporation"
+        }
+      ]
+    }
+  ],
+  "title": "LRA Property",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31412389098493,
+          38.539680481705595,
+          -90.18167883554807,
+          38.765807022637496
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "keywords": [
+    "asset-parcel",
+    "inspections",
+    "property address",
+    "property owner",
+    "service provided details",
+    "St. Louis Development Corporation"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — St. Louis Development Corporation",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=30"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "lra-property": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/lra-property.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "LRA Property (GeoParquet)",
+      "file:size": 2036216,
+      "file:checksum": "1220ca4cfc3e4c999d353876ee1c052174c058692661e7a78ae66cacf3158f0abdf8",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "lra-property-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/lra-property.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "lra-property (vector tiles)",
+      "file:size": 1932628,
+      "file:checksum": "122042d4e49cd88ebb6f294d27e4852bad326c5eb8f1c07defda3bc4d44cdd4ac306",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/city-renderer": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/styles/city-renderer.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "City renderer",
+      "description": "The city's own symbology, extracted from the source ArcGIS renderer.",
+      "file:size": 1280,
+      "file:checksum": "1220c00f954b07afad7a3868256fe170c83b2b8c422db0ce3b208eacf154e83cb418",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "LRA inventory by status",
+      "description": "The Land Reutilization Authority's 9,467 parcels — the nation's oldest land bank — mostly Available (green), with holds, options, and recent sales.",
+      "file:size": 2493,
+      "file:checksum": "1220e07b1affd01d49ebb839fc26fd9c43ea7465e66addebc3ca0c773dad58f0673a",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-solid": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/styles/style-solid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "All LRA parcels",
+      "description": "One color for overlaying on other data.",
+      "file:size": 506,
+      "file:checksum": "122033c6a1f3136d0c67b4d181e6447ca94934f4de421d788d665c5eba429cbe135e",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-source": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/styles/style-source.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "How the LRA got it",
+      "description": "Acquisition path: tax foreclosure suits dominate (blue), plus donations (green), tax sales (orange), CDA transfers (purple).",
+      "file:size": 1643,
+      "file:checksum": "12201a65e0c5c2cbc528756d016f3cb2a88ec20eb1117206749e5d493dca6afa3156",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-usage": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/styles/style-usage.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Lot usage",
+      "description": "What sits on each LRA parcel: 8,000 vacant lots (orange) vs. residential structures (blue), commercial (red), mixed-use (purple).",
+      "file:size": 1637,
+      "file:checksum": "1220b6d2348020ffa62f98b09c6af421339baab52f4d1f80e15dacde0339b6ce8f6b",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/thumbnail.png",
+      "type": "image/png",
+      "title": "LRA Property rendered with the default style",
+      "file:size": 221452,
+      "file:checksum": "122089ce1c02d4813e508d3b1c9da7ea12d421b020eaa8f05d17b31bb86a6e6a7f85",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source-csv": {
+      "href": "https://static.stlouis-mo.gov/open-data/SLDC/REAL-ESTATE/LRA_INVENTORY.csv",
+      "type": "text/csv",
+      "title": "LRA inventory (CSV, no geometry)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 2906893,
+      "file:checksum": "122021d55adb3c3386800a00a3acd4db8bbcde745aa5416f9965f50a6471d319a3cd",
+      "description": "The city's own alternate distribution of this layer. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    },
+    "source-csv-available": {
+      "href": "https://static.stlouis-mo.gov/open-data/SLDC/REAL-ESTATE/LRA_INVENTORY_AVAILABLE.csv",
+      "type": "text/csv",
+      "title": "LRA inventory — available properties only (CSV, no geometry)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 1758968,
+      "file:checksum": "12205ef203a9cbad3596b9c70c76ae9b4ad411858187f1af4728b6515778cda23869",
+      "description": "The city's own alternate distribution of this layer. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/lra-property/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Vacancy & Blight"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/lra-property.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "lra-property"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=30",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/lra-property/AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=30",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/SLDC/SLDC_Real_Estate/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service"
+    }
+  ]
+}

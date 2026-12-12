@@ -1,0 +1,297 @@
+{
+  "type": "Collection",
+  "id": "economy-and-business/overture-places",
+  "stac_version": "1.1.0",
+  "description": "Point representations of real-world entities from the Overture places theme: schools, businesses, hospitals, religious organizations, landmarks, and much more. Overture defines a place as a concrete, physically identifiable, stationary destination in a publicly observable space. The theme is published under the CDLA Permissive 2.0 and Apache 2.0 licenses, contains no OpenStreetMap data, and carries none of the share-alike obligations of the ODbL. Each place has a category from Overture's taxonomy and a confidence score for how certain Overture is that the place exists and is current. Overture documents this data well: the [places theme guide](https://docs.overturemaps.org/guides/places/) covers what the theme models, how Overture builds it, and how to query it, and the schema reference gives every field of its feature type — [`place`](https://docs.overturemaps.org/schema/reference/places/place/).\n\nUnlike everything else in this catalog, this is **not** City of St. Louis data: it comes from the [Overture Maps Foundation](https://overturemaps.org/), a collaborative project building open, interoperable map data for the world. This collection is a St. Louis extract of that global dataset — everything inside the city's bounding box, which also takes in the Illinois shore of the Mississippi (East St. Louis, Cahokia Heights) — included here to demonstrate how a city's open-data catalog can blend in other St. Louis-relevant open data alongside the city's own. The GeoParquet was extracted from Overture release 2026-07-22.0. The map tiles reference Overture's own global PMTiles for release 2026-11-18.0 — the tiles behind [explore.overturemaps.org](https://explore.overturemaps.org/) — because Overture removes older tile builds from its bucket. The map can therefore show slightly newer features than the extract.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 20968,
+  "table:row_count": 20968,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Overture feature ID — per the schema, 'a feature ID. This may be an ID associated with the Global Entity Reference System (GERS) if—and-only-if the feature represents an entity that is part of GERS.' GERS IDs are intended to be stable across Overture's monthly releases, which makes this the key for attaching your own data to an Overture feature and for joining to any other GERS-enabled dataset. See the [GERS overview](https://docs.overturemaps.org/gers/)."
+    },
+    {
+      "name": "categories",
+      "type": "struct<primary: string, alternate: list<element: string>>",
+      "description": "The place's categories in Overture's original category taxonomy: `primary` is the main category (it can be empty) and `alternate` lists further categories that also apply, for a place that is, say, both a book store and a coffee shop. Overture is deprecating this property in favour of `taxonomy` — see the [places theme guide](https://docs.overturemaps.org/guides/places/). Schema reference: [categories](https://docs.overturemaps.org/schema/reference/places/types/categories/)."
+    },
+    {
+      "name": "confidence",
+      "type": "double",
+      "description": "Overture's confidence that the place exists and is current, between 0 and 1: 0 means Overture is sure the place no longer exists, 1 that it is sure it does. Null means no confidence information is available. Places marked closed in `operating_status` score 0. Schema reference: [confidence_score](https://docs.overturemaps.org/schema/reference/common/confidence_score/)."
+    },
+    {
+      "name": "websites",
+      "type": "list<element: string>",
+      "description": "The websites of the place."
+    },
+    {
+      "name": "emails",
+      "type": "list<element: string>",
+      "description": "The email addresses of the place."
+    },
+    {
+      "name": "socials",
+      "type": "list<element: string>",
+      "description": "The social media URLs of the place."
+    },
+    {
+      "name": "phones",
+      "type": "list<element: string>",
+      "description": "The phone numbers of the place."
+    },
+    {
+      "name": "brand",
+      "type": "struct<wikidata: string, names: struct<primary: string, common: map<string, string ('common')>, rules: list<element: struct<variant: string, language: string, perspectives: struct<mode: string, countries: list<element: string>>, value: string, between: list<element: double>, side: string>>>>",
+      "description": "The brand of the place, with the brand's own names and Wikidata id. A location carrying multiple brands is modeled as multiple separate places, each with its own brand. Schema reference: [brand](https://docs.overturemaps.org/schema/reference/places/types/brand/)."
+    },
+    {
+      "name": "addresses",
+      "type": "list<element: struct<freeform: string, locality: string, postcode: string, region: string, country: string>>",
+      "description": "The addresses of the place: `freeform` street address, `locality` (city or neighborhood), `postcode`, `region` as an ISO 3166-2 subdivision code and `country` as an ISO 3166-1 alpha-2 code. Schema reference: [address](https://docs.overturemaps.org/schema/reference/places/types/address/)."
+    },
+    {
+      "name": "names",
+      "type": "struct<primary: string, common: map<string, string ('common')>, rules: list<element: struct<variant: string, language: string, perspectives: struct<mode: string, countries: list<element: string>>, value: string, between: list<element: double>, side: string>>>",
+      "description": "Names of the feature. `primary` is the most commonly used name; `common` holds translations keyed by IETF BCP-47 language tag; `rules` carries the variants that cannot be expressed as a simple common name (official, alternate, short), each optionally scoped to a `between` range along the geometry or to one `side` of a road. Schema reference: [names](https://docs.overturemaps.org/schema/reference/common/names/)."
+    },
+    {
+      "name": "sources",
+      "type": "list<element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, confidence: double, between: list<element: double>>>",
+      "description": "Per-property provenance. An array of source records, each naming the `property` it covers in JSON Pointer notation plus the source `dataset`, its `license` (an SPDX identifier where one is available; null means contact the data provider for terms), the `record_id` used, an `update_time`, and for ML-derived data a `confidence`. Every feature carries a root-level entry that is the default source for any property without a more specific one. Schema reference: [sources](https://docs.overturemaps.org/schema/reference/common/sources/)."
+    },
+    {
+      "name": "operating_status",
+      "type": "string",
+      "description": "Whether the place is open, permanently_closed or temporarily_closed. This is not an indication of opening hours, nor of whether the place happens to be open at the current time of day or day of week. Schema reference: [operating_status](https://docs.overturemaps.org/schema/reference/places/types/operating_status/)."
+    },
+    {
+      "name": "basic_category",
+      "type": "string",
+      "description": "The basic level category of the place — a simplified name mapped from `categories.primary`, either one-to-one or many-to-one, and empty when that is empty. Basic level categories come from a cognitive science model used in taxonomy and ontology work: the broadest, most general category name, the one most often found in the middle of a general-to-specific hierarchy. The full list is in the [places theme guide](https://docs.overturemaps.org/guides/places/)."
+    },
+    {
+      "name": "taxonomy",
+      "type": "struct<primary: string, hierarchy: list<element: string>, alternates: list<element: string>>",
+      "description": "The place's category in Overture's current taxonomy: `primary` is the most specific category, `hierarchy` is the full ordered path from most general to most specific, and `alternates` holds additional categories that apply but are not the primary classification. Schema reference: [taxonomy](https://docs.overturemaps.org/schema/reference/places/types/taxonomy/)."
+    },
+    {
+      "name": "version",
+      "type": "int32",
+      "description": "Version number of the feature, incremented in each Overture release where the geometry or attributes of this feature changed. Schema reference: [feature_version](https://docs.overturemaps.org/schema/reference/common/feature_version/)."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "The place's location as a WKB Point in EPSG:4326 — a point representation of a real-world facility, service or amenity, not its footprint. To get the structure a place sits in, join it to overture-buildings spatially — a place and a building are separate entities with separate GERS ids."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Covering bounding box (xmin, ymin, xmax, ymax) for the row's geometry. Not an Overture schema column: Overture's own bbox was dropped and this one rebuilt by gpio during conversion, with row-group statistics, so a spatial filter can skip most of the file over the network."
+    }
+  ],
+  "portolan:total_size_bytes": 4821097,
+  "portolan:asset_count": 1,
+  "title": "Overture Places",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32051595,
+          38.532093,
+          -90.16632,
+          38.77434060906825
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-07-22T00:00:00Z",
+          "2026-07-22T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "assets": {
+    "overture-places": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/overture-places/overture-places.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 4821097,
+      "file:checksum": "12201d35c925a503544409b4560d4d6aba23bccb5861c644c355f2264cb108157f68",
+      "roles": [
+        "data"
+      ],
+      "title": "Overture Places (GeoParquet)",
+      "description": "St. Louis bounding-box extract of this Overture theme's release GeoParquet, geometries clipped to the box."
+    },
+    "overture-places-tiles": {
+      "href": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/places.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Overture places theme (PMTiles, global)",
+      "description": "Overture's global vector tiles for the places theme, release 2026-11-18.0 — newer than the 2026-07-22.0 GeoParquet extract, because Overture removes older tile builds from its bucket. Served from the Overture Maps Foundation's public bucket, not from this mirror, and not clipped to St. Louis. The styles select this collection's layers (place) from them."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/overture-places/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Places by category",
+      "description": "Every place colored by its Overture category — restaurants and bars in reds, churches purple, services in blues and teals, historic sites orange. Places tile only at z14: zoom into a neighborhood to see them.",
+      "file:size": 3214,
+      "file:checksum": "1220105746cb7d9bfd1e6a07885254bd7a9bcb9952bbcea175587d704ea0abc9e134"
+    },
+    "styles/style-confidence": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/overture-places/styles/style-confidence.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Confidence",
+      "description": "Overture's confidence that each place exists and is current, stepped from pale gray (below 0.5) to dark blue (0.9 and up).",
+      "file:size": 1673,
+      "file:checksum": "1220dec5b10af118cdaf608bf6b62f4e52765fa0bdb8f4ea11057f702f443d2ca8b9"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/overture-places/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Overture Places rendered with the default style",
+      "file:size": 486879,
+      "file:checksum": "122040a9751059c226b1988abea8765437d282df32b4dfd9bae388bd71a0380cbeeb",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "updated": "2026-08-14T11:21:05+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "business-and-industry",
+          "title": "Business and Industry"
+        }
+      ]
+    },
+    {
+      "scheme": "https://docs.overturemaps.org/guides/",
+      "concepts": [
+        {
+          "id": "places",
+          "title": "Overture places theme"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "overture",
+    "Overture Maps Foundation",
+    "places",
+    "place"
+  ],
+  "providers": [
+    {
+      "name": "Overture Maps Foundation",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://overturemaps.org/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/overture-places/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Economy & Business"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/overture-places/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/overture-places/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/overture-places/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://docs.overturemaps.org/attribution/",
+      "type": "text/html",
+      "title": "Overture attribution and licensing"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://docs.overturemaps.org/guides/places/",
+      "type": "text/html",
+      "title": "Overture places theme guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://docs.overturemaps.org/schema/reference/places/place/",
+      "type": "text/html",
+      "title": "Overture schema reference: place"
+    },
+    {
+      "rel": "via",
+      "href": "s3://overturemaps-us-west-2/release/2026-07-22.0/theme=places/",
+      "type": "text/html",
+      "title": "Overture release 2026-07-22.0 GeoParquet (theme=places) on S3"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-11-18.0/places.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "place"
+      ]
+    }
+  ]
+}

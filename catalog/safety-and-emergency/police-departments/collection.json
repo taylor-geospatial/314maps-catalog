@@ -1,0 +1,276 @@
+{
+  "type": "Collection",
+  "id": "safety-and-emergency/police-departments",
+  "stac_version": "1.1.0",
+  "description": "Police department jurisdictions across St. Louis County, Missouri, with the contact details the County publishes for each agency.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "MultiPolygon",
+  "geoparquet:feature_count": 103,
+  "table:row_count": 103,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID_1",
+      "type": "int32",
+      "description": "A second Esri row identifier, left over from an earlier edit of the source layer. Redundant with OBJECTID."
+    },
+    {
+      "name": "OBJECTID",
+      "type": "int32",
+      "description": "Esri system row identifier. Unique within the layer but not stable across refreshes of the source, so do not use it as a join key between this mirror and a later copy."
+    },
+    {
+      "name": "Muni",
+      "type": "string",
+      "description": "Municipality the department serves."
+    },
+    {
+      "name": "Police_Dep",
+      "type": "string",
+      "description": "Police department name. The column name is truncated to ten characters by the county's shapefile-derived schema."
+    },
+    {
+      "name": "Precinct",
+      "type": "string",
+      "description": "St. Louis County Police precinct, where applicable."
+    },
+    {
+      "name": "PhoneNumbe",
+      "type": "string",
+      "description": "Contact telephone number, name truncated upstream."
+    },
+    {
+      "name": "Address",
+      "type": "string",
+      "description": "Street address of the department."
+    },
+    {
+      "name": "Website",
+      "type": "string",
+      "description": "Department website URL."
+    },
+    {
+      "name": "GlobalID",
+      "type": "string",
+      "description": "Esri globally unique row identifier (GUID). Unlike OBJECTID this is intended to be stable across edits, so it is the better key when comparing this mirror against a future refresh."
+    },
+    {
+      "name": "Access_to_data",
+      "type": "string",
+      "description": "Whether the department's incident data is accessible. Derived: the column mixes a yes/no flag with a date range - `Yes` 77, `No` 23, and '2025 - present' on 3 rows - so it is not a clean boolean. No style uses it."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 12,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.3076171,
+    38.7197965,
+    12
+  ],
+  "pmtiles:layers": [
+    "police-departments"
+  ],
+  "title": "Police Departments",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.80099320927461,
+          38.387795,
+          -90.11769074127317,
+          38.891742
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County Police Department",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/46082313fbdc4be6a988496dbb43daec_0"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "police-departments": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/police-departments.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Police Departments — GeoParquet",
+      "description": "103 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. Several column names are truncated to ten characters upstream; Access_to_data is not a clean boolean.",
+      "file:size": 978661,
+      "file:checksum": "122031d8c484b50c3e0855a723653262af2d5d3b8b34217052e015955519192ac998",
+      "roles": [
+        "data"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/README.md",
+      "type": "text/markdown",
+      "title": "Police Departments — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 5917,
+      "file:checksum": "122003babe9a3718fecb8f3f9efcb52a8b996cb52b57430dcb7dd11b5226a6658c59",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "police-departments-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/police-departments.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Police Departments — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `police-departments`, for use with this collection's styles. 103 polygons.",
+      "file:size": 522375,
+      "file:checksum": "1220bc2b564ded03a26e588bc650d27336505ea9f62daeea25454dc37d6e1facc1fd",
+      "roles": [
+        "visual"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Police agency",
+      "description": "All 103 police jurisdictions in St. Louis County, each its own colour and labelled with the agency name. The county is policed by around a hundred separate departments; that fragmentation is the story this layer tells. Phone number, address and website are in the data for every agency.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2007,
+      "file:checksum": "122090d88610574549d6096922c1e78ab958169c379cb73456565284832e35878fb8"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/police-departments.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Police Departments — thumbnail",
+      "description": "Preview of police departments rendered with this collection's default style at full extent.",
+      "file:size": 70083,
+      "file:checksum": "1220dae030a78bca73d44655eb1a2b60cec87ea9345f62aa6fb7445f2426679d25d5",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "styles/style-data-access": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/styles/style-data-access.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Publishes incident data",
+      "description": "The county's own `Access_to_data` note on whether each agency's incident data is available: 77 yes, 23 no, and 3 from 2025 onward. A map of where the county's crime statistics actually come from, and where they are silent.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1414,
+      "file:checksum": "1220a33f4c32aca1ff3d71790dcbbccd6c52db750def11cecec4f4e91e12e0b18277"
+    },
+    "styles/style-municipality": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/styles/style-municipality.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Municipality served",
+      "description": "Coloured by the municipality each agency serves (97 distinct values in `Muni`), labelled with the municipality rather than the department - the view for answering 'who polices this city?'.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1987,
+      "file:checksum": "1220d46551ff8dfc20bea8287866427d79b3e4b7a6d568106123e48720f8ad75cd2b"
+    },
+    "styles/style-precinct": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/styles/style-precinct.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "County precinct, where assigned",
+      "description": "The eleven precinct values the county records, over the 25 polygons that carry one. The other 78 are blank upstream and render pale - mostly municipal agencies, which are not organised into county precincts. Not a complete precinct map; for that use the County Police Patrol Areas collection.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2465,
+      "file:checksum": "122009f4243bb01575ee3b2a5438fecbbc5dc7063bead49c2f54d88dccf37c9fdf2d"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/police-departments/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Safety & Emergency"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/46082313fbdc4be6a988496dbb43daec_0",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/police-departments.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "police-departments"
+      ]
+    }
+  ]
+}

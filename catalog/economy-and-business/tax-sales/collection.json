@@ -1,0 +1,292 @@
+{
+  "type": "Collection",
+  "id": "economy-and-business/tax-sales",
+  "stac_version": "1.1.0",
+  "description": "Tax sale parcels from SLDC.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:feature_count": 2200,
+  "table:row_count": 2200,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int64"
+    },
+    {
+      "name": "ColParcelId",
+      "type": "string",
+      "description": "The city's service labels this field 'Parcel ID'."
+    },
+    {
+      "name": "SubmittedParcel",
+      "type": "string"
+    },
+    {
+      "name": "Suit",
+      "type": "string"
+    },
+    {
+      "name": "Sequence",
+      "type": "string"
+    },
+    {
+      "name": "Owners",
+      "type": "string"
+    },
+    {
+      "name": "Demensions",
+      "type": "string"
+    },
+    {
+      "name": "Property_Address",
+      "type": "string"
+    },
+    {
+      "name": "Opening_Bid",
+      "type": "int32"
+    },
+    {
+      "name": "Ward",
+      "type": "int32"
+    },
+    {
+      "name": "Sales_Date",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "Current_Sales",
+      "type": "string"
+    },
+    {
+      "name": "Tax_Sale",
+      "type": "string"
+    },
+    {
+      "name": "Shape__Area",
+      "type": "double",
+      "description": "Feature area as computed by the service (ESRI Shape.STArea(), in the service's projection units)."
+    },
+    {
+      "name": "Shape__Length",
+      "type": "double",
+      "description": "Feature perimeter or length as computed by the service (ESRI Shape.STLength(), in the service's projection units)."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 406414,
+  "portolan:asset_count": 1,
+  "title": "Tax Sales",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.31475414516635,
+          38.5393093116633,
+          -90.18394760049364,
+          38.741245019881234
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "assets": {
+    "tax-sales": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/tax-sales.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 406414,
+      "file:checksum": "1220e7b9cb0580dfa8bbbf0b0158d4ea9db0e78abd789a649b021dd70344a446dba6",
+      "roles": [
+        "data"
+      ],
+      "title": "Tax Sales (GeoParquet)",
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "tax-sales-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/tax-sales.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Tax Sales (PMTiles)",
+      "file:size": 1093329,
+      "file:checksum": "12205e982f66a9e8e1288cb053c1b98603d1c15c865fc0123f1df4c50c34c0b0b0c6",
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Tax sale parcels by opening bid",
+      "description": "2,200 parcels in tax sale proceedings, stepped by opening bid. Parcels are small, so an outline keeps them visible zoomed out.",
+      "file:size": 1988,
+      "file:checksum": "1220fd0fcf4a0dceb1f61d6dc180829eff66867feddcd995ab0af15142ebc347befc"
+    },
+    "styles/style-boundaries": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/styles/style-boundaries.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Parcel outlines",
+      "description": "Outlines only.",
+      "file:size": 460,
+      "file:checksum": "1220a8e696fe5caa0ee6f9c0a9cc24f7be3a477c54768963680125c7f3a3dfd3a3f9"
+    },
+    "styles/style-solid": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/styles/style-solid.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "All tax-sale parcels",
+      "description": "One color for overlays.",
+      "file:size": 488,
+      "file:checksum": "12206ce86ca649806499f525489ed42b08883726d5336b9bf03218b370401f8ca406"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Tax Sales rendered with the default style",
+      "file:size": 229406,
+      "file:checksum": "1220e64f7a0b7214422fb417f1d1661a3a5c01904dbbaff5a54891ea2ed1bfcddb3d",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "updated": "2026-08-05T19:58:51+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "business-and-industry",
+          "title": "Business and Industry"
+        },
+        {
+          "id": "housing",
+          "title": "Housing"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "st-louis-development-corporation",
+          "title": "St. Louis Development Corporation"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "tax sale",
+    "sldc",
+    "St. Louis Development Corporation"
+  ],
+  "providers": [
+    {
+      "name": "City of St. Louis — St. Louis Development Corporation",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/SLDC/Tax_Sales/FeatureServer"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "geoparquet:geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/economy-and-business/tax-sales/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Economy & Business"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/SLDC/Tax_Sales/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/business-and-industry/tax-sales/tax-sales.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "tax-sales"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://maps8.stlouis-mo.gov/arcgis/rest/services/SLDC/Tax_Sales/FeatureServer",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    }
+  ]
+}

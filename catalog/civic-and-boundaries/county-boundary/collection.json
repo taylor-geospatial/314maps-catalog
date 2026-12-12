@@ -1,0 +1,208 @@
+{
+  "type": "Collection",
+  "id": "civic-and-boundaries/county-boundary",
+  "stac_version": "1.1.0",
+  "description": "The outer boundary of St. Louis County, Missouri, as one polygon.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "Polygon",
+  "geoparquet:feature_count": 1,
+  "table:row_count": 1,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int32",
+      "description": "Esri system row identifier. Unique within the layer but not stable across refreshes of the source, so do not use it as a join key between this mirror and a later copy."
+    },
+    {
+      "name": "SQ_MI",
+      "type": "double",
+      "description": "County area in square miles, as published by the county."
+    },
+    {
+      "name": "last_edited_date",
+      "type": "timestamp[ms, tz=+00:00]",
+      "description": "Esri system timestamp: when the row was last edited. The most reliable indication of how current an individual feature is, since the county publishes no per-layer currency statement."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 12,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.6591796,
+    38.4449764,
+    12
+  ],
+  "pmtiles:layers": [
+    "county-boundary"
+  ],
+  "title": "County Boundary",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.736211,
+          38.387806,
+          -90.11769485575401,
+          38.891753
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County GIS Service Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/0bd20b07a1af4891ac4edb91dde708ed_0"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "county-boundary": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/county-boundary.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "County Boundary — GeoParquet",
+      "description": "1 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. One polygon with the county's own area figure.",
+      "file:size": 109767,
+      "file:checksum": "1220448d3d96241f9d2aecba135cd5bc386e75495d0efc1636030e3edbb58d57cddf",
+      "roles": [
+        "data"
+      ]
+    },
+    "county-boundary-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/county-boundary.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "County Boundary — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `county-boundary`, for use with this collection's styles. A single outline; useful as a clip or a frame.",
+      "file:size": 37830,
+      "file:checksum": "1220b8ca2ab3e4662e3b625b4b0b95b5b5f14abea97735f662a2e8c7b8763f5b8d49",
+      "roles": [
+        "visual"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "County outline",
+      "description": "The outer boundary of St. Louis County as a single polygon, 523 square miles by the county's own `SQ_MI` field. Note what is missing from the middle of the metropolitan area: the City of St. Louis is an independent city and not part of the county, so it is not a hole in this polygon - it simply lies outside the county's eastern edge. This collection has one style because one polygon with one numeric attribute supports exactly one honest reading.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1178,
+      "file:checksum": "1220ce7a42aea74dcffc4f4daf3130cfaa14c1961786fa4075b779d76d22091c99af"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/county-boundary.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "County Boundary — thumbnail",
+      "description": "Preview of county boundary rendered with this collection's default style at full extent.",
+      "file:size": 69733,
+      "file:checksum": "1220d08ceecd88b8723061195469036032cc947b518cee50cdfa0229015af0e6e74e",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/README.md",
+      "type": "text/markdown",
+      "title": "County Boundary — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 4896,
+      "file:checksum": "122042cb389ff8e3cc7264a6a2fbb7d0ce3b2c8e6348d44384980725d652acb6f9b9",
+      "roles": [
+        "documentation"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/civic-and-boundaries/county-boundary/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Civic & Boundaries"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/0bd20b07a1af4891ac4edb91dde708ed_0",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/county-boundary.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "county-boundary"
+      ]
+    }
+  ]
+}

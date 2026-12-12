@@ -16,6 +16,7 @@ it with `--offline`, or `314MAPS_SKIP_NETWORK=1` under pytest.
 import concurrent.futures
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -35,6 +36,19 @@ SKIP_NETWORK = os.environ.get("314MAPS_SKIP_NETWORK") == "1"
 HTTP_WORKERS = 8
 HTTP_TIMEOUT = 45
 USER_AGENT = "314maps-catalog-tests/0.1"
+
+# Upstream URLs that are declared in an upstream collection.json but are not
+# published. 314maps mirrors upstream metadata faithfully and does not patch it
+# locally (AGENTS.md, "Upstream metadata gaps"), so the live check skips these
+# rather than pretending the catalog is at fault. Each entry needs a reason and
+# should be deleted once the upstream catalog publishes the file.
+KNOWN_UPSTREAM_404 = {
+    # The city mirror declares a thumbnail asset with file:size 9229, but the
+    # image is not in the bucket. Reported upstream (portolan-catalog-stlouis);
+    # the consequence here is one card with a broken thumbnail.
+    "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/"
+    "msd-cso-areas/msd-cso-areas.thumb.jpg": "upstream declares it, bucket 404s",
+}
 
 
 # --- fixtures / helpers -----------------------------------------------------
@@ -103,9 +117,44 @@ def index_urls(index):
     urls = []
     for rec in index["collections"]:
         for field in ("href", "data", "thumbnail"):
-            if rec.get(field):
+            if rec.get(field) and rec[field] not in KNOWN_UPSTREAM_404:
                 urls.append(rec[field])
     return sorted(set(urls))
+
+
+def nested_collections():
+    """`(group_id, entry, path, doc)` for every collection nested in this product.
+
+    One per GROUP_MAP entry: a hand-authored national stub, or the
+    metadata-only projection `tools/build_collections.py` writes of an upstream
+    collection. Skips an entry whose file is missing — that is
+    `test_every_mapped_collection_exists_locally`'s job to report.
+    """
+    out = []
+    for group_id, entry in G.iter_collections(include_stubs=True):
+        path = CATALOG / G.nested_path(group_id, entry) / "collection.json"
+        if path.exists():
+            out.append((group_id, entry, path, json.loads(path.read_text())))
+    return out
+
+
+def hrefs_in(node, path=""):
+    """Yield `(json_path, href)` for every `href` string anywhere in `node`."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key == "href" and isinstance(value, str):
+                yield (path or "<root>", value)
+            else:
+                yield from hrefs_in(value, f"{path}.{key}" if path else key)
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            yield from hrefs_in(value, f"{path}[{i}]")
+
+
+def is_absolute(href):
+    """True for an href that carries a URI scheme (https:, s3:) or is //host."""
+    return bool(re.match(r"^[A-Za-z][A-Za-z0-9+.\-]*:", href or "")) or \
+        (href or "").startswith("//")
 
 
 # --- taxonomy ---------------------------------------------------------------
@@ -152,6 +201,89 @@ def test_every_group_catalog_exists_locally():
     assert missing == [], f"missing group catalog.json for: {missing}"
 
 
+def test_every_mapped_collection_exists_locally():
+    """F6, extended to datasets: every collection needs a file at its own path.
+
+    The app blocks any STAC document that is not path-nested under its
+    catalogUrl, and every internal dataset link it emits — home-page cards,
+    agent answers, SEO pages, share URLs — resolves to
+    `${CATALOG_BASE}/<group>/<index_id>/collection.json` by string
+    concatenation, exactly as it does for a group. So a collection that exists
+    only as an absolute link into the upstream mirror has no page the app can
+    open. `tools/build_collections.py` writes the metadata-only projection that
+    fills that path for every city/county entry; the national stubs are
+    authored there by hand.
+    """
+    missing = [
+        G.nested_path(group_id, entry)
+        for group_id, entry in G.iter_collections(include_stubs=True)
+        if not (CATALOG / G.nested_path(group_id, entry) / "collection.json").exists()
+    ]
+    assert missing == [], (
+        "missing nested collection.json (run tools/build_collections.py): "
+        f"{missing}"
+    )
+
+
+def test_nested_collections_have_canonical_link():
+    """A projection is a mirror's copy; `canonical` names the real record.
+
+    `PTL-PRO-002` wants it, and for a city/county projection it must point at
+    the upstream collection.json the projection was derived from.
+    """
+    nested = nested_collections()
+    assert len(nested) == sum(G.expected_counts().values())
+    for group_id, entry, path, doc in nested:
+        canonicals = [lnk for lnk in doc["links"] if lnk.get("rel") == "canonical"]
+        rel = path.relative_to(CATALOG)
+        assert len(canonicals) == 1, f"{rel}: expected one canonical link, got {canonicals}"
+        href = canonicals[0]["href"]
+        assert href.startswith("https://"), f"{rel}: canonical link is not absolute: {href}"
+        if entry["source"] != "stub":
+            assert href == G.collection_url(entry), (
+                f"{rel}: canonical should be the upstream collection.json, got {href}"
+            )
+
+
+def test_nested_collection_asset_hrefs_are_absolute():
+    """Bytes stay at the mirrors, so no asset href may be relative.
+
+    A relative asset href in a nested copy would resolve against the 314maps
+    base, where the file does not exist — the whole point of the projection is
+    that only metadata moves.
+    """
+    offenders = []
+    for _group_id, _entry, path, doc in nested_collections():
+        rel = path.relative_to(CATALOG)
+        for jsonpath, href in hrefs_in(doc.get("assets") or {}, "assets"):
+            if not is_absolute(href):
+                offenders.append(f"{rel}: {jsonpath} = {href}")
+    assert offenders == [], f"relative asset hrefs in nested collections: {offenders}"
+
+
+def test_nested_collection_links_are_absolute_except_structure():
+    """Only `root`/`parent` (and a stub's own docs) may be relative, and must resolve."""
+    allowed_relative = {"root", "parent", "describedby", "agents"}
+    offenders = []
+    for group_id, entry, path, doc in nested_collections():
+        rel = path.relative_to(CATALOG)
+        selfs = [lnk["href"] for lnk in doc["links"] if lnk.get("rel") == "self"]
+        assert selfs == [G.nested_collection_url(group_id, entry)], (
+            f"{rel}: self link should be this nested copy's URL, got {selfs}"
+        )
+        for lnk in doc["links"]:
+            href = lnk.get("href") or ""
+            if is_absolute(href):
+                continue
+            if lnk.get("rel") not in allowed_relative:
+                offenders.append(f"{rel}: rel={lnk.get('rel')} href={href}")
+                continue
+            target = (path.parent / href).resolve()
+            if not target.exists():
+                offenders.append(f"{rel}: rel={lnk.get('rel')} dangles: {href}")
+    assert offenders == [], f"bad relative links in nested collections: {offenders}"
+
+
 def test_root_catalog_children_resolve_locally():
     """Root `child` links are relative and must resolve inside this product."""
     root = json.loads((CATALOG / "catalog.json").read_text())
@@ -164,21 +296,38 @@ def test_root_catalog_children_resolve_locally():
         assert (CATALOG / href.lstrip("./")).exists(), f"root child link dangles: {href}"
 
 
-def test_group_catalog_children_are_absolute_upstream_urls():
-    """Group children live upstream; the app's resolveRel passes absolutes through."""
+def test_group_catalog_children_point_at_the_nested_copies():
+    """Group children are absolute URLs into THIS product's own base.
+
+    Since the nested projections exist, a group's children are the collection
+    pages the app can actually open — `{CATALOG_BASE}/<group>/<index_id>/
+    collection.json`, the shape the national stubs have always used (AGENTS.md,
+    "National stubs", rule 4). Absolute, so the app's `resolveRel` passes them
+    through unchanged, and each one must have a real file behind it.
+    """
+    expected_children = {}
+    for group_id, entry in G.iter_collections(include_stubs=True):
+        expected_children.setdefault(group_id, []).append(
+            G.nested_collection_url(group_id, entry)
+        )
     for group_id, group in G.GROUP_MAP.items():
         doc = json.loads((CATALOG / group_id / "catalog.json").read_text())
         assert doc["id"] == group_id
         assert doc["stac_version"] == G.STAC_VERSION
         rels = {lnk.get("rel") for lnk in doc["links"]}
         assert {"root", "parent"} <= rels, f"{group_id} missing root/parent links"
+        children = [lnk["href"] for lnk in doc["links"] if lnk.get("rel") == "child"]
+        assert children == expected_children[group_id], (
+            f"{group_id} child links are not the nested copies: {children}"
+        )
+        for href in children:
+            assert href.startswith(G.CATALOG_BASE + "/"), (
+                f"{group_id} child link is not nested under this product: {href}"
+            )
+            local = CATALOG / href[len(G.CATALOG_BASE) + 1:]
+            assert local.exists(), f"{group_id} child link has no local file: {href}"
         for lnk in doc["links"]:
-            if lnk.get("rel") == "child":
-                assert lnk["href"].startswith("https://"), (
-                    f"{group_id} child link is not absolute: {lnk['href']}"
-                )
-                assert lnk["href"].endswith("/collection.json")
-            elif lnk.get("rel") in ("root", "parent"):
+            if lnk.get("rel") in ("root", "parent"):
                 assert "://" not in lnk["href"], (
                     f"{group_id} {lnk['rel']} link should be relative: {lnk['href']}"
                 )
@@ -274,12 +423,30 @@ def test_index_descriptions_have_no_browser_boilerplate(index):
                 )
 
 
-# --- the slow one: every URL the app will fetch -----------------------------
+# --- the slow ones: every URL the app will fetch ----------------------------
+#
+# BUILD AND TEST ORDER. Since the nested projections exist, `collections[].href`
+# and every group `child` link point into this product's OWN published base, so
+# these three checks only pass against what is already on Source Cooperative.
+# The order for a change that touches the catalog is:
+#
+#   1. build          build_collections.py -> build_groups.py -> build_index.py
+#   2. test offline   python3 tests/test_index.py --offline      (or 314MAPS_SKIP_NETWORK=1)
+#   3. publish        aws s3 cp --recursive catalog/ s3://tge-labs/314maps/
+#   4. test live      python3 tests/test_index.py
+#
+# Step 2 proves every nested href has a file behind it locally
+# (`test_every_mapped_collection_exists_locally`), which is what makes step 3
+# safe to run before anything has verified the URLs over HTTP.
 
 
 @pytest.mark.skipif(SKIP_NETWORK, reason="314MAPS_SKIP_NETWORK=1")
 def test_all_index_urls_return_200(index):
-    """Every href/data/thumbnail in index.json is live upstream."""
+    """Every href/data/thumbnail in index.json is live: nested here, bytes upstream.
+
+    `KNOWN_UPSTREAM_404` is excluded — an upstream catalog declaring an asset
+    it did not publish is an upstream bug, not this catalog's.
+    """
     urls = index_urls(index)
     failures = check_urls(urls)
     assert failures == {}, "unreachable URLs:\n" + "\n".join(
@@ -302,6 +469,25 @@ def test_all_group_child_urls_return_200():
     )
 
 
+@pytest.mark.skipif(SKIP_NETWORK, reason="314MAPS_SKIP_NETWORK=1")
+def test_all_nested_collection_urls_return_200():
+    """Every collection page the app can route to is published and serves 200.
+
+    This is the check that would have caught the bug the projections fix: the
+    app's dataset routes are `<group>/<index_id>/collection.json` under its own
+    base, and before the projections existed every one of them 404ed.
+    """
+    urls = [
+        G.nested_collection_url(group_id, entry)
+        for group_id, entry in G.iter_collections(include_stubs=True)
+    ]
+    failures = check_urls(sorted(set(urls)))
+    assert failures == {}, (
+        "unreachable nested collection URLs (publish catalog/ first):\n"
+        + "\n".join(f"  {reason}  {url}" for url, reason in sorted(failures.items()))
+    )
+
+
 # --- standalone runner ------------------------------------------------------
 
 
@@ -313,8 +499,12 @@ def _main(argv):
         ("every disk collection mapped exactly once", test_every_disk_collection_mapped_exactly_once, ()),
         ("index ids globally unique", test_index_ids_are_globally_unique, ()),
         ("F6: every group catalog.json exists", test_every_group_catalog_exists_locally, ()),
+        ("F6: every mapped collection.json exists", test_every_mapped_collection_exists_locally, ()),
+        ("nested collections carry a canonical link", test_nested_collections_have_canonical_link, ()),
+        ("nested collection asset hrefs are absolute", test_nested_collection_asset_hrefs_are_absolute, ()),
+        ("nested collection links are absolute except structure", test_nested_collection_links_are_absolute_except_structure, ()),
         ("root children resolve locally", test_root_catalog_children_resolve_locally, ()),
-        ("group children are absolute upstream URLs", test_group_catalog_children_are_absolute_upstream_urls, ()),
+        ("group children point at the nested copies", test_group_catalog_children_point_at_the_nested_copies, ()),
         ("catalog holds no data bytes", test_catalog_holds_no_data_bytes, ()),
         ("index counts match GROUP_MAP", test_index_counts_match_group_map, (idx,)),
         ("index subcatalogs match groups", test_index_subcatalogs_match_groups, (idx,)),
@@ -327,11 +517,16 @@ def _main(argv):
             f"all {len(index_urls(idx))} index URLs return 200",
             test_all_index_urls_return_200, (idx,)))
         checks.append(("all group child URLs return 200", test_all_group_child_urls_return_200, ()))
+        checks.append(("every nested collection URL returns 200", test_all_nested_collection_urls_return_200, ()))
 
     failed = 0
+    skipped = 0
     for name, fn, args in checks:
         try:
             fn(*args)
+        except pytest.skip.Exception as exc:  # a check that needs a local clone
+            skipped += 1
+            print(f"skip  {name}\n      {exc}")
         except AssertionError as exc:
             failed += 1
             print(f"FAIL  {name}\n      {exc}")
@@ -340,7 +535,8 @@ def _main(argv):
             print(f"ERROR {name}\n      {type(exc).__name__}: {exc}")
         else:
             print(f"ok    {name}")
-    print(f"\n{len(checks) - failed}/{len(checks)} checks passed.")
+    tail = f", {skipped} skipped" if skipped else ""
+    print(f"\n{len(checks) - failed - skipped}/{len(checks)} checks passed{tail}.")
     return 1 if failed else 0
 
 

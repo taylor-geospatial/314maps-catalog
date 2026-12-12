@@ -1,0 +1,236 @@
+{
+  "type": "Collection",
+  "id": "property-and-land/stlouis-county-zoning",
+  "stac_version": "1.1.0",
+  "description": "Zoning district boundaries in unincorporated St. Louis County, Missouri. Incorporated municipalities set their own zoning and are not covered here.",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "updated": "2026-12-09T12:35:24Z",
+  "geoparquet:geometry_type": "MultiPolygon",
+  "geoparquet:feature_count": 2605,
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 15,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.2581787,
+    38.7583668,
+    15
+  ],
+  "pmtiles:layers": [
+    "zoning"
+  ],
+  "table:row_count": 2605,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int32",
+      "description": "Esri system row identifier. Unique within the layer but not stable across refreshes of the source, so do not use it as a join key between this mirror and a later copy."
+    },
+    {
+      "name": "ZONING",
+      "type": "string",
+      "description": "Zoning district code for unincorporated St. Louis County. Derived: 49 distinct codes across 2,605 polygons, with five polygons carrying no code at all. Codes beginning `FP` are flood plain districts. The district names are documented in this collection's README and AGENTS.md, sourced from the county's zoning ordinance (SLCRO 1003.030). Two codes in the data, `FPMI` and `C-2`, do not appear in that ordinance table."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry, WKB, EPSG:4326."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float, ymin: float, xmax: float, ymax: float>",
+      "description": "Per-row bounding box struct (xmin, ymin, xmax, ymax) used as the GeoParquet covering column, so a reader can skip row groups that fall outside a query window. Derived at conversion time, not from the source."
+    }
+  ],
+  "title": "Zoning in Unincorporated Areas",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.735616,
+          38.387806869468534,
+          -90.11769485854647,
+          38.891753
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "St. Louis County — St. Louis County GIS Service Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://gis.stlouiscountymo.gov/datasets/96445a00a5d84419b8f0034568570523_3"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county"
+    }
+  ],
+  "assets": {
+    "zoning": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/zoning.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Zoning in Unincorporated Areas — GeoParquet",
+      "description": "2,605 features as GeoParquet, WGS84 (EPSG:4326), ZSTD-compressed, with a bbox covering column and Hilbert-ordered row groups so a reader can skip the parts of the file outside a query window. Built from the county's shapefile export because its GeoJSON export lands off the Oregon coast; nine polygons are invalid upstream.",
+      "file:size": 5823103,
+      "file:checksum": "12209e4772ba7b95d8635d559fb87ee69543d26a1d13fbe5edd41d3037ae9022f946",
+      "roles": [
+        "data"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/zoning.thumb.jpg",
+      "type": "image/jpeg",
+      "title": "Zoning in Unincorporated Areas — thumbnail",
+      "description": "Preview of zoning in unincorporated areas rendered with this collection's default style at full extent.",
+      "file:size": 83373,
+      "file:checksum": "122081e6fffbb5b702692da48c32bc91267b5d53f13baa7c8268497298575d9baa05",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "documentation": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/README.md",
+      "type": "text/markdown",
+      "title": "Zoning in Unincorporated Areas — README",
+      "description": "Generated README: what the data is, who publishes it, the column list with descriptions, and the known limitations of this layer.",
+      "file:size": 6843,
+      "file:checksum": "1220c400c588af426554e3d5f2341cf054f68483044ef4ff366d8470f88d86c69c74",
+      "roles": [
+        "documentation"
+      ]
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "District family",
+      "description": "The 48 zoning codes grouped into the ordinance's district families: residential (781 polygons), floodplain overlay (714), commercial (506), non-urban (375), industrial (144), park and scenic (73), mixed use (6) and karst preservation (1). Only unincorporated St. Louis County is zoned by the county - the 87 municipalities set their own.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 5172,
+      "file:checksum": "122055e8e86898814d22b9e8c280b78f3c00eff2865ec09317856b9a650dd1ca162c"
+    },
+    "styles/style-district-code": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/styles/style-district-code.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Every district code",
+      "description": "All 49 codes as published, each its own colour - the reference view for looking up one district. Includes two codes the ordinance table does not explain: `FPMI` (1 polygon) and `C-2` (1 polygon, a hyphenated variant of the 117 coded `C2`).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4851,
+      "file:checksum": "1220f7c89d811fda079f960060adc68f7c6bb96983b16af9fc0b4d04b96703ae0a40"
+    },
+    "styles/style-floodplain-overlay": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/styles/style-floodplain-overlay.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Floodplain overlay",
+      "description": "The 714 polygons whose code carries the ordinance's FP (Flood Plain) prefix, against the 1,886 that do not. Read it next to the FEMA Flood Hazard Areas collection: this is the county's zoning response to the flood maps, not the flood maps themselves.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4861,
+      "file:checksum": "12206d52f20661bfd28ef53693f434dfb49b9dc9044c286a566c0eec4a67b13d9e29"
+    },
+    "styles/style-residential-density": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/styles/style-residential-density.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Residential minimum lot size",
+      "description": "Residential districts shaded by the minimum lot size the ordinance attaches to each: R-1 one acre through R-8 at 500 sq ft. Darker means smaller lots, so denser. Mind the ordering - R-6A (4,000 sq ft) and R-6AA (3,000) allow larger lots than R-6 (2,000), so the codes do not rank alphabetically. Non-residential districts render pale.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2042,
+      "file:checksum": "1220d5805fbe57520771bc11aecbd943ebe50d2bb73925f7403dad2864eb9221be08"
+    },
+    "zoning-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/zoning.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Zoning in Unincorporated Areas — vector tiles",
+      "description": "PMTiles vector tileset, zoom 0-12, layer `zoning`, for use with this collection's styles. Unincorporated county only. Municipal land is empty here because each municipality zones its own.",
+      "file:size": 5278963,
+      "file:checksum": "1220bfb6a867206383e98be7b57533058933bd7f1820caf187f56b9a32384f51971a",
+      "roles": [
+        "visual"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/property-and-land/stlouis-county-zoning/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Property & Land"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the St. Louis County Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://gis.stlouiscountymo.gov/",
+      "title": "License"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis.stlouiscountymo.gov/datasets/96445a00a5d84419b8f0034568570523_3",
+      "type": "text/html",
+      "title": "Original source"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/zoning.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "zoning"
+      ]
+    }
+  ]
+}

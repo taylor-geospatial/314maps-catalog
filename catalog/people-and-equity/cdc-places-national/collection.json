@@ -207,7 +207,7 @@
     {
       "name": "colon_screen_crudeprev",
       "type": "float64",
-      "description": "Model-based estimate for crude prevalence of colorectal cancer screening among adults aged 45\u201375 years, 2022"
+      "description": "Model-based estimate for crude prevalence of colorectal cancer screening among adults aged 45–75 years, 2022"
     },
     {
       "name": "colon_screen_crude95ci",
@@ -297,7 +297,7 @@
     {
       "name": "mammouse_crudeprev",
       "type": "float64",
-      "description": "Model-based estimate for crude prevalence of mammography use among women aged 50\u201374 years, 2022"
+      "description": "Model-based estimate for crude prevalence of mammography use among women aged 50–74 years, 2022"
     },
     {
       "name": "mammouse_crude95ci",
@@ -603,10 +603,15 @@
   },
   "links": [
     {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/cdc-places-national/collection.json",
+      "type": "application/json"
+    },
+    {
       "rel": "root",
       "href": "../../catalog.json",
       "type": "application/json",
-      "title": "314maps \u2014 St. Louis Open Data"
+      "title": "314maps — St. Louis Open Data"
     },
     {
       "rel": "parent",

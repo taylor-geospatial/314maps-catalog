@@ -1,0 +1,304 @@
+{
+  "type": "Collection",
+  "id": "people-and-equity/animal-bites",
+  "stac_version": "1.1.0",
+  "description": "Animal bite reports made to the City of Saint Louis Department of Health and its Animal Care and Control section.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 6359,
+  "table:row_count": 6359,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "REQUESTID",
+      "type": "int32",
+      "description": "Request ID number of the submitted animal-bite ticket (portal field definition)."
+    },
+    {
+      "name": "PROBLEMCODE",
+      "type": "string",
+      "description": "Always 'Animal Bite' in this dataset (portal field definition)."
+    },
+    {
+      "name": "HOUSE_NUMBER",
+      "type": "int32",
+      "description": "Hundred-block house number where the issue occurred (portal field definition — addresses are generalized to the block)."
+    },
+    {
+      "name": "STREET",
+      "type": "string",
+      "description": "Street or streets of the ticket location (portal field definition)."
+    },
+    {
+      "name": "DATETIMEINIT",
+      "type": "timestamp[ms]",
+      "description": "Date/time the ticket was created (portal field definition); DATETIMECLOSED, DATECANCELLED and DATEINVTDONE are the closure, cancellation and investigation dates."
+    },
+    {
+      "name": "DATETIMECLOSED",
+      "type": "timestamp[ms]"
+    },
+    {
+      "name": "STATUS",
+      "type": "string",
+      "description": "Status of the ticket (portal field definition)."
+    },
+    {
+      "name": "DATEINVTDONE",
+      "type": "timestamp[ms]"
+    },
+    {
+      "name": "PRJCOMPLETEDATE",
+      "type": "string"
+    },
+    {
+      "name": "DATECANCELLED",
+      "type": "string"
+    },
+    {
+      "name": "NEIGHBORHOOD",
+      "type": "string",
+      "description": "City neighborhood number (portal field definition)."
+    },
+    {
+      "name": "WARD",
+      "type": "string",
+      "description": "Ward of the ticket location (portal field definition)."
+    },
+    {
+      "name": "PLAIN_ENGLISH_NAME_FOR_PROBLEMCODE",
+      "type": "string"
+    },
+    {
+      "name": "ANIMAL_TYPE",
+      "type": "string",
+      "description": "Type of animal involved (portal label)."
+    },
+    {
+      "name": "keep",
+      "type": "bool"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "geometry_bbox",
+      "type": "struct<xmin: float not null, ymin: float not null, xmax: float not null, ymax: float not null>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "portolan:total_size_bytes": 260192,
+  "portolan:asset_count": 1,
+  "updated": "2026-08-05T17:48:01+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "health",
+          "title": "Health"
+        },
+        {
+          "id": "leisure-and-culture",
+          "title": "Leisure and Culture"
+        }
+      ]
+    },
+    {
+      "scheme": "https://www.stlouis-mo.gov/government/departments/",
+      "concepts": [
+        {
+          "id": "environmental-health-services",
+          "title": "Environmental Health Services"
+        }
+      ]
+    }
+  ],
+  "title": "Animal Bites",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.3126793,
+          38.5470245,
+          -90.181882,
+          38.7263516
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "City of St. Louis — Environmental Health Services",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=130"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "animal-bites": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/animal-bites.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Animal Bites (GeoParquet)",
+      "file:size": 260192,
+      "file:checksum": "1220622cd13f4733d1fc3aab15aec54fb76307d964ff61797e710caefcf9ce916ea2",
+      "roles": [
+        "data"
+      ],
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "animal-bites-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/animal-bites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Animal Bites (PMTiles)",
+      "file:size": 438078,
+      "file:checksum": "12202965f901a024032c0b40c5c53171535f921a7dc7533a4944a68fc287e89f4e1a",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Animal bites",
+      "description": "Reported animal bites since 2008 as points (Web-Mercator coordinates in the source, reprojected).",
+      "file:size": 860,
+      "file:checksum": "1220a8117e3f255682756e2ae6e76b6a4279781736b8c48ff90b63302997fc6fe8e3",
+      "roles": [
+        "default",
+        "style"
+      ]
+    },
+    "styles/style-animal": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/styles/style-animal.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "By animal",
+      "description": "Dogs (brown, 5,300+), cats (orange), wildlife (green), unknown gray.",
+      "file:size": 1784,
+      "file:checksum": "12200fa9e6b89974a1f082ee1290176aa4f62cc7755449c807902f63dc5afb7f73dd",
+      "roles": [
+        "style"
+      ]
+    },
+    "styles/style-plain": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/styles/style-plain.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Locations only",
+      "description": "Neutral points for overlays.",
+      "file:size": 729,
+      "file:checksum": "1220cc96eb4bc9fdda6a4d40af3470324688547b48b9f1e04466009c73fb2edcac92",
+      "roles": [
+        "style"
+      ]
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/thumbnail.png",
+      "type": "image/png",
+      "title": "Animal Bites rendered with the default style",
+      "file:size": 198390,
+      "file:checksum": "122027928adf5dd7ecb77ea9cae3ad43eed45ccf429ca66929eb02dfe4bd95652bb5",
+      "roles": [
+        "thumbnail"
+      ],
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    },
+    "source": {
+      "href": "https://static.stlouis-mo.gov/open-data/HEALTH/ANIMAL-CONTROL/ANIMAL_BITES.csv",
+      "type": "text/csv",
+      "title": "Animal bites (CSV)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 1216834,
+      "file:checksum": "1220f6b7fb0c9ed64273f4e8c5a7df615bfabc851bc78896aa3a72e1cb90eb5f8627",
+      "description": "The file this collection was built from. Served upstream by static.stlouis-mo.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "keywords": [
+    "Environmental Health Services"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/animal-bites/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "People & Equity"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "agents",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=130",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/health/animal-bites/animal-bites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "animal-bites"
+      ]
+    },
+    {
+      "rel": "via",
+      "href": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=130",
+      "type": "text/html",
+      "title": "Dataset page on the City of St. Louis open data portal"
+    }
+  ]
+}
