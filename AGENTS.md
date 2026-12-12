@@ -59,7 +59,7 @@ existing on disk, so never run it without `build_groups.py` first.
   City and county both ship `zip-codes`, `streets`, and `zoning`; the county's
   are qualified as `stlouis-county-*` via `index_id`. Any new collision needs
   the same treatment.
-- **Every upstream collection mapped exactly once.** All 67 city + 13 county
+- **Every upstream collection mapped exactly once.** All 68 city + 13 county
   collections appear in exactly one group. Disk is truth — the tests compare
   `GROUP_MAP` against the local clones, not against any written list.
 - **STAC 1.1.0 + Portolan v0.3.0.** Keep `stac_version` and the
@@ -105,7 +105,7 @@ inside the city. It is mirrored as published rather than clipped, which is why
 
 ## Upstream metadata gaps (do not "fix" locally)
 
-- 57 of the 67 city collections expose no machine-readable CRS — their
+- 57 of the 68 city collections expose no machine-readable CRS — their
   geometry column description says "WGS84" in prose rather than `EPSG:4326`,
   and no `proj:code`/`proj:epsg` is set. `extract_crs` correctly returns
   `null`, and the app simply omits the CRS. The fix belongs in
@@ -201,11 +201,25 @@ region, and already named `data` — none of the six `NATIONAL_STUBS` are.
 
 ### Findings that stay, and why
 
+The table below was measured against the FEMA NFHL stub first; all five
+findings recur, one stub at a time, across the other five `NATIONAL_STUBS`
+once they were authored (`fema-nri`, `usa-structures-mo`,
+`fema-disaster-declarations`, `census-acs-national`, `cdc-places-national`).
+Measured with `portolan` 0.10.0 / `rashid` 0.5.2 on 2026-12-12: the committed
+catalog (six stubs authored on disk, still unwired — `include_stubs` stays
+`False`) goes from 41 errors / 3 warnings before the five new stubs to
+**46 errors / 7 warnings** after — exactly one new `PTL-VIZ-001` per stub,
+plus one `PTL-DAT-005` each on `fema-nri`, `census-acs-national` and
+`cdc-places-national` (all three single-file *national* tables, so rashid's
+readable-asset union is the whole country, same shape as the mismatch
+below), and one more `PTL-DAT-000` on `usa-structures-mo` (same
+`s3.geomermaids.com` host as the FEMA NFHL stub). Nothing else moved.
+
 | Finding | Severity | Status |
 | --- | --- | --- |
-| `PTL-VIZ-001` no thumbnail asset | error | **Structural.** A thumbnail is an image, and `test_catalog_holds_no_data_bytes` forbids `.png`/`.jpg` under `catalog/`. Pointing at the upstream's remote `thumbnail.png` clears the error (measured), but that image renders the contiguous United States, so it would put a national map on a Missouri card. The honest fix is a region-framed thumbnail in the catalog that hosts the data. |
-| `PTL-DAT-005` declared bbox inconsistent with asset union | warning | **Structural.** rashid derives the union from the assets it can read — 5 counties, plus the national `index` asset. Declaring Missouri always contradicts it. Measured both ways: shrinking the extent to the 5-county union *and* dropping the `index` asset clears the warning, at the cost of a Missouri collection that claims five counties. Honesty wins. |
-| `PTL-DAT-000` listing `partition:glob` failed: no S3 region found | warning | **Structural.** The glob is `s3://parquetry/…` behind the anonymous endpoint `s3.geomermaids.com`, which rashid has no way to learn. The upstream catalog carries the same warning. |
+| `PTL-VIZ-001` no thumbnail asset | error | **Structural.** A thumbnail is an image, and `test_catalog_holds_no_data_bytes` forbids `.png`/`.jpg` under `catalog/`. Pointing at an upstream's remote `thumbnail.png` clears the error (measured, FEMA NFHL), but every one of these images renders the contiguous United States or the whole country, so it would put a national map on a regional card. The honest fix is a region-framed thumbnail in the catalog that hosts the data. |
+| `PTL-DAT-005` declared bbox inconsistent with asset union | warning | **Structural.** rashid derives the union from the assets it can read. For the FEMA NFHL stub that is 5 counties plus the national `index` asset, so declaring Missouri always contradicts it. For a single-file *national* stub (`fema-nri`, `census-acs-national`, `cdc-places-national`) the declared bbox is the national extent and the asset union is the same national file read back — the two disagree only at the edges (Puerto Rico, Guam, the Virgin Islands fall in or out of each depending on how rashid samples the file), which is the same honesty trade-off in miniature. Shrinking the declared extent to match rashid's sample exactly would mean the extent is no longer a faithful description of the data. |
+| `PTL-DAT-000` listing `partition:glob` failed: no S3 region found | warning | **Structural.** The glob is `s3://parquetry/…` behind the anonymous endpoint `s3.geomermaids.com`, which rashid has no way to learn. Recurs on every stub with a `partition:glob` field (FEMA NFHL, `usa-structures-mo`); the upstream catalogs carry the same warning. |
 | `PTL-DAT-006` `index` rows are not spatially ordered | warning | **Upstream's.** `counties.parquet` is not Hilbert-sorted. Describing someone else's data means inheriting their data-pass findings; do not try to fix it here. |
 | `PTL-LIV-006` 404 on `./README.md`, `./AGENTS.md` | error | **Not yet published.** Every link in this catalog 404s under `--live` today, the pre-existing ten group catalogs included, because `https://data.source.coop/tge-labs/314maps/` does not exist yet. |
 
@@ -244,11 +258,16 @@ Proof that the switch works, with the committed `catalog/` untouched:
 ```bash
 python3 tools/build_groups.py --catalog-root /tmp/stubs --include-stubs
 python3 tools/build_index.py  --catalog-root /tmp/stubs --include-stubs
-# 81 collections, 10 subcatalogs; environment-and-risk goes 9 -> 10
-# fema-nfhl-mo: href absolute in this base, data absolute into
-# parquetry.geomermaids.com, crs EPSG:4269, rows 3529407, thumbnail null
+# 87 collections, 10 subcatalogs; environment-and-risk goes 9 -> 13,
+# people-and-equity goes 7 -> 9 (all six NATIONAL_STUBS now authored)
+# fema-nfhl-mo:        crs EPSG:4269, rows 3529407,  thumbnail null
+# fema-nri:            crs null,      rows 3232,     thumbnail null
+# usa-structures-mo:   crs null,      rows 3684221,  thumbnail null
+# fema-disaster-declarations: spatial false, rows 70702, thumbnail null
+# census-acs-national: crs EPSG:4326, rows 85184,    thumbnail null
+# cdc-places-national: spatial false, rows 83522,    thumbnail null
 python3 tools/build_groups.py && python3 tools/build_index.py
-git diff --stat -- catalog/     # only the `updated` stamps move
+git diff --stat -- catalog/     # only the `updated` stamps (and gazetteer) move
 ```
 
 ## Style

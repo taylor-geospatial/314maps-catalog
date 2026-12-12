@@ -1,0 +1,2526 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json"
+  ],
+  "id": "environment-and-risk/fema-nri",
+  "title": "FEMA National Risk Index (Counties)",
+  "description": "FEMA's National Risk Index, version 1.20 (December 2025), at county level: 3,232 rows keyed by STCOFIPS, one per US county or county equivalent, including the independent city of St. Louis (STCOFIPS 29510) alongside St. Louis County (29189). The composite risk, expected annual loss, social vulnerability and community resilience scores and ratings, and each of the 18 hazards' values, scores and ratings, columns as FEMA names them. Lon/lat geometry, Hilbert-sorted, as one national GeoParquet 2.0 file read in place over HTTPS or the anonymous S3 endpoint s3.geomermaids.com, plus a PMTiles archive. 314maps holds no bytes of this data: the file is hosted by Geomermaids at parquetry.geomermaids.com; this collection describes that single national table in full, because the NRI is not partitioned by state. Scores are national percentiles among communities of the same level (compare counties with counties, not with tracts); ratings classify that percentile into five classes, Very Low to Very High. The NRI is a screening tool, not a property-level assessment. Public domain, FEMA.",
+  "keywords": [
+    "FEMA",
+    "National Risk Index",
+    "NRI",
+    "natural hazards",
+    "risk score",
+    "expected annual loss",
+    "social vulnerability",
+    "community resilience",
+    "counties",
+    "GeoParquet",
+    "Missouri",
+    "St. Louis"
+  ],
+  "license": "CC-PDM-1.0",
+  "attribution": "FEMA, National Risk Index, version 1.20",
+  "version": "1.20",
+  "updated": "2026-12-12T11:54:39Z",
+  "providers": [
+    {
+      "name": "Federal Emergency Management Agency (FEMA)",
+      "description": "Produces the National Risk Index and publishes it on OpenFEMA. A US government work, not subject to copyright in the United States.",
+      "url": "https://www.fema.gov/flood-maps/products-tools/national-risk-index",
+      "roles": [
+        "producer",
+        "licensor"
+      ]
+    },
+    {
+      "name": "Geomermaids",
+      "description": "Converted the geodatabases to GeoParquet, tiled them, and maintains and hosts this catalog and its data.",
+      "url": "https://geoparquet.geomermaids.com/",
+      "email": "gsueur@geomermaids.com",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          144.6179,
+          -14.373775,
+          -64.5651,
+          71.361351
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-12-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "table:row_count": 3232,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "NRI_ID",
+      "type": "VARCHAR",
+      "description": "National Risk Index ID."
+    },
+    {
+      "name": "STATE",
+      "type": "VARCHAR",
+      "description": "State Name."
+    },
+    {
+      "name": "STATEABBRV",
+      "type": "VARCHAR",
+      "description": "State Name Abbreviation."
+    },
+    {
+      "name": "STATEFIPS",
+      "type": "VARCHAR",
+      "description": "State FIPS Code."
+    },
+    {
+      "name": "COUNTY",
+      "type": "VARCHAR",
+      "description": "County Name."
+    },
+    {
+      "name": "COUNTYTYPE",
+      "type": "VARCHAR",
+      "description": "County Type."
+    },
+    {
+      "name": "COUNTYFIPS",
+      "type": "VARCHAR",
+      "description": "County FIPS Code."
+    },
+    {
+      "name": "STCOFIPS",
+      "type": "VARCHAR",
+      "description": "State-County FIPS Code."
+    },
+    {
+      "name": "POPULATION",
+      "type": "INTEGER",
+      "description": "Population (2020)."
+    },
+    {
+      "name": "BUILDVALUE",
+      "type": "DOUBLE",
+      "description": "Building Value ($)."
+    },
+    {
+      "name": "AGRIVALUE",
+      "type": "DOUBLE",
+      "description": "Agriculture Value ($)."
+    },
+    {
+      "name": "AREA",
+      "type": "DOUBLE",
+      "description": "Area (sq mi)."
+    },
+    {
+      "name": "RISK_VALUE",
+      "type": "DOUBLE",
+      "description": "National Risk Index - Value - Composite. US dollars a year."
+    },
+    {
+      "name": "RISK_SCORE",
+      "type": "DOUBLE",
+      "description": "National Risk Index - Score - Composite. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "RISK_RATNG",
+      "type": "VARCHAR",
+      "description": "National Risk Index - Rating - Composite. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "RISK_SPCTL",
+      "type": "DOUBLE",
+      "description": "National Risk Index - State Percentile - Composite. Percentile within the state, 0 to 100."
+    },
+    {
+      "name": "EAL_SCORE",
+      "type": "DOUBLE",
+      "description": "Expected Annual Loss - Score - Composite. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "EAL_RATNG",
+      "type": "VARCHAR",
+      "description": "Expected Annual Loss - Rating - Composite. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "EAL_SPCTL",
+      "type": "DOUBLE",
+      "description": "Expected Annual Loss - State Percentile - Composite. Percentile within the state, 0 to 100."
+    },
+    {
+      "name": "EAL_VALT",
+      "type": "DOUBLE",
+      "description": "Expected Annual Loss - Total - Composite. US dollars a year."
+    },
+    {
+      "name": "EAL_VALB",
+      "type": "DOUBLE",
+      "description": "Expected Annual Loss - Building Value - Composite. US dollars a year."
+    },
+    {
+      "name": "EAL_VALP",
+      "type": "DOUBLE",
+      "description": "Expected Annual Loss - Population - Composite. US dollars a year."
+    },
+    {
+      "name": "EAL_VALPE",
+      "type": "DOUBLE",
+      "description": "Expected Annual Loss - Population Equivalence - Composite. US dollars a year."
+    },
+    {
+      "name": "EAL_VALA",
+      "type": "DOUBLE",
+      "description": "Expected Annual Loss - Agriculture Value - Composite. US dollars a year."
+    },
+    {
+      "name": "ALR_VALB",
+      "type": "DOUBLE",
+      "description": "Expected Annual Loss Rate - Building - Composite. US dollars a year."
+    },
+    {
+      "name": "ALR_VALP",
+      "type": "DOUBLE",
+      "description": "Expected Annual Loss Rate - Population - Composite. US dollars a year."
+    },
+    {
+      "name": "ALR_VALA",
+      "type": "DOUBLE",
+      "description": "Expected Annual Loss Rate - Agriculture - Composite. US dollars a year."
+    },
+    {
+      "name": "ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Expected Annual Loss Rate - National Percentile - Composite. National percentile, 0 to 100."
+    },
+    {
+      "name": "ALR_VRA_NPCTL",
+      "type": "DOUBLE",
+      "description": "Social Vulnerability and Community Resilience Adjusted Expected Annual Loss Rate - National Percentile - Composite. National percentile, 0 to 100."
+    },
+    {
+      "name": "SOVI_SCORE",
+      "type": "DOUBLE",
+      "description": "Social Vulnerability - Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "SOVI_RATNG",
+      "type": "VARCHAR",
+      "description": "Social Vulnerability - Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "SOVI_SPCTL",
+      "type": "DOUBLE",
+      "description": "Social Vulnerability - State Percentile. Percentile within the state, 0 to 100."
+    },
+    {
+      "name": "RESL_SCORE",
+      "type": "DOUBLE",
+      "description": "Community Resilience - Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "RESL_RATNG",
+      "type": "VARCHAR",
+      "description": "Community Resilience - Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "RESL_SPCTL",
+      "type": "DOUBLE",
+      "description": "Community Resilience - State Percentile. Percentile within the state, 0 to 100."
+    },
+    {
+      "name": "RESL_VALUE",
+      "type": "DOUBLE",
+      "description": "Community Resilience - Value. Index value from the source data set."
+    },
+    {
+      "name": "CRF_VALUE",
+      "type": "DOUBLE",
+      "description": "Community Risk Factor - Value. Index value from the source data set."
+    },
+    {
+      "name": "AVLN_EVNTS",
+      "type": "DOUBLE",
+      "description": "Avalanche - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "AVLN_AFREQ",
+      "type": "DOUBLE",
+      "description": "Avalanche - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "AVLN_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Avalanche - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "AVLN_EXPB",
+      "type": "DOUBLE",
+      "description": "Avalanche - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "AVLN_EXPP",
+      "type": "DOUBLE",
+      "description": "Avalanche - Exposure - Population. People."
+    },
+    {
+      "name": "AVLN_EXPPE",
+      "type": "DOUBLE",
+      "description": "Avalanche - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "AVLN_EXPT",
+      "type": "DOUBLE",
+      "description": "Avalanche - Exposure - Total. US dollars."
+    },
+    {
+      "name": "AVLN_HLRB",
+      "type": "DOUBLE",
+      "description": "Avalanche - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "AVLN_HLRP",
+      "type": "DOUBLE",
+      "description": "Avalanche - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "AVLN_HLRR",
+      "type": "VARCHAR",
+      "description": "Avalanche - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "AVLN_EALB",
+      "type": "DOUBLE",
+      "description": "Avalanche - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "AVLN_EALP",
+      "type": "DOUBLE",
+      "description": "Avalanche - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "AVLN_EALPE",
+      "type": "DOUBLE",
+      "description": "Avalanche - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "AVLN_EALT",
+      "type": "DOUBLE",
+      "description": "Avalanche - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "AVLN_EALS",
+      "type": "DOUBLE",
+      "description": "Avalanche - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "AVLN_EALR",
+      "type": "VARCHAR",
+      "description": "Avalanche - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "AVLN_ALRB",
+      "type": "DOUBLE",
+      "description": "Avalanche - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "AVLN_ALRP",
+      "type": "DOUBLE",
+      "description": "Avalanche - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "AVLN_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Avalanche - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "AVLN_RISKV",
+      "type": "DOUBLE",
+      "description": "Avalanche - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "AVLN_RISKS",
+      "type": "DOUBLE",
+      "description": "Avalanche - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "AVLN_RISKR",
+      "type": "VARCHAR",
+      "description": "Avalanche - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "CFLD_EVNTS",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "CFLD_AFREQ",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "CFLD_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "CFLD_EXPB",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "CFLD_EXPP",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Exposure - Population. People."
+    },
+    {
+      "name": "CFLD_EXPPE",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "CFLD_EXPT",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Exposure - Total. US dollars."
+    },
+    {
+      "name": "CFLD_HLRB",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "CFLD_HLRP",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "CFLD_HLRR",
+      "type": "VARCHAR",
+      "description": "Coastal Flooding - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "CFLD_EALB",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "CFLD_EALP",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "CFLD_EALPE",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "CFLD_EALT",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "CFLD_EALS",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "CFLD_EALR",
+      "type": "VARCHAR",
+      "description": "Coastal Flooding - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "CFLD_ALRB",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "CFLD_ALRP",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "CFLD_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "CFLD_RISKV",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "CFLD_RISKS",
+      "type": "DOUBLE",
+      "description": "Coastal Flooding - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "CFLD_RISKR",
+      "type": "VARCHAR",
+      "description": "Coastal Flooding - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "CWAV_EVNTS",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "CWAV_AFREQ",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "CWAV_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "CWAV_EXPB",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "CWAV_EXPP",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Exposure - Population. People."
+    },
+    {
+      "name": "CWAV_EXPPE",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "CWAV_EXPA",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Exposure - Agriculture Value. US dollars."
+    },
+    {
+      "name": "CWAV_EXPT",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Exposure - Total. US dollars."
+    },
+    {
+      "name": "CWAV_HLRB",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "CWAV_HLRP",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "CWAV_HLRA",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Historic Loss Ratio - Agriculture. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "CWAV_HLRR",
+      "type": "VARCHAR",
+      "description": "Cold Wave - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "CWAV_EALB",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "CWAV_EALP",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "CWAV_EALPE",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "CWAV_EALA",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Expected Annual Loss - Agriculture Value. US dollars a year."
+    },
+    {
+      "name": "CWAV_EALT",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "CWAV_EALS",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "CWAV_EALR",
+      "type": "VARCHAR",
+      "description": "Cold Wave - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "CWAV_ALRB",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "CWAV_ALRP",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "CWAV_ALRA",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Expected Annual Loss Rate - Agriculture. Share of the exposed value lost a year."
+    },
+    {
+      "name": "CWAV_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "CWAV_RISKV",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "CWAV_RISKS",
+      "type": "DOUBLE",
+      "description": "Cold Wave - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "CWAV_RISKR",
+      "type": "VARCHAR",
+      "description": "Cold Wave - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "DRGT_EVNTS",
+      "type": "DOUBLE",
+      "description": "Drought - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "DRGT_AFREQ",
+      "type": "DOUBLE",
+      "description": "Drought - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "DRGT_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Drought - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "DRGT_EXPA",
+      "type": "DOUBLE",
+      "description": "Drought - Exposure - Agriculture Value. US dollars."
+    },
+    {
+      "name": "DRGT_EXPT",
+      "type": "DOUBLE",
+      "description": "Drought - Exposure - Total. US dollars."
+    },
+    {
+      "name": "DRGT_HLRA",
+      "type": "DOUBLE",
+      "description": "Drought - Historic Loss Ratio - Agriculture. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "DRGT_HLRR",
+      "type": "VARCHAR",
+      "description": "Drought - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "DRGT_EALA",
+      "type": "DOUBLE",
+      "description": "Drought - Expected Annual Loss - Agriculture Value. US dollars a year."
+    },
+    {
+      "name": "DRGT_EALT",
+      "type": "DOUBLE",
+      "description": "Drought - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "DRGT_EALS",
+      "type": "DOUBLE",
+      "description": "Drought - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "DRGT_EALR",
+      "type": "VARCHAR",
+      "description": "Drought - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "DRGT_ALRA",
+      "type": "DOUBLE",
+      "description": "Drought - Expected Annual Loss Rate - Agriculture. Share of the exposed value lost a year."
+    },
+    {
+      "name": "DRGT_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Drought - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "DRGT_RISKV",
+      "type": "DOUBLE",
+      "description": "Drought - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "DRGT_RISKS",
+      "type": "DOUBLE",
+      "description": "Drought - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "DRGT_RISKR",
+      "type": "VARCHAR",
+      "description": "Drought - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "ERQK_EVNTS",
+      "type": "DOUBLE",
+      "description": "Earthquake - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "ERQK_AFREQ",
+      "type": "DOUBLE",
+      "description": "Earthquake - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "ERQK_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Earthquake - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "ERQK_EXPB",
+      "type": "DOUBLE",
+      "description": "Earthquake - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "ERQK_EXPP",
+      "type": "DOUBLE",
+      "description": "Earthquake - Exposure - Population. People."
+    },
+    {
+      "name": "ERQK_EXPPE",
+      "type": "DOUBLE",
+      "description": "Earthquake - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "ERQK_EXPT",
+      "type": "DOUBLE",
+      "description": "Earthquake - Exposure - Total. US dollars."
+    },
+    {
+      "name": "ERQK_HLRB",
+      "type": "DOUBLE",
+      "description": "Earthquake - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "ERQK_HLRP",
+      "type": "DOUBLE",
+      "description": "Earthquake - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "ERQK_HLRR",
+      "type": "VARCHAR",
+      "description": "Earthquake - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "ERQK_EALB",
+      "type": "DOUBLE",
+      "description": "Earthquake - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "ERQK_EALP",
+      "type": "DOUBLE",
+      "description": "Earthquake - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "ERQK_EALPE",
+      "type": "DOUBLE",
+      "description": "Earthquake - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "ERQK_EALT",
+      "type": "DOUBLE",
+      "description": "Earthquake - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "ERQK_EALS",
+      "type": "DOUBLE",
+      "description": "Earthquake - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "ERQK_EALR",
+      "type": "VARCHAR",
+      "description": "Earthquake - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "ERQK_ALRB",
+      "type": "DOUBLE",
+      "description": "Earthquake - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "ERQK_ALRP",
+      "type": "DOUBLE",
+      "description": "Earthquake - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "ERQK_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Earthquake - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "ERQK_RISKV",
+      "type": "DOUBLE",
+      "description": "Earthquake - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "ERQK_RISKS",
+      "type": "DOUBLE",
+      "description": "Earthquake - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "ERQK_RISKR",
+      "type": "VARCHAR",
+      "description": "Earthquake - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "HAIL_EVNTS",
+      "type": "DOUBLE",
+      "description": "Hail - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "HAIL_AFREQ",
+      "type": "DOUBLE",
+      "description": "Hail - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "HAIL_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Hail - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "HAIL_EXPB",
+      "type": "DOUBLE",
+      "description": "Hail - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "HAIL_EXPP",
+      "type": "DOUBLE",
+      "description": "Hail - Exposure - Population. People."
+    },
+    {
+      "name": "HAIL_EXPPE",
+      "type": "DOUBLE",
+      "description": "Hail - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "HAIL_EXPA",
+      "type": "DOUBLE",
+      "description": "Hail - Exposure - Agriculture Value. US dollars."
+    },
+    {
+      "name": "HAIL_EXPT",
+      "type": "DOUBLE",
+      "description": "Hail - Exposure - Total. US dollars."
+    },
+    {
+      "name": "HAIL_HLRB",
+      "type": "DOUBLE",
+      "description": "Hail - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "HAIL_HLRP",
+      "type": "DOUBLE",
+      "description": "Hail - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "HAIL_HLRA",
+      "type": "DOUBLE",
+      "description": "Hail - Historic Loss Ratio - Agriculture. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "HAIL_HLRR",
+      "type": "VARCHAR",
+      "description": "Hail - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "HAIL_EALB",
+      "type": "DOUBLE",
+      "description": "Hail - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "HAIL_EALP",
+      "type": "DOUBLE",
+      "description": "Hail - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "HAIL_EALPE",
+      "type": "DOUBLE",
+      "description": "Hail - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "HAIL_EALA",
+      "type": "DOUBLE",
+      "description": "Hail - Expected Annual Loss - Agriculture Value. US dollars a year."
+    },
+    {
+      "name": "HAIL_EALT",
+      "type": "DOUBLE",
+      "description": "Hail - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "HAIL_EALS",
+      "type": "DOUBLE",
+      "description": "Hail - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "HAIL_EALR",
+      "type": "VARCHAR",
+      "description": "Hail - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "HAIL_ALRB",
+      "type": "DOUBLE",
+      "description": "Hail - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "HAIL_ALRP",
+      "type": "DOUBLE",
+      "description": "Hail - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "HAIL_ALRA",
+      "type": "DOUBLE",
+      "description": "Hail - Expected Annual Loss Rate - Agriculture. Share of the exposed value lost a year."
+    },
+    {
+      "name": "HAIL_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Hail - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "HAIL_RISKV",
+      "type": "DOUBLE",
+      "description": "Hail - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "HAIL_RISKS",
+      "type": "DOUBLE",
+      "description": "Hail - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "HAIL_RISKR",
+      "type": "VARCHAR",
+      "description": "Hail - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "HWAV_EVNTS",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "HWAV_AFREQ",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "HWAV_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "HWAV_EXPB",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "HWAV_EXPP",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Exposure - Population. People."
+    },
+    {
+      "name": "HWAV_EXPPE",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "HWAV_EXPA",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Exposure - Agriculture Value. US dollars."
+    },
+    {
+      "name": "HWAV_EXPT",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Exposure - Total. US dollars."
+    },
+    {
+      "name": "HWAV_HLRB",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "HWAV_HLRP",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "HWAV_HLRA",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Historic Loss Ratio - Agriculture. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "HWAV_HLRR",
+      "type": "VARCHAR",
+      "description": "Heat Wave - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "HWAV_EALB",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "HWAV_EALP",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "HWAV_EALPE",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "HWAV_EALA",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Expected Annual Loss - Agriculture Value. US dollars a year."
+    },
+    {
+      "name": "HWAV_EALT",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "HWAV_EALS",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "HWAV_EALR",
+      "type": "VARCHAR",
+      "description": "Heat Wave - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "HWAV_ALRB",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "HWAV_ALRP",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "HWAV_ALRA",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Expected Annual Loss Rate - Agriculture. Share of the exposed value lost a year."
+    },
+    {
+      "name": "HWAV_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "HWAV_RISKV",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "HWAV_RISKS",
+      "type": "DOUBLE",
+      "description": "Heat Wave - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "HWAV_RISKR",
+      "type": "VARCHAR",
+      "description": "Heat Wave - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "HRCN_EVNTS",
+      "type": "DOUBLE",
+      "description": "Hurricane - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "HRCN_AFREQ",
+      "type": "DOUBLE",
+      "description": "Hurricane - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "HRCN_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Hurricane - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "HRCN_EXPB",
+      "type": "DOUBLE",
+      "description": "Hurricane - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "HRCN_EXPP",
+      "type": "DOUBLE",
+      "description": "Hurricane - Exposure - Population. People."
+    },
+    {
+      "name": "HRCN_EXPPE",
+      "type": "DOUBLE",
+      "description": "Hurricane - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "HRCN_EXPA",
+      "type": "DOUBLE",
+      "description": "Hurricane - Exposure - Agriculture Value. US dollars."
+    },
+    {
+      "name": "HRCN_EXPT",
+      "type": "DOUBLE",
+      "description": "Hurricane - Exposure - Total. US dollars."
+    },
+    {
+      "name": "HRCN_HLRB",
+      "type": "DOUBLE",
+      "description": "Hurricane - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "HRCN_HLRP",
+      "type": "DOUBLE",
+      "description": "Hurricane - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "HRCN_HLRA",
+      "type": "DOUBLE",
+      "description": "Hurricane - Historic Loss Ratio - Agriculture. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "HRCN_HLRR",
+      "type": "VARCHAR",
+      "description": "Hurricane - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "HRCN_EALB",
+      "type": "DOUBLE",
+      "description": "Hurricane - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "HRCN_EALP",
+      "type": "DOUBLE",
+      "description": "Hurricane - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "HRCN_EALPE",
+      "type": "DOUBLE",
+      "description": "Hurricane - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "HRCN_EALA",
+      "type": "DOUBLE",
+      "description": "Hurricane - Expected Annual Loss - Agriculture Value. US dollars a year."
+    },
+    {
+      "name": "HRCN_EALT",
+      "type": "DOUBLE",
+      "description": "Hurricane - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "HRCN_EALS",
+      "type": "DOUBLE",
+      "description": "Hurricane - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "HRCN_EALR",
+      "type": "VARCHAR",
+      "description": "Hurricane - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "HRCN_ALRB",
+      "type": "DOUBLE",
+      "description": "Hurricane - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "HRCN_ALRP",
+      "type": "DOUBLE",
+      "description": "Hurricane - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "HRCN_ALRA",
+      "type": "DOUBLE",
+      "description": "Hurricane - Expected Annual Loss Rate - Agriculture. Share of the exposed value lost a year."
+    },
+    {
+      "name": "HRCN_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Hurricane - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "HRCN_RISKV",
+      "type": "DOUBLE",
+      "description": "Hurricane - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "HRCN_RISKS",
+      "type": "DOUBLE",
+      "description": "Hurricane - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "HRCN_RISKR",
+      "type": "VARCHAR",
+      "description": "Hurricane - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "ISTM_EVNTS",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "ISTM_AFREQ",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "ISTM_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "ISTM_EXPB",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "ISTM_EXPP",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Exposure - Population. People."
+    },
+    {
+      "name": "ISTM_EXPPE",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "ISTM_EXPT",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Exposure - Total. US dollars."
+    },
+    {
+      "name": "ISTM_HLRB",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "ISTM_HLRP",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "ISTM_HLRR",
+      "type": "VARCHAR",
+      "description": "Ice Storm - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "ISTM_EALB",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "ISTM_EALP",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "ISTM_EALPE",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "ISTM_EALT",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "ISTM_EALS",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "ISTM_EALR",
+      "type": "VARCHAR",
+      "description": "Ice Storm - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "ISTM_ALRB",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "ISTM_ALRP",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "ISTM_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "ISTM_RISKV",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "ISTM_RISKS",
+      "type": "DOUBLE",
+      "description": "Ice Storm - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "ISTM_RISKR",
+      "type": "VARCHAR",
+      "description": "Ice Storm - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "LNDS_EVNTS",
+      "type": "DOUBLE",
+      "description": "Landslide - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "LNDS_AFREQ",
+      "type": "DOUBLE",
+      "description": "Landslide - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "LNDS_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Landslide - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "LNDS_EXPB",
+      "type": "DOUBLE",
+      "description": "Landslide - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "LNDS_EXPP",
+      "type": "DOUBLE",
+      "description": "Landslide - Exposure - Population. People."
+    },
+    {
+      "name": "LNDS_EXPPE",
+      "type": "DOUBLE",
+      "description": "Landslide - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "LNDS_EXPT",
+      "type": "DOUBLE",
+      "description": "Landslide - Exposure - Total. US dollars."
+    },
+    {
+      "name": "LNDS_HLRB",
+      "type": "DOUBLE",
+      "description": "Landslide - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "LNDS_HLRP",
+      "type": "DOUBLE",
+      "description": "Landslide - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "LNDS_HLRR",
+      "type": "VARCHAR",
+      "description": "Landslide - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "LNDS_EALB",
+      "type": "DOUBLE",
+      "description": "Landslide - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "LNDS_EALP",
+      "type": "DOUBLE",
+      "description": "Landslide - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "LNDS_EALPE",
+      "type": "DOUBLE",
+      "description": "Landslide - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "LNDS_EALT",
+      "type": "DOUBLE",
+      "description": "Landslide - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "LNDS_EALS",
+      "type": "DOUBLE",
+      "description": "Landslide - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "LNDS_EALR",
+      "type": "VARCHAR",
+      "description": "Landslide - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "LNDS_ALRB",
+      "type": "DOUBLE",
+      "description": "Landslide - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "LNDS_ALRP",
+      "type": "DOUBLE",
+      "description": "Landslide - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "LNDS_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Landslide - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "LNDS_RISKV",
+      "type": "DOUBLE",
+      "description": "Landslide - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "LNDS_RISKS",
+      "type": "DOUBLE",
+      "description": "Landslide - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "LNDS_RISKR",
+      "type": "VARCHAR",
+      "description": "Landslide - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "LTNG_EVNTS",
+      "type": "DOUBLE",
+      "description": "Lightning - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "LTNG_AFREQ",
+      "type": "DOUBLE",
+      "description": "Lightning - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "LTNG_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Lightning - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "LTNG_EXPB",
+      "type": "DOUBLE",
+      "description": "Lightning - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "LTNG_EXPP",
+      "type": "DOUBLE",
+      "description": "Lightning - Exposure - Population. People."
+    },
+    {
+      "name": "LTNG_EXPPE",
+      "type": "DOUBLE",
+      "description": "Lightning - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "LTNG_EXPT",
+      "type": "DOUBLE",
+      "description": "Lightning - Exposure - Total. US dollars."
+    },
+    {
+      "name": "LTNG_HLRB",
+      "type": "DOUBLE",
+      "description": "Lightning - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "LTNG_HLRP",
+      "type": "DOUBLE",
+      "description": "Lightning - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "LTNG_HLRR",
+      "type": "VARCHAR",
+      "description": "Lightning - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "LTNG_EALB",
+      "type": "DOUBLE",
+      "description": "Lightning - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "LTNG_EALP",
+      "type": "DOUBLE",
+      "description": "Lightning - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "LTNG_EALPE",
+      "type": "DOUBLE",
+      "description": "Lightning - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "LTNG_EALT",
+      "type": "DOUBLE",
+      "description": "Lightning - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "LTNG_EALS",
+      "type": "DOUBLE",
+      "description": "Lightning - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "LTNG_EALR",
+      "type": "VARCHAR",
+      "description": "Lightning - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "LTNG_ALRB",
+      "type": "DOUBLE",
+      "description": "Lightning - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "LTNG_ALRP",
+      "type": "DOUBLE",
+      "description": "Lightning - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "LTNG_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Lightning - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "LTNG_RISKV",
+      "type": "DOUBLE",
+      "description": "Lightning - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "LTNG_RISKS",
+      "type": "DOUBLE",
+      "description": "Lightning - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "LTNG_RISKR",
+      "type": "VARCHAR",
+      "description": "Lightning - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "IFLD_EVNTS",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "IFLD_AFREQ",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "IFLD_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "IFLD_EXPB",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "IFLD_EXPP",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Exposure - Population. People."
+    },
+    {
+      "name": "IFLD_EXPPE",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "IFLD_EXPA",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Exposure - Agriculture Value. US dollars."
+    },
+    {
+      "name": "IFLD_EXPT",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Exposure - Total. US dollars."
+    },
+    {
+      "name": "IFLD_HLRB",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "IFLD_HLRP",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "IFLD_HLRA",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Historic Loss Ratio - Agriculture. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "IFLD_HLRR",
+      "type": "VARCHAR",
+      "description": "Inland Flooding - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "IFLD_EALB",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "IFLD_EALP",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "IFLD_EALPE",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "IFLD_EALA",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Expected Annual Loss - Agriculture Value. US dollars a year."
+    },
+    {
+      "name": "IFLD_EALT",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "IFLD_EALS",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "IFLD_EALR",
+      "type": "VARCHAR",
+      "description": "Inland Flooding - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "IFLD_ALRB",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "IFLD_ALRP",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "IFLD_ALRA",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Expected Annual Loss Rate - Agriculture. Share of the exposed value lost a year."
+    },
+    {
+      "name": "IFLD_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "IFLD_RISKV",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "IFLD_RISKS",
+      "type": "DOUBLE",
+      "description": "Inland Flooding - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "IFLD_RISKR",
+      "type": "VARCHAR",
+      "description": "Inland Flooding - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "SWND_EVNTS",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "SWND_AFREQ",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "SWND_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "SWND_EXPB",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "SWND_EXPP",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Exposure - Population. People."
+    },
+    {
+      "name": "SWND_EXPPE",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "SWND_EXPA",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Exposure - Agriculture Value. US dollars."
+    },
+    {
+      "name": "SWND_EXPT",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Exposure - Total. US dollars."
+    },
+    {
+      "name": "SWND_HLRB",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "SWND_HLRP",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "SWND_HLRA",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Historic Loss Ratio - Agriculture. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "SWND_HLRR",
+      "type": "VARCHAR",
+      "description": "Strong Wind - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "SWND_EALB",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "SWND_EALP",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "SWND_EALPE",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "SWND_EALA",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Expected Annual Loss - Agriculture Value. US dollars a year."
+    },
+    {
+      "name": "SWND_EALT",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "SWND_EALS",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "SWND_EALR",
+      "type": "VARCHAR",
+      "description": "Strong Wind - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "SWND_ALRB",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "SWND_ALRP",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "SWND_ALRA",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Expected Annual Loss Rate - Agriculture. Share of the exposed value lost a year."
+    },
+    {
+      "name": "SWND_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "SWND_RISKV",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "SWND_RISKS",
+      "type": "DOUBLE",
+      "description": "Strong Wind - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "SWND_RISKR",
+      "type": "VARCHAR",
+      "description": "Strong Wind - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "TRND_EVNTS",
+      "type": "DOUBLE",
+      "description": "Tornado - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "TRND_AFREQ",
+      "type": "DOUBLE",
+      "description": "Tornado - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "TRND_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Tornado - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "TRND_EXPB",
+      "type": "DOUBLE",
+      "description": "Tornado - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "TRND_EXPP",
+      "type": "DOUBLE",
+      "description": "Tornado - Exposure - Population. People."
+    },
+    {
+      "name": "TRND_EXPPE",
+      "type": "DOUBLE",
+      "description": "Tornado - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "TRND_EXPA",
+      "type": "DOUBLE",
+      "description": "Tornado - Exposure - Agriculture Value. US dollars."
+    },
+    {
+      "name": "TRND_EXPT",
+      "type": "DOUBLE",
+      "description": "Tornado - Exposure - Total. US dollars."
+    },
+    {
+      "name": "TRND_HLRB",
+      "type": "DOUBLE",
+      "description": "Tornado - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "TRND_HLRP",
+      "type": "DOUBLE",
+      "description": "Tornado - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "TRND_HLRA",
+      "type": "DOUBLE",
+      "description": "Tornado - Historic Loss Ratio - Agriculture. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "TRND_HLRR",
+      "type": "VARCHAR",
+      "description": "Tornado - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "TRND_EALB",
+      "type": "DOUBLE",
+      "description": "Tornado - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "TRND_EALP",
+      "type": "DOUBLE",
+      "description": "Tornado - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "TRND_EALPE",
+      "type": "DOUBLE",
+      "description": "Tornado - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "TRND_EALA",
+      "type": "DOUBLE",
+      "description": "Tornado - Expected Annual Loss - Agriculture Value. US dollars a year."
+    },
+    {
+      "name": "TRND_EALT",
+      "type": "DOUBLE",
+      "description": "Tornado - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "TRND_EALS",
+      "type": "DOUBLE",
+      "description": "Tornado - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "TRND_EALR",
+      "type": "VARCHAR",
+      "description": "Tornado - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "TRND_ALRB",
+      "type": "DOUBLE",
+      "description": "Tornado - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "TRND_ALRP",
+      "type": "DOUBLE",
+      "description": "Tornado - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "TRND_ALRA",
+      "type": "DOUBLE",
+      "description": "Tornado - Expected Annual Loss Rate - Agriculture. Share of the exposed value lost a year."
+    },
+    {
+      "name": "TRND_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Tornado - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "TRND_RISKV",
+      "type": "DOUBLE",
+      "description": "Tornado - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "TRND_RISKS",
+      "type": "DOUBLE",
+      "description": "Tornado - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "TRND_RISKR",
+      "type": "VARCHAR",
+      "description": "Tornado - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "TSUN_EVNTS",
+      "type": "DOUBLE",
+      "description": "Tsunami - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "TSUN_AFREQ",
+      "type": "DOUBLE",
+      "description": "Tsunami - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "TSUN_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Tsunami - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "TSUN_EXPB",
+      "type": "DOUBLE",
+      "description": "Tsunami - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "TSUN_EXPP",
+      "type": "DOUBLE",
+      "description": "Tsunami - Exposure - Population. People."
+    },
+    {
+      "name": "TSUN_EXPPE",
+      "type": "DOUBLE",
+      "description": "Tsunami - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "TSUN_EXPT",
+      "type": "DOUBLE",
+      "description": "Tsunami - Exposure - Total. US dollars."
+    },
+    {
+      "name": "TSUN_HLRB",
+      "type": "DOUBLE",
+      "description": "Tsunami - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "TSUN_HLRP",
+      "type": "DOUBLE",
+      "description": "Tsunami - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "TSUN_HLRR",
+      "type": "VARCHAR",
+      "description": "Tsunami - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "TSUN_EALB",
+      "type": "DOUBLE",
+      "description": "Tsunami - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "TSUN_EALP",
+      "type": "DOUBLE",
+      "description": "Tsunami - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "TSUN_EALPE",
+      "type": "DOUBLE",
+      "description": "Tsunami - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "TSUN_EALT",
+      "type": "DOUBLE",
+      "description": "Tsunami - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "TSUN_EALS",
+      "type": "DOUBLE",
+      "description": "Tsunami - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "TSUN_EALR",
+      "type": "VARCHAR",
+      "description": "Tsunami - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "TSUN_ALRB",
+      "type": "DOUBLE",
+      "description": "Tsunami - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "TSUN_ALRP",
+      "type": "DOUBLE",
+      "description": "Tsunami - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "TSUN_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Tsunami - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "TSUN_RISKV",
+      "type": "DOUBLE",
+      "description": "Tsunami - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "TSUN_RISKS",
+      "type": "DOUBLE",
+      "description": "Tsunami - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "TSUN_RISKR",
+      "type": "VARCHAR",
+      "description": "Tsunami - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "VLCN_EVNTS",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "VLCN_AFREQ",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "VLCN_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "VLCN_EXPB",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "VLCN_EXPP",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Exposure - Population. People."
+    },
+    {
+      "name": "VLCN_EXPPE",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "VLCN_EXPT",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Exposure - Total. US dollars."
+    },
+    {
+      "name": "VLCN_HLRB",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "VLCN_HLRP",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "VLCN_HLRR",
+      "type": "VARCHAR",
+      "description": "Volcanic Activity - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "VLCN_EALB",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "VLCN_EALP",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "VLCN_EALPE",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "VLCN_EALT",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "VLCN_EALS",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "VLCN_EALR",
+      "type": "VARCHAR",
+      "description": "Volcanic Activity - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "VLCN_ALRB",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "VLCN_ALRP",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "VLCN_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "VLCN_RISKV",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "VLCN_RISKS",
+      "type": "DOUBLE",
+      "description": "Volcanic Activity - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "VLCN_RISKR",
+      "type": "VARCHAR",
+      "description": "Volcanic Activity - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "WFIR_EVNTS",
+      "type": "DOUBLE",
+      "description": "Wildfire - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "WFIR_AFREQ",
+      "type": "DOUBLE",
+      "description": "Wildfire - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "WFIR_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Wildfire - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "WFIR_EXPB",
+      "type": "DOUBLE",
+      "description": "Wildfire - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "WFIR_EXPP",
+      "type": "DOUBLE",
+      "description": "Wildfire - Exposure - Population. People."
+    },
+    {
+      "name": "WFIR_EXPPE",
+      "type": "DOUBLE",
+      "description": "Wildfire - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "WFIR_EXPA",
+      "type": "DOUBLE",
+      "description": "Wildfire - Exposure - Agriculture Value. US dollars."
+    },
+    {
+      "name": "WFIR_EXPT",
+      "type": "DOUBLE",
+      "description": "Wildfire - Exposure - Total. US dollars."
+    },
+    {
+      "name": "WFIR_HLRB",
+      "type": "DOUBLE",
+      "description": "Wildfire - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "WFIR_HLRP",
+      "type": "DOUBLE",
+      "description": "Wildfire - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "WFIR_HLRA",
+      "type": "DOUBLE",
+      "description": "Wildfire - Historic Loss Ratio - Agriculture. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "WFIR_HLRR",
+      "type": "VARCHAR",
+      "description": "Wildfire - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "WFIR_EALB",
+      "type": "DOUBLE",
+      "description": "Wildfire - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "WFIR_EALP",
+      "type": "DOUBLE",
+      "description": "Wildfire - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "WFIR_EALPE",
+      "type": "DOUBLE",
+      "description": "Wildfire - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "WFIR_EALA",
+      "type": "DOUBLE",
+      "description": "Wildfire - Expected Annual Loss - Agriculture Value. US dollars a year."
+    },
+    {
+      "name": "WFIR_EALT",
+      "type": "DOUBLE",
+      "description": "Wildfire - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "WFIR_EALS",
+      "type": "DOUBLE",
+      "description": "Wildfire - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "WFIR_EALR",
+      "type": "VARCHAR",
+      "description": "Wildfire - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "WFIR_ALRB",
+      "type": "DOUBLE",
+      "description": "Wildfire - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "WFIR_ALRP",
+      "type": "DOUBLE",
+      "description": "Wildfire - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "WFIR_ALRA",
+      "type": "DOUBLE",
+      "description": "Wildfire - Expected Annual Loss Rate - Agriculture. Share of the exposed value lost a year."
+    },
+    {
+      "name": "WFIR_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Wildfire - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "WFIR_RISKV",
+      "type": "DOUBLE",
+      "description": "Wildfire - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "WFIR_RISKS",
+      "type": "DOUBLE",
+      "description": "Wildfire - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "WFIR_RISKR",
+      "type": "VARCHAR",
+      "description": "Wildfire - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "WNTW_EVNTS",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Number of Events. Occurrences recorded in the period of record (hazards.parquet)."
+    },
+    {
+      "name": "WNTW_AFREQ",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Annualized Frequency. Expected occurrences a year (events or event-days; the technical documentation says which)."
+    },
+    {
+      "name": "WNTW_EXP_AREA",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Exposure - Impacted Area (sq mi)."
+    },
+    {
+      "name": "WNTW_EXPB",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Exposure - Building Value. US dollars."
+    },
+    {
+      "name": "WNTW_EXPP",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Exposure - Population. People."
+    },
+    {
+      "name": "WNTW_EXPPE",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Exposure - Population Equivalence. US dollars (the population at the value of a statistical life)."
+    },
+    {
+      "name": "WNTW_EXPA",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Exposure - Agriculture Value. US dollars."
+    },
+    {
+      "name": "WNTW_EXPT",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Exposure - Total. US dollars."
+    },
+    {
+      "name": "WNTW_HLRB",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Historic Loss Ratio - Buildings. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "WNTW_HLRP",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Historic Loss Ratio - Population. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "WNTW_HLRA",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Historic Loss Ratio - Agriculture. Share of the exposed value lost per occurrence."
+    },
+    {
+      "name": "WNTW_HLRR",
+      "type": "VARCHAR",
+      "description": "Winter Weather - Historic Loss Ratio - Total Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "WNTW_EALB",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Expected Annual Loss - Building Value. US dollars a year."
+    },
+    {
+      "name": "WNTW_EALP",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Expected Annual Loss - Population. People a year: fatalities, an injury counted as a tenth of one."
+    },
+    {
+      "name": "WNTW_EALPE",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Expected Annual Loss - Population Equivalence. US dollars a year (the population loss at the value of a statistical life)."
+    },
+    {
+      "name": "WNTW_EALA",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Expected Annual Loss - Agriculture Value. US dollars a year."
+    },
+    {
+      "name": "WNTW_EALT",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Expected Annual Loss - Total. US dollars a year."
+    },
+    {
+      "name": "WNTW_EALS",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Expected Annual Loss Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "WNTW_EALR",
+      "type": "VARCHAR",
+      "description": "Winter Weather - Expected Annual Loss Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "WNTW_ALRB",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Expected Annual Loss Rate - Building. Share of the exposed value lost a year."
+    },
+    {
+      "name": "WNTW_ALRP",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Expected Annual Loss Rate - Population. Share of the exposed value lost a year."
+    },
+    {
+      "name": "WNTW_ALRA",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Expected Annual Loss Rate - Agriculture. Share of the exposed value lost a year."
+    },
+    {
+      "name": "WNTW_ALR_NPCTL",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Expected Annual Loss Rate - National Percentile. National percentile, 0 to 100."
+    },
+    {
+      "name": "WNTW_RISKV",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Hazard Type Risk Index Value. US dollars a year, adjusted for social vulnerability and community resilience."
+    },
+    {
+      "name": "WNTW_RISKS",
+      "type": "DOUBLE",
+      "description": "Winter Weather - Hazard Type Risk Index Score. National percentile among communities of the same level, 0 to 100."
+    },
+    {
+      "name": "WNTW_RISKR",
+      "type": "VARCHAR",
+      "description": "Winter Weather - Hazard Type Risk Index Rating. Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High; or No Rating, Insufficient Data."
+    },
+    {
+      "name": "NRI_VER",
+      "type": "VARCHAR",
+      "description": "National Risk Index Version."
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY",
+      "description": "Area outline as native Parquet GEOMETRY (WKB), lon/lat (OGC:CRS84), reprojected from FEMA's Web Mercator."
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)",
+      "description": "Per-row bounding box (xmin, ymin, xmax, ymax), declared as the GeoParquet covering. Filter on it to prune row groups."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://parquetry.geomermaids.com/nri/v1.20/counties.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "NRI 1.20, counties",
+      "description": "3,232 rows in 57 row groups of at most 4 MiB of geometry.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 132560594,
+      "file:checksum": "122083d3b33e81264f6675214848a7df37c8c97f7a3a912b1c77b89001cf6f534387",
+      "alternate": {
+        "s3": {
+          "href": "s3://parquetry/nri/v1.20/counties.parquet",
+          "title": "S3 endpoint s3.geomermaids.com, path style"
+        }
+      },
+      "updated": "2025-12-18T00:00:00Z",
+      "checked": "2026-12-12T11:58:00Z"
+    },
+    "hazards": {
+      "href": "https://parquetry.geomermaids.com/nri/v1.20/hazards.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "The 18 hazards: column prefix, period of record, consequence types",
+      "description": "Reference table, one row per hazard: column prefix (e.g. RFLD_, TRND_), period of record, and consequence types used to build that hazard's EAL. Mirrored from the upstream collection, not described further by FEMA beyond its title.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 3098,
+      "file:checksum": "1220197ab4ec3caf8c4bc6ba0b6257c770d0a7dfbeed6788ff71b580bcddb9b18d59",
+      "updated": "2025-12-18T00:00:00Z",
+      "checked": "2026-12-12T11:58:00Z"
+    },
+    "dictionary": {
+      "href": "https://parquetry.geomermaids.com/nri/v1.20/NRIDataDictionary.csv",
+      "type": "text/csv",
+      "title": "FEMA's field dictionary, as shipped with the data",
+      "description": "FEMA's field dictionary for the National Risk Index, as shipped with the data release: every column name, label and definition in the 466-column schema.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 61179,
+      "file:checksum": "1220fd613c89e547b852666ab8fe5c64fc7980c5da7654a90a305f6f40af31236311"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps \u2014 St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "US government works are not subject to copyright (17 U.S.C. 105)"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://parquetry.geomermaids.com/nri/catalog/counties/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection: FEMA National Risk Index, counties, United States"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.fema.gov/about/openfema/data-sets/national-risk-index-data",
+      "type": "text/html",
+      "title": "National Risk Index data on OpenFEMA, where it is published"
+    },
+    {
+      "rel": "via",
+      "href": "https://geoparquet.geomermaids.com/",
+      "type": "text/html",
+      "title": "Geomermaids GeoParquet catalogs, the upstream catalog's project site"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.fema.gov/sites/default/files/documents/fema_national-risk-index_technical-documentation.pdf",
+      "type": "application/pdf",
+      "title": "FEMA National Risk Index technical documentation"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/nri/catalog/catalog.json",
+      "type": "application/json",
+      "title": "Upstream catalog: FEMA National Risk Index"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/nri/catalog/counties/README.md",
+      "type": "text/markdown",
+      "title": "Upstream collection README"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/nri/catalog/tracts/collection.json",
+      "type": "application/json",
+      "title": "Upstream sibling collection: FEMA National Risk Index, census tracts"
+    }
+  ]
+}

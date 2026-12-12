@@ -90,8 +90,14 @@
       "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/zoning/collection.json",
       "type": "application/json",
       "title": "Zoning in Unincorporated Areas"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/collection.json",
+      "type": "application/json",
+      "title": "St. Louis Gazetteer & Address Index"
     }
   ],
-  "portolan:collection_count": 11,
-  "updated": "2026-12-12T11:14:02Z"
+  "portolan:collection_count": 12,
+  "updated": "2026-12-12T12:11:27Z"
 }

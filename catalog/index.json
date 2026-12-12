@@ -1,9 +1,9 @@
 {
   "id": "314maps",
   "title": "314maps — St. Louis Open Data",
-  "collection_count": 80,
-  "row_count": 7607406,
-  "updated": "2026-12-12T11:14:02Z",
+  "collection_count": 81,
+  "row_count": 8393565,
+  "updated": "2026-12-12T12:11:27Z",
   "subcatalogs": [
     {
       "id": "property-and-land",
@@ -413,6 +413,42 @@
       "updated": "2026-12-09T12:35:24Z",
       "source_catalog": "county",
       "upstream_id": "urban-planning/zoning"
+    },
+    {
+      "id": "stlouis-gazetteer",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/collection.json",
+      "subcatalog": "property-and-land",
+      "subcatalog_title": "Property & Land",
+      "title": "St. Louis Gazetteer & Address Index",
+      "lead": "A searchable names index for the St.",
+      "description": "A searchable names index for the St. Louis region: 786,159 municipalities, neighborhoods, wards, ZIP codes, election precincts, historic districts, police districts, landmarks, parks, schools, places, street names and street addresses, each with a bounding box. Derived from this mirror's own collections (city boundary, neighborhoods, wards 2020 and 2010, ZIP codes, election precincts, historic districts and landmarks, police districts, parks, schools, Overture places, street centerlines and parcel situs addresses), the St. Louis County mirror's municipal boundaries, and the USDOT National Address Database (release 24, Missouri) for addresses outside the city line. Follows the STAC Gazetteer extension v1.0.0: rows ascend by the UTF-8 bytes of name_norm (normalization nfd-strip-marks-lower/1) in 4,096-row row groups, so a browser can prefix-search it over HTTP Range requests with no server, no database and no full download.",
+      "keywords": [
+        "gazetteer",
+        "geocoding",
+        "addresses",
+        "place names",
+        "search",
+        "St. Louis",
+        "stac-gazetteer"
+      ],
+      "producer": "City of St. Louis — Information Technology Services Agency",
+      "license": "other",
+      "spatial": false,
+      "format": "parquet",
+      "crs": null,
+      "rows": 786159,
+      "bytes": 35698378,
+      "bbox": [
+        -90.75,
+        38.35,
+        -89.95,
+        38.95
+      ],
+      "data": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/stlouis-gazetteer/stlouis-gazetteer.parquet",
+      "thumbnail": null,
+      "updated": "2026-12-12T11:54:26Z",
+      "source_catalog": "city",
+      "upstream_id": "government/stlouis-gazetteer"
     },
     {
       "id": "lra-property",

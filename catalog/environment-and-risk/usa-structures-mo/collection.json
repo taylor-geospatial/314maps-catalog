@@ -1,0 +1,354 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://schemas.portolan-sdi.org/incubating/partition/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json"
+  ],
+  "id": "environment-and-risk/usa-structures-mo",
+  "title": "USA Structures (Missouri)",
+  "description": "ORNL/FEMA USA Structures building footprints for Missouri: 3,684,221 footprints in 348 row groups, one state-wide GeoParquet file out of the 56-state, 146,381,550-footprint national collection. Each footprint carries its occupancy classification (OCC_CLS, PRIM_OCC), height from LiDAR (HEIGHT, metres), footprint area (SQFEET), the census tract it sits in (CENSUSCODE), and ORNL's modelled residential population (POP_MEDIAN, with POP_CI95_LOWER/UPPER); the population estimate is present on 99.8% of Missouri's residential footprints. Missouri's delivery is vintage 2025-09-13 (Deliverable20250913MO.zip). Geometry is MultiPolygon, lon/lat (OGC:CRS84). Structures over 450 square feet only. 314maps holds no bytes of this data: the file is hosted by Geomermaids at parquetry.geomermaids.com and read in place over HTTPS or the anonymous S3 endpoint s3.geomermaids.com; this collection is metadata only, describing the state=MO partition of the upstream national collection. ORNL's population estimates are modelled residents per residential building from block-group household sizes and occupancy, not a census count. Public domain, FEMA/ORNL. Not an official FEMA or ORNL product; not reviewed or endorsed by either for this redistribution.",
+  "keywords": [
+    "USA Structures",
+    "ORNL",
+    "FEMA",
+    "building footprints",
+    "occupancy",
+    "building height",
+    "modeled population",
+    "GeoParquet",
+    "Missouri",
+    "St. Louis"
+  ],
+  "license": "CC-PDM-1.0",
+  "attribution": "Oak Ridge National Laboratory (ORNL); FEMA Geospatial Response Office",
+  "version": "2025-09-13",
+  "updated": "2026-12-12T11:54:39Z",
+  "providers": [
+    {
+      "name": "Oak Ridge National Laboratory (ORNL)",
+      "description": "Extracts the footprints from imagery and LiDAR, classifies their occupancy and models the population per building.",
+      "url": "https://www.ornl.gov/",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "FEMA Geospatial Response Office",
+      "description": "Publishes USA Structures, one zip per state, on FEMA's public bucket fema-femadata. No access or use constraints.",
+      "url": "https://gis-fema.hub.arcgis.com/pages/usa-structures-data",
+      "roles": [
+        "licensor"
+      ]
+    },
+    {
+      "name": "Geomermaids",
+      "description": "Converted each state's geodatabase to GeoParquet, built the H3 cells and the maps, and maintains and hosts this catalog and its data.",
+      "url": "https://geoparquet.geomermaids.com/",
+      "email": "gsueur@geomermaids.com",
+      "roles": [
+        "processor",
+        "host"
+      ]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -95.75731,
+          35.99594,
+          -89.1121,
+          40.613083
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "partition:scheme": "hive",
+  "partition:strategy": "attribute",
+  "partition:keys": [
+    {
+      "name": "state",
+      "type": "string",
+      "description": "USPS postal code of the state, DC or territory. One file per state. This collection is scoped to the Missouri partition, so the key is fixed at MO."
+    }
+  ],
+  "partition:file_count": 56,
+  "partition:glob": "s3://parquetry/structures/latest/state=*/structures.parquet",
+  "table:row_count": 3684221,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "BUILD_ID",
+      "type": "INTEGER",
+      "description": "Feature identifier within the state's delivery."
+    },
+    {
+      "name": "OCC_CLS",
+      "type": "VARCHAR",
+      "description": "Top-level occupancy class (Locations: Building Occupancy Classification, FEMA Data Standard, 2018): Residential, Commercial, Industrial, Government, Education, Agriculture, Assembly, Utility and Misc, Unclassified."
+    },
+    {
+      "name": "PRIM_OCC",
+      "type": "VARCHAR",
+      "description": "Primary use within the occupancy class (Locations: Building Occupancy Classification, FEMA Data Standard, 2018), e.g. 'Single Family Dwelling', 'Multi - Family Dwelling'."
+    },
+    {
+      "name": "SEC_OCC",
+      "type": "VARCHAR",
+      "description": "Range of units for Multi Family Dwelling and Temporary Lodging."
+    },
+    {
+      "name": "PROP_ADDR",
+      "type": "VARCHAR",
+      "description": "Primary street address of the structure, where known."
+    },
+    {
+      "name": "PROP_CITY",
+      "type": "VARCHAR",
+      "description": "City name."
+    },
+    {
+      "name": "PROP_ST",
+      "type": "VARCHAR",
+      "description": "State name."
+    },
+    {
+      "name": "PROP_ZIP",
+      "type": "VARCHAR",
+      "description": "ZIP code, five digits, as text."
+    },
+    {
+      "name": "PROP_CNTY",
+      "type": "VARCHAR",
+      "description": "County name."
+    },
+    {
+      "name": "OUTBLDG",
+      "type": "VARCHAR",
+      "description": "Set for a non-primary structure (garage, shed or other accessory building)."
+    },
+    {
+      "name": "HEIGHT",
+      "type": "FLOAT",
+      "description": "Height of the structure, metres, from LiDAR or other sources."
+    },
+    {
+      "name": "SQMETERS",
+      "type": "FLOAT",
+      "description": "Footprint area, square metres."
+    },
+    {
+      "name": "SQFEET",
+      "type": "FLOAT",
+      "description": "Footprint area, square feet."
+    },
+    {
+      "name": "H_ADJ_ELEV",
+      "type": "FLOAT",
+      "description": "Highest ground elevation adjacent to the structure, metres."
+    },
+    {
+      "name": "L_ADJ_ELEV",
+      "type": "FLOAT",
+      "description": "Lowest ground elevation adjacent to the structure, metres."
+    },
+    {
+      "name": "FIPS",
+      "type": "VARCHAR",
+      "description": "County FIPS code, five digits, as text."
+    },
+    {
+      "name": "CENSUSCODE",
+      "type": "VARCHAR",
+      "description": "Census tract GEOID (state, county and tract FIPS), as text: joins the TIGER/Line and ACS tracts."
+    },
+    {
+      "name": "PROD_DATE",
+      "type": "TIMESTAMP",
+      "description": "Date the footprint was captured."
+    },
+    {
+      "name": "SOURCE",
+      "type": "VARCHAR",
+      "description": "Contractor or agency that created the footprint."
+    },
+    {
+      "name": "USNG",
+      "type": "VARCHAR",
+      "description": "US National Grid coordinate."
+    },
+    {
+      "name": "LONGITUDE",
+      "type": "DOUBLE",
+      "description": "Longitude of the footprint's centroid, decimal degrees (FEMA's metadata says millionths of a degree; the values are degrees)."
+    },
+    {
+      "name": "LATITUDE",
+      "type": "DOUBLE",
+      "description": "Latitude of the footprint's centroid, decimal degrees."
+    },
+    {
+      "name": "IMAGE_NAME",
+      "type": "VARCHAR",
+      "description": "Imagery (Maxar catalog id, NAIP image) or LiDAR the footprint was extracted from."
+    },
+    {
+      "name": "IMAGE_DATE",
+      "type": "TIMESTAMP",
+      "description": "Date of that imagery or LiDAR."
+    },
+    {
+      "name": "VAL_METHOD",
+      "type": "VARCHAR",
+      "description": "How the footprint was validated as a true positive."
+    },
+    {
+      "name": "REMARKS",
+      "type": "VARCHAR",
+      "description": "Comments."
+    },
+    {
+      "name": "UUID",
+      "type": "VARCHAR",
+      "description": "Universally unique identifier of the structure across USA Structures, 8-4-4-4-12 hexadecimal (braces removed here)."
+    },
+    {
+      "name": "B_CODE",
+      "type": "VARCHAR",
+      "description": "Building code standard likely in effect when the structure was built."
+    },
+    {
+      "name": "POP_CI95_UPPER",
+      "type": "INTEGER",
+      "description": "Upper bound (97.5th percentile) of the 95% interval of ORNL's residential population estimate."
+    },
+    {
+      "name": "POP_MEDIAN",
+      "type": "INTEGER",
+      "description": "ORNL's median estimate of the people living in the building (residential buildings; block group household size and occupancy, county where missing). NULL where not estimated."
+    },
+    {
+      "name": "POP_CI95_LOWER",
+      "type": "INTEGER",
+      "description": "Lower bound (2.5th percentile) of the 95% interval of ORNL's residential population estimate."
+    },
+    {
+      "name": "bbox",
+      "type": "STRUCT(xmin FLOAT, ymin FLOAT, xmax FLOAT, ymax FLOAT)",
+      "description": "Per-row bounding box (xmin, ymin, xmax, ymax), declared as the GeoParquet covering. Filter on it to prune row groups."
+    },
+    {
+      "name": "geometry",
+      "type": "GEOMETRY",
+      "description": "The footprint as native Parquet GEOMETRY (WKB), MultiPolygon, lon/lat (OGC:CRS84)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://parquetry.geomermaids.com/structures/latest/state=MO/structures.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Missouri (MO)",
+      "description": "3,684,221 footprints in 348 row groups; vintage 2025-09-13 (Deliverable20250913MO.zip); population estimate on 99.8% of residential footprints.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 477426862,
+      "file:checksum": "1220162727ec526f3a121d121a98b4ecea7a60ffef30471181b4b36fe27e11ff9915",
+      "alternate": {
+        "s3": {
+          "href": "s3://parquetry/structures/latest/state=MO/structures.parquet",
+          "title": "S3 endpoint s3.geomermaids.com, path style"
+        }
+      },
+      "updated": "2025-09-13T00:00:00Z",
+      "checked": "2026-12-12T11:58:00Z"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps \u2014 St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.usa.gov/government-copyright",
+      "type": "text/html",
+      "title": "US government works are not subject to copyright (17 U.S.C. 105)"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://parquetry.geomermaids.com/structures/catalog/structures/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection: USA Structures building footprints, United States"
+    },
+    {
+      "rel": "via",
+      "href": "https://gis-fema.hub.arcgis.com/pages/usa-structures-data",
+      "type": "text/html",
+      "title": "USA Structures on FEMA's GIS hub, where it is published"
+    },
+    {
+      "rel": "via",
+      "href": "https://geoparquet.geomermaids.com/",
+      "type": "text/html",
+      "title": "Geomermaids GeoParquet catalogs, the upstream catalog's project site"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/structures/catalog/catalog.json",
+      "type": "application/json",
+      "title": "Upstream catalog: USA Structures (FEMA, ORNL)"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/structures/catalog/structures/README.md",
+      "type": "text/markdown",
+      "title": "Upstream collection README"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/structures/latest/ATTRIBUTION.txt",
+      "type": "text/plain",
+      "title": "Attribution and what was changed"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/structures/catalog/cells/collection.json",
+      "type": "application/json",
+      "title": "Upstream sibling collection: footprints and population on H3 cells"
+    }
+  ]
+}

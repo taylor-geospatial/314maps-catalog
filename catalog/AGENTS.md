@@ -1,7 +1,7 @@
 # AGENTS.md — 314maps (St. Louis Open Data)
 
-A thin STAC catalog over 80 cloud-native open data collections for the
-St. Louis region — about 7.6 million features in ten topic groups, drawn from
+A thin STAC catalog over 81 cloud-native open data collections for the
+St. Louis region — about 8.4 million features in ten topic groups, drawn from
 two jurisdictions. Browsable at [314maps](https://314maps.com/).
 
 ## Read this before querying anything
@@ -11,7 +11,7 @@ holds a root `catalog.json`, ten group `catalog.json` files, an `index.json`
 manifest, and these two Markdown files. Every collection — and every parquet,
 pmtiles, and thumbnail — lives in one of two upstream catalogs:
 
-- **City**, 67 collections —
+- **City**, 68 collections —
   [`https://data.source.coop/tge-labs/st-louis-open-data-mirror`](https://source.coop/tge-labs/st-louis-open-data-mirror)
 - **County**, 13 collections —
   [`https://data.source.coop/tge-labs/st-louis-county-open-data-mirror`](https://source.coop/tge-labs/st-louis-county-open-data-mirror)
@@ -55,8 +55,8 @@ One request gets you everything. `https://data.source.coop/tge-labs/314maps/inde
 {
   "id": "314maps",
   "title": "314maps — St. Louis Open Data",
-  "collection_count": 80,
-  "row_count": 7607406,
+  "collection_count": 81,
+  "row_count": 8393565,
   "updated": "…",
   "subcatalogs": [{ "id": "property-and-land", "title": "Property & Land",
                     "href": "./property-and-land/catalog.json",
@@ -149,9 +149,13 @@ their upstream group:
 - `crs` is `null` for 57 of the city collections, because those collections do
   not declare `proj:code` or `proj:epsg`. Their geometry is WGS84
   (`EPSG:4326`), stated in prose in each geometry column's description.
-- `spatial` is `false` only for `lodes-commutes`, a block-group-to-block-group
-  commute flow table with no geometry of its own. Join its `home_geoid` or
-  `work_geoid` to the block group GEOID in `acs-block-groups` to map it.
+- `spatial` is `false` for two collections, both tabular by design:
+  `lodes-commutes`, a block-group-to-block-group commute flow table with no
+  geometry of its own (join its `home_geoid` or `work_geoid` to the block
+  group GEOID in `acs-block-groups` to map it), and `stlouis-gazetteer`, a
+  sorted name index with a `bbox` struct column but no `geometry` column
+  (look up a feature, then join its `feature_id` back to the source
+  collection named in its `source` column for geometry).
 - National federal collections (Census ACS, CDC PLACES, FEMA flood and risk,
   USA Structures) are planned for People & Equity and Environment & Risk and
   are not published here yet.
