@@ -228,40 +228,28 @@
       "title": "Environment & Risk"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
       "rel": "canonical",
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-land-use/collection.json",
       "type": "application/json",
       "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
     },
     {
-      "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-land-use/AGENTS.md",
-      "type": "text/markdown",
-      "title": "Agent/LLM usage guide"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/urban-development-and-planning/overture-land-use/README.md",
-      "type": "text/markdown",
-      "title": "Human-readable documentation"
-    },
-    {
       "rel": "license",
       "href": "https://docs.overturemaps.org/attribution/",
       "type": "text/html",
       "title": "Overture attribution and licensing"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://docs.overturemaps.org/guides/base/",
-      "type": "text/html",
-      "title": "Overture base theme guide"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://docs.overturemaps.org/schema/reference/base/land_use/",
-      "type": "text/html",
-      "title": "Overture schema reference: land_use"
     },
     {
       "rel": "via",

@@ -1,0 +1,100 @@
+# Property Sales
+
+> Mirrored from the [City of St. Louis catalog](https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/collection.json) — canonical source.
+
+Dataset describes real estate sale prices for recent property sales in the city. A separate table describes codes for different type of sales. Mirrored from [the city's open data portal](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=31); explore it in the [St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/#/housing/property-sales/collection.json).
+
+![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![property](https://img.shields.io/badge/property-blue) ![sales](https://img.shields.io/badge/sales-blue)
+
+*Working with this data from code or an LLM agent? Read [AGENTS.md](https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
+## Spatial Coverage
+
+- **Bounding Box**: [-90.31943555901456, 38.53357652607961, -90.17908577360657, 38.77308924033859]
+
+## Temporal Coverage
+
+- **Start**: 1986-12-31T00:00:00Z
+- **End**: 2026-01-01T00:00:00Z
+
+## Schema
+
+| Column | Type | Description |
+|--------|------|-------------|
+| CityBlock | double | City block component of the sold parcel's key; Parcel and OwnerCode complete the key (see parcels). |
+| Parcel | int64 |  |
+| OwnerCode | int64 |  |
+| SaleNum | int64 | Sequential sale number for the parcel. |
+| AsrParcelId | string | Assessor's parcel ID (2021 numbering schema). |
+| SaleType | int64 | Coded sale type from the city 'Sale Type' vocabulary, e.g. 11 Investor, 25 House/Vacant Lot, 36/37 Condo with/without parking, 42 Government, 46 Gift, 47-49 Exempt, 70 Foreclosure, 80 Foreclosure Sale, 61 Inter-Corporate; SaleTypeDescr carries the decoded description and SaleTypeOther any free-text type. |
+| SaleTypeOther | string |  |
+| SaleDate | string | Date of the sale; LRMSSaleDate is the sale date as carried in the LRMS land-records system. |
+| SalePrice | double | Sale price in dollars. |
+| NbrOfParcels | int64 | Number of parcels included in the transaction; SalePricePerParcel is SalePrice divided across them. |
+| SalePricePerParcel | double |  |
+| SaleDocNum | int64 | Recorder of Deeds document number for the sale. |
+| LRMSSaleDate | string |  |
+| SaleTypeDescr | string |  |
+
+## Files
+
+| File | Size | Checksum |
+|------|------|----------|
+| ./property-sales.parquet | 2.3 MB | 122088e0e4fe... |
+| ./property-sales.pmtiles | 13.7 MB | 122081938be9... |
+| ./thumbnail.png | 430.4 KB | 1220484d6d05... |
+| ./styles/default.json | 1.4 KB | 12209323c67f... |
+| ./styles/style-price-per-sqft.json | 1.5 KB | 12201bc2360a... |
+| ./styles/style-solid.json | 507 B | 122052fe2aab... |
+| ./styles/style-year.json | 1.2 KB | 1220cdf94897... |
+| ./property-sales-joined.parquet | 9.4 MB | 12209bdb48ad... |
+| https://www.stlouis-mo.gov/data/upload/data-files/prclsale.zip | 6.4 MB | 1220ef374b13... |
+
+## Quick Start
+
+```python
+import pandas as pd
+
+df = pd.read_parquet("https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/property-sales/property-sales.parquet")
+print(df.head())
+```
+
+## STAC Metadata
+
+- **root**: `../../catalog.json`
+- **parent**: `../catalog.json`
+
+## Source
+
+[https://www.stlouis-mo.gov/data/upload/data-files/prclsale.zip](https://www.stlouis-mo.gov/data/upload/data-files/prclsale.zip)
+
+## Processing Notes
+
+Mirrored from the City of St. Louis open data portal (https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=31). Nothing was added to the data and no features were dropped except where noted below.
+
+Downloaded from the city's portal: https://www.stlouis-mo.gov/data/upload/data-files/prclsale.zip (zipped Microsoft Access database).
+
+The Access database was unpacked and its `PrclSale` table exported with `mdb-export`, then left-joined to the database's own `CdSaleType` lookup table so each sale carries a readable `SaleTypeDescr` instead of a bare code.
+
+Converted to Parquet with gpio (zstd), keeping the source's own columns. The city publishes this without geometry, so it stays that way here.
+
+The map layer is a derived product: the PMTiles were built by actually running the documented join against the `parcels` collection on parcel id, so the data can be mapped without anyone having to run the join first. The Parquet is unjoined. The exact query is in AGENTS.md.
+
+The city's own file(s) are published as `source` assets on this collection, linked directly to stlouis-mo.gov — this mirror never becomes the only way to reach the original.
+
+
+## Attribution
+
+City of St. Louis — Assessor's Office
+
+## License
+
+[other](https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=31)
+
+## Contact
+
+Chris Holmes <cholmes@9eo.org>
+
+---
+
+*Generated by [Portolan](https://github.com/portolan-sdi/portolan-cli) from STAC metadata and .portolan/metadata.yaml*

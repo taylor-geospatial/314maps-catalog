@@ -236,6 +236,18 @@
       "title": "Safety & Emergency"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
       "rel": "canonical",
       "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/collection.json",
       "type": "application/json",
@@ -251,18 +263,6 @@
       "href": "https://gis.stlouiscountymo.gov/datasets/46082313fbdc4be6a988496dbb43daec_0",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/AGENTS.md",
-      "type": "text/markdown",
-      "title": "Agent/LLM usage guide"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/police/police-departments/README.md",
-      "type": "text/markdown",
-      "title": "Human-readable documentation"
     },
     {
       "rel": "pmtiles",

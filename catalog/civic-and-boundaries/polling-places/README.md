@@ -1,0 +1,105 @@
+# Polling Centers
+
+> Mirrored from the [City of St. Louis catalog](https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/collection.json) — canonical source.
+
+Polling Centers Mirrored from [the city's open data portal](https://stlcity.maps.arcgis.com/home/item.html?id=87bc5cf8db58428295792e690397ed75); explore it in the [St. Louis data browser](https://research.taylorgeospatial.org/stlouis-data-browser/#/government/polling-places/collection.json).
+
+![st-louis](https://img.shields.io/badge/st--louis-blue) ![missouri](https://img.shields.io/badge/missouri-blue) ![open-data](https://img.shields.io/badge/open--data-blue) ![polling](https://img.shields.io/badge/polling-blue) ![places](https://img.shields.io/badge/places-blue)
+
+*Working with this data from code or an LLM agent? Read [AGENTS.md](https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/AGENTS.md) — fields, quirks, joins, and runnable queries.*
+
+## Spatial Coverage
+
+- **Bounding Box**: [-90.30500049041171, 38.55475636250894, -90.18908140104203, 38.72132174718343]
+
+## Temporal Coverage
+
+- **Start**: open
+- **End**: ongoing
+
+## Schema
+
+| Column | Type | Description |
+|--------|------|-------------|
+| OBJECTID | int64 |  |
+| ParcelId | string | Parcel ID of the polling location (joinable to the parcels collections); handle is the parcel handle. |
+| Wait_Time__Minutes_ | int16 | Reported wait time in minutes. |
+| Phone | string |  |
+| Operational_Hours | string |  |
+| Early_Voting_Available | string | Whether early voting is available at the site; noExcuseVoting and cityWideVoting flag no-excuse absentee and any-voter citywide voting sites. |
+| pollingPlaceID | int32 |  |
+| pollingPlace | string | Name of the polling place; pollingPlaceAddress and pollingPlaceZipCode locate it and pollingPlaceID identifies it. |
+| pollingPlaceAddress | string |  |
+| pollingPlaceZipCode | string |  |
+| cityWideVoting | int16 |  |
+| noExcuseVoting | int16 |  |
+| disabledentry | string | Accessible-entry flag for the site; entrydetails carries entry directions. |
+| entrydetails | string |  |
+| handle | string |  |
+| status | int16 |  |
+| geometry | binary | Feature geometry (WGS84, WKB encoding). |
+| bbox | struct<xmin: double, ymin: double, xmax: double, ymax: double> | Per-row bounding box of the geometry (the GeoParquet covering column). |
+
+## Files
+
+| File | Size | Checksum |
+|------|------|----------|
+| ./polling-places.parquet | 21.0 KB | 1220ec26d93f... |
+| ./polling-places.pmtiles | 203.8 KB | 1220055f5d31... |
+| ./styles/default.json | 1.3 KB | 122038b36713... |
+| ./styles/style-accessible.json | 1.3 KB | 1220c74a625c... |
+| ./styles/style-citywide.json | 1.4 KB | 1220930e1151... |
+| ./thumbnail.png | 375.0 KB | 1220a0391554... |
+
+## Quick Start
+
+```python
+import geopandas as gpd
+import urllib.request
+
+url = "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/polling-places/polling-places.parquet"
+urllib.request.urlretrieve(url, "polling-places.parquet")
+gdf = gpd.read_parquet("polling-places.parquet")
+print(gdf.head())
+```
+
+## STAC Metadata
+
+- **root**: `../../catalog.json`
+- **parent**: `../catalog.json`
+
+## Source
+
+[https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Polling_Centers_WFL1/FeatureServer](https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Polling_Centers_WFL1/FeatureServer)
+
+## Processing Notes
+
+Mirrored from the City of St. Louis open data portal (https://stlcity.maps.arcgis.com/home/item.html?id=87bc5cf8db58428295792e690397ed75). Nothing was added to the data and no features were dropped except where noted below.
+
+Extracted from the city's own ArcGIS REST service with the Portolan CLI:
+
+    portolan extract arcgis \
+      https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Polling_Centers_WFL1/FeatureServer --raw
+
+That pages the service's `/query` endpoint for every feature, so this is the whole layer rather than the display-capped sample a browser request returns, and it carries across the service's field aliases. The service's own ESRI renderer was captured at the same time and is republished here as `styles/city-renderer.json`, so the map can be drawn in the city's own symbology.
+
+The service publishes field aliases and coded-value domains but no field descriptions. The schema descriptions here come from those aliases and domains plus researched notes; a column without a description has no documentation at the source.
+
+Converted to GeoParquet with gpio — zstd compression, Hilbert row order, and a covering bbox column with row-group statistics, so a spatial filter can skip most of the file over the network — and tiled to PMTiles with tippecanoe.
+
+
+## Attribution
+
+City of St. Louis — Board of Election Commissioners
+
+## License
+
+[other](https://stlcity.maps.arcgis.com/home/item.html?id=87bc5cf8db58428295792e690397ed75)
+
+## Contact
+
+Chris Holmes <cholmes@9eo.org>
+
+---
+
+*Generated by [Portolan](https://github.com/portolan-sdi/portolan-cli) from STAC metadata and .portolan/metadata.yaml*

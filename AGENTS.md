@@ -18,8 +18,9 @@ upstream collection (see
 hand-authored national stub, which also carries its own `README.md` and
 `AGENTS.md` (see [National stubs](#national-stubs)). Nothing else.
 
-Metadata is not bytes: 95 `collection.json` files total about 1.4 MB and no
-`.parquet`, `.pmtiles`, `.tif` or image ever lands here.
+Metadata is not bytes: 95 `collection.json` files plus their mirrored or
+generated `README.md`/`AGENTS.md` total about 2.6 MB, and no `.parquet`,
+`.pmtiles`, `.tif` or image ever lands here.
 
 ## Single source of truth
 
@@ -213,39 +214,50 @@ Rules for working on it:
    leave `git status` clean — that is how a real upstream change is told apart
    from build noise.
 
-### The upstream README and AGENTS are not copied
+### The upstream README and AGENTS are mirrored, with a provenance note
 
-`describedby`/`agents` are absolutized to the upstream `README.md` /
-`AGENTS.md`. One file per collection keeps re-syncing cheap and keeps one
-source of truth for the prose, and the app's docs tab loads them from upstream
-over the same host.
+This used to be an open decision to absolutize `describedby`/`agents` to the
+upstream `README.md`/`AGENTS.md` instead of copying them, accepting
+`PTL-FIL-001/002/003` as the cost. It is settled now: `tools/build_collections.py`
+fetches both files (via the upstream collection.json's own
+`describedby`/`agents` links), rewrites every clearly-relative Markdown link
+or image against the upstream collection's URL (absolute links, anchors, and
+anything inside a fenced code block are left alone), stamps a deterministic
+one-line provenance blockquote right after the title, and writes the result
+beside the projection. `describedby`/`agents` then point at the local copy,
+relatively (`./README.md`, `./AGENTS.md`) — the house style the national
+stubs already used. Nothing is hand-maintained: a rebuild re-fetches and
+re-transforms both files every time, so they can never drift from upstream.
 
-`PTL-FIL-001/002/003` disagree: they want both files *in the directory* and
-their links *relative*. That is deliberate, measured, and the bulk of the
-catalog's findings — `README.md`,
-[Nested collection projections](README.md#nested-collection-projections), has
-the full before/after table and the mitigation if it ever needs reversing. Do
-not "fix" it by hand-writing 178 Markdown files without agreeing that trade
-first.
+Never hand-edit a mirrored `README.md`/`AGENTS.md` for the same reason you
+never hand-edit a projection: change the upstream file and rebuild.
 
 ### Findings the projections add, and why they stay
 
 Measured with `portolan` 0.10.0 / `rashid` 0.5.2 on 2026-12-12,
 `rashid check catalog --schema --data-scope local --no-live`: **56 errors / 0
-warnings** before the projections, **432 / 89** after. Every added finding is
-inherited upstream metadata, now visible because the metadata is mirrored
-here, or the README/AGENTS decision above. No new rule *class* comes from the
-transform.
+warnings** before the projections existed, **419 errors / 76 warnings / 3
+info** with projections but no mirrored docs, **13 errors / 76 warnings / 3
+info** after mirroring the docs (this change). Mirroring the docs cleared
+every `PTL-FIL-001/002/003` finding and, as a side effect, every
+`PTL-SCH-001` (the profile schema's `agents`-link requirement). Everything
+left is inherited upstream metadata; no new rule *class* comes from the
+transform itself.
 
-| Finding | Severity | Δ | Status |
+| Finding | Severity | With projections, before docs mirrored → after | Status |
 | --- | --- | --- | --- |
-| `PTL-FIL-001` directory missing README.md / AGENTS.md | error | +178 | **Decided.** Two per projection. |
-| `PTL-FIL-002`/`003` `agents`/`describedby` href must be relative | error | +89 / +89 | **Decided.** Same trade. |
-| `PTL-SCH-001` `stac_extensions` lacks portolan v0.3.0 | error | +13 | **Upstream's.** The 13 county collections declare **v0.2.0**. Fix `portolan-catalog-stlouis-county`, not this. |
-| `PTL-CNF-002` declared schema URI differs from the root's | warning | +13 | **Upstream's.** Same 13, same cause. |
-| `PTL-VIZ-001` no thumbnail asset | error | +7 | **Upstream's.** `building-permits`, `building-inspections`, `housing-conservation-inspections`, `vacant-buildings`, `transit-routes`, `transit-stops`, `demolition-permits` publish none. A thumbnail is an image, so it can never be fixed here (see the stub table below). |
-| `PTL-DAT-020` `table:columns` entries carry no description | warning | +58 | **Upstream's** column docs. |
-| `PTL-AST-003` asset has no `file:size`/`file:checksum` | warning | +18 | **Upstream's.** The nine Overture `*-tiles` assets. |
+| `PTL-FIL-001` directory missing README.md / AGENTS.md | error | 198 → 0 | **Fixed.** Mirrored per projection. |
+| `PTL-FIL-002`/`003` `agents`/`describedby` href must be relative | error | 99 / 99 → 0 / 0 | **Fixed.** Point at the local mirror. |
+| `PTL-SCH-001` no entry has `rel: agents` | error | 10 → 0 | **Fixed**, as a side effect of mirroring. |
+| `PTL-VIZ-001` no thumbnail asset | error | 13 → 13 | **Upstream's**, unchanged. 7 projections (`building-permits`, `building-inspections`, `housing-conservation-inspections`, `vacant-buildings`, `transit-routes`, `transit-stops`, `demolition-permits`) plus the 6 national stubs publish none. A thumbnail is an image, so it can never be fixed here (see the stub table below). |
+| `PTL-DAT-020` `table:columns` entries carry no description | warning | 58 → 58 | **Upstream's** column docs, unchanged. |
+| `PTL-AST-003` asset has no `file:size`/`file:checksum` | warning | 18 → 18 | **Upstream's.** The nine Overture `*-tiles` assets, unchanged. |
+| `PTL-VIZ-004` large vector asset with no visual derivative | info | 2 → 2 | **Upstream's**, unchanged; unrelated to the docs. |
+| `PTL-EXT-002` extension not pinned by the registry | info | 1 → 1 | **Upstream's.** `stlouis-gazetteer`'s gazetteer extension, unchanged. |
+
+`PTL-CNF-002` (the county's then-v0.2.0 schema declaration, 13 findings) is
+gone already, independent of this change — fixed upstream and re-synced in an
+earlier rebuild ("Refresh projections after county v0.3.0 bump").
 
 ## National stubs
 

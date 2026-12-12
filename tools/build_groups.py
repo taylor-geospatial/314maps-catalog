@@ -130,6 +130,10 @@ def build_group(group_id, group, docs, include_stubs=False, updated=None):
          "title": G.CATALOG_TITLE},
         {"rel": "parent", "href": "../catalog.json", "type": "application/json",
          "title": G.CATALOG_TITLE},
+        {"rel": "describedby", "href": "./README.md", "type": "text/markdown",
+         "title": "Human-readable documentation"},
+        {"rel": "agents", "href": "./AGENTS.md", "type": "text/markdown",
+         "title": "Agent/LLM usage guide"},
     ]
     for entry in group["collections"]:
         if entry["source"] == "stub" and not include_stubs:
@@ -164,6 +168,66 @@ def write_json(path, doc):
     path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
 
 
+def group_collection_rows(group_id, group, docs, include_stubs):
+    """`(title, index_id)` for every collection this group links to, in order."""
+    rows = []
+    for entry in group["collections"]:
+        if entry["source"] == "stub" and not include_stubs:
+            continue
+        doc = docs.get((group_id, G.index_id(entry))) or {}
+        title = doc.get("title") or entry["id"]
+        rows.append((title, G.index_id(entry)))
+    return rows
+
+
+def build_group_readme(group_id, group, docs, include_stubs=True):
+    """Minimal, deterministic README.md for one group directory.
+
+    Clears PTL-FIL-001 for the group dirs (the other half of the 20 findings
+    the original baseline reported for them — the rest is AGENTS.md below).
+    Neutral Source Cooperative hosting documentation, per AGENTS.md "Style":
+    no repository links, no personal/organization branding.
+    """
+    rows = group_collection_rows(group_id, group, docs, include_stubs)
+    table = "\n".join(
+        ["| Collection | Index id |", "| --- | --- |"]
+        + [f"| [{title}](./{iid}/collection.json) | `{iid}` |" for title, iid in rows]
+    )
+    return (
+        f"# {group['title']}\n\n"
+        f"{group['description']}\n\n"
+        f"Part of the [314maps](https://data.source.coop/tge-labs/314maps) "
+        f"thin catalog — see the [root README]({G.CATALOG_BASE}/README.md) "
+        f"for what that means. This group links {len(rows)} collections, "
+        f"each nested under this directory:\n\n"
+        f"{table}\n\n"
+        "Each collection's own `README.md` and `AGENTS.md` — mirrored from "
+        "its upstream catalog, with a provenance note at the top — carry the "
+        "field-level detail: schema, quirks, joins, and runnable queries. "
+        "This file is only this group's table of contents.\n"
+    )
+
+
+def build_group_agents(group_id, group, docs, include_stubs=True):
+    """Minimal, deterministic AGENTS.md for one group directory."""
+    rows = group_collection_rows(group_id, group, docs, include_stubs)
+    listing = "\n".join(f"- `{iid}` — {title}" for title, iid in rows)
+    return (
+        f"# AGENTS.md — {group['title']}\n\n"
+        f"{group['description']}\n\n"
+        f"This directory is one of ten topic groups in the 314maps thin "
+        f"catalog. It carries no data of its own: every `child` link below "
+        f"points at a metadata-only `collection.json` nested in this group, "
+        f"whose assets are absolute URLs into the catalog that actually "
+        f"hosts the bytes.\n\n"
+        f"## Collections in this group\n\n"
+        f"{listing}\n\n"
+        "Read a collection's own `AGENTS.md` (`rel: agents` on its "
+        "`collection.json`) for its schema, join keys, and runnable DuckDB "
+        "queries — this file does not repeat them.\n"
+    )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--catalog-root", type=Path, default=DEFAULT_CATALOG)
@@ -196,6 +260,14 @@ def main(argv=None):
         doc = build_group(group_id, group, docs,
                           include_stubs=args.include_stubs, updated=stamp)
         write_json(root / group_id / "catalog.json", doc)
+        group_dir = root / group_id
+        group_dir.mkdir(parents=True, exist_ok=True)
+        (group_dir / "README.md").write_text(
+            build_group_readme(group_id, group, docs, include_stubs=args.include_stubs)
+        )
+        (group_dir / "AGENTS.md").write_text(
+            build_group_agents(group_id, group, docs, include_stubs=args.include_stubs)
+        )
         total += doc["portolan:collection_count"]
         print(f"  {doc['portolan:collection_count']:3d}  {group_id}/catalog.json")
 

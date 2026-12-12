@@ -231,6 +231,18 @@
       "title": "Safety & Emergency"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
       "rel": "canonical",
       "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/collection.json",
       "type": "application/json",
@@ -246,18 +258,6 @@
       "href": "https://gis.stlouiscountymo.gov/datasets/467a7d2cbf1d4975b59816c0e7aa5e36_0",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/AGENTS.md",
-      "type": "text/markdown",
-      "title": "Agent/LLM usage guide"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/emergency-communications/fire-districts/README.md",
-      "type": "text/markdown",
-      "title": "Human-readable documentation"
     },
     {
       "rel": "pmtiles",

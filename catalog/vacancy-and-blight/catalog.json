@@ -26,6 +26,18 @@
       "title": "314maps — St. Louis Open Data"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
       "rel": "child",
       "href": "https://data.source.coop/tge-labs/314maps/vacancy-and-blight/lra-property/collection.json",
       "type": "application/json",
@@ -57,5 +69,5 @@
     }
   ],
   "portolan:collection_count": 5,
-  "updated": "2026-12-12T14:48:40Z"
+  "updated": "2026-12-12T15:02:57Z"
 }

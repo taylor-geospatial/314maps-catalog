@@ -168,6 +168,18 @@
       "title": "Civic & Boundaries"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
       "rel": "canonical",
       "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/collection.json",
       "type": "application/json",
@@ -183,18 +195,6 @@
       "href": "https://gis.stlouiscountymo.gov/datasets/0bd20b07a1af4891ac4edb91dde708ed_0",
       "type": "text/html",
       "title": "Original source"
-    },
-    {
-      "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/AGENTS.md",
-      "type": "text/markdown",
-      "title": "Agent/LLM usage guide"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-county-open-data-mirror/urban-planning/county-boundary/README.md",
-      "type": "text/markdown",
-      "title": "Human-readable documentation"
     },
     {
       "rel": "pmtiles",

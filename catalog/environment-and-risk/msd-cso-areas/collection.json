@@ -198,22 +198,22 @@
       "title": "Environment & Risk"
     },
     {
-      "rel": "canonical",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/collection.json",
-      "type": "application/json",
-      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
     },
     {
       "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/AGENTS.md",
+      "href": "./AGENTS.md",
       "type": "text/markdown",
       "title": "Agent/LLM usage guide"
     },
     {
-      "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/README.md",
-      "type": "text/markdown",
-      "title": "Human-readable documentation"
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/msd-cso-areas/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
     },
     {
       "rel": "pmtiles",

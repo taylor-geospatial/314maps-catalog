@@ -48,7 +48,8 @@ No `.parquet`, `.pmtiles`, `.tif`, or thumbnail ever lands here. If a dataset
 needs bytes, it belongs in the city catalog, the county catalog, or a new
 upstream catalog of its own — not in this product.
 `tests/test_index.py::test_catalog_holds_no_data_bytes` enforces this. The
-whole published tree is about 1.3 MB of JSON.
+whole published tree is about 2.6 MB: roughly 1.6 MB of JSON and 1.1 MB of
+mirrored/generated Markdown documentation.
 
 ## Layout
 
@@ -268,37 +269,46 @@ rebuild against an unchanged upstream writes identical bytes.
 A projection is **not** hand-editable. To change one, change the upstream
 catalog and rebuild — the `canonical` link says where that is.
 
-### The upstream README and AGENTS are not copied
+### The upstream README and AGENTS are mirrored, with a provenance note
 
-`describedby` and `agents` point at the upstream `README.md` / `AGENTS.md`
-rather than at local copies. One file per collection keeps re-syncing cheap
-(89 files, 1.3 MB) and keeps a single source of truth for the prose.
+`tools/build_collections.py` fetches the upstream `README.md` / `AGENTS.md`
+(via the upstream collection.json's own `describedby`/`agents` links) and
+writes them beside each projection, with every clearly-relative Markdown link
+or image (`./x`, `../x`, a bare relative filename) rewritten to an absolute
+upstream URL — an absolute link, an anchor, or anything inside a fenced code
+block is left untouched. A deterministic one-line provenance blockquote is
+inserted right after the title: `> Mirrored from the [<City of St. Louis|St.
+Louis County> catalog](<upstream collection.json URL>) — canonical source.`
+The projection's own `describedby`/`agents` links then point at the local
+copy, relatively (`./README.md`, `./AGENTS.md`) — the house style the
+national stubs already used. This was a 178-file, 89-collection mitigation of
+the trade-off this section used to describe (one `README.md` + `AGENTS.md`
+mirrored per projection, re-fetched and re-transformed on every rebuild — no
+files hand-maintained here, no DuckDB examples that could drift from the
+source).
 
-The cost is paid in validator findings, and it is the bulk of the diff in them.
 Measured with `portolan` 0.10.0 / `rashid` 0.5.2 on 2026-12-12
-(`rashid check catalog --schema --data-scope local --no-live`), the catalog
-goes from **56 errors / 0 warnings** to **432 errors / 89 warnings**:
+(`rashid check catalog --schema --data-scope local --no-live`), mirroring the
+docs took the catalog from **419 errors / 76 warnings / 3 info** (every
+`PTL-FIL-001`/`002`/`003` finding, one `PTL-SCH-001` per collection missing an
+`agents` link, plus the findings below) to **13 errors / 76 warnings / 3
+info**:
 
-| Finding | Severity | Δ | Why |
+| Finding | Severity | Before → after | Why it remains (or doesn't) |
 | --- | --- | --- | --- |
-| `PTL-FIL-001` directory is missing README.md / AGENTS.md | error | +178 | 2 per projection. The decision above. |
-| `PTL-FIL-002` / `PTL-FIL-003` `agents`/`describedby` href must be a relative path | error | +89 / +89 | 1 each per projection — the rule wants a file beside the collection, and these point upstream. |
-| `PTL-SCH-001` profile schema: `stac_extensions` lacks portolan v0.3.0 | error | +13 | The 13 county collections. The county mirror still declares **v0.2.0**; fix it there, not here. |
-| `PTL-CNF-002` declared schema URI differs from the root catalog's | warning | +13 | Same 13, same cause. |
-| `PTL-VIZ-001` no thumbnail asset | error | +7 | `building-permits`, `building-inspections`, `housing-conservation-inspections`, `vacant-buildings`, `transit-routes`, `transit-stops`, `demolition-permits` publish no thumbnail upstream. |
-| `PTL-DAT-020` `table:columns` entries carry no description | warning | +58 | Upstream's column docs. |
-| `PTL-AST-003` asset has no `file:size` / `file:checksum` | warning | +18 | The nine Overture `*-tiles` assets upstream. |
-| `PTL-EXT-002` extension not pinned by the registry | info | +1 | `stlouis-gazetteer` declares the STAC gazetteer extension, which the Portolan registry does not pin. Upstream's. |
+| `PTL-FIL-001` directory is missing README.md / AGENTS.md | error | 198 → 0 | **Fixed.** Mirrored per projection. |
+| `PTL-FIL-002` / `PTL-FIL-003` `agents`/`describedby` href must be a relative path | error | 99 / 99 → 0 / 0 | **Fixed.** Both now point at the local mirror. |
+| `PTL-SCH-001` profile schema: no entry has `rel: agents` | error | 10 → 0 | **Fixed**, as a side effect: the schema's `anyOf` is satisfied once every projection carries its own `agents` link. |
+| `PTL-VIZ-001` no thumbnail asset | error | 13 → 13 | **Upstream's**, unchanged. 7 projections (`building-permits`, `building-inspections`, `housing-conservation-inspections`, `vacant-buildings`, `transit-routes`, `transit-stops`, `demolition-permits`) plus the 6 national stubs publish no thumbnail upstream. |
+| `PTL-DAT-020` `table:columns` entries carry no description | warning | 58 → 58 | **Upstream's** column docs, unchanged. |
+| `PTL-AST-003` asset has no `file:size` / `file:checksum` | warning | 18 → 18 | **Upstream's.** The nine Overture `*-tiles` assets, unchanged. |
+| `PTL-VIZ-004` large vector asset with no visual derivative | info | 2 → 2 | **Upstream's**, unchanged; unrelated to the docs. |
+| `PTL-EXT-002` extension not pinned by the registry | info | 1 → 1 | **Upstream's.** `stlouis-gazetteer`'s STAC gazetteer extension, unchanged. |
 
-Every one of those is **inherited upstream metadata**, now visible because the
-metadata is mirrored here, or the direct consequence of not copying the prose.
-No new *rule class* comes from the transform itself.
-
-The mitigation, if those `PTL-FIL-*` errors ever need to go: generate a
-short `README.md` and `AGENTS.md` beside each projection and point
-`describedby`/`agents` at them relatively, the way the national stubs do. That
-is 178 more files to keep in sync and 89 `AGENTS.md` files whose DuckDB
-examples nobody has run, which is why it was not done here.
+`PTL-CNF-002` (13, the county's then-v0.2.0 schema declaration) is gone
+already, independent of this change — fixed upstream and re-synced in an
+earlier rebuild (see git history, "Refresh projections after county v0.3.0
+bump").
 
 ## National stubs — authored here, data hosted elsewhere
 

@@ -8,10 +8,13 @@ two local jurisdictions and from national federal mirrors. Browsable at
 ## Read this before querying anything
 
 **This catalog contains no data files.** There is nothing here to download. It
-holds a root `catalog.json`, ten group `catalog.json` files, one
-`collection.json` per collection, an `index.json` manifest, and these two
-Markdown files — about 1.4 MB of JSON. Every parquet file, every set of vector
-tiles, every style and every thumbnail lives somewhere else:
+holds a root `catalog.json`, ten group `catalog.json` files (each with its own
+`README.md`/`AGENTS.md`), one `collection.json` per collection (each with its
+own `README.md`/`AGENTS.md` too — mirrored from the upstream catalog for a
+city/county collection, hand-authored for a national stub), an `index.json`
+manifest, and these two top-level Markdown files — about 2.6 MB in total,
+roughly 1.6 MB of JSON and 1.1 MB of Markdown. Every parquet file, every set
+of vector tiles, every style and every thumbnail lives somewhere else:
 
 - **City**, 76 collections —
   [`https://data.source.coop/tge-labs/st-louis-open-data-mirror`](https://source.coop/tge-labs/st-louis-open-data-mirror)
@@ -28,9 +31,12 @@ base. The structural links — `root`, `parent`, and the root catalog's
 
 Each collection here also carries a `rel: canonical` link to the upstream
 `collection.json` it mirrors, plus `rel: describedby` and `rel: agents` links
-to that catalog's `README.md` and `AGENTS.md`. Those upstream documents have
-the field notes, quirks, join keys and runnable queries — read the one that
-owns your collection.
+to this collection's OWN `README.md`/`AGENTS.md` (`./README.md`,
+`./AGENTS.md`), mirrored from the upstream catalog at build time — same
+field notes, quirks, join keys and runnable queries, with a one-line
+provenance note at the top naming the upstream `collection.json` as
+canonical. A national stub's docs are hand-authored here instead, since a
+stub has no upstream record to mirror.
 
 ## The city/county split
 

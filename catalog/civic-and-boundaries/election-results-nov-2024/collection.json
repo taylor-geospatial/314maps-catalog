@@ -399,20 +399,22 @@
       "title": "Civic & Boundaries"
     },
     {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
       "rel": "canonical",
       "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/collection.json",
       "type": "application/json",
       "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
-    },
-    {
-      "rel": "describedby",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/README.md",
-      "type": "text/markdown"
-    },
-    {
-      "rel": "agents",
-      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/government/election-results-nov-2024/AGENTS.md",
-      "type": "text/markdown"
     },
     {
       "rel": "license",
