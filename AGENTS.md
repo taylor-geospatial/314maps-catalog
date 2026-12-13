@@ -455,7 +455,7 @@ python3 tools/build_index.py  --catalog-root /tmp/stubs --no-include-stubs
 - `catalog/README.md` and `catalog/AGENTS.md` are Source Cooperative hosting
   documentation: keep them neutral. No repository links, no personal or
   organization branding. Reference only `https://source.coop/tge-labs/314maps`,
-  `https://data.source.coop/tge-labs/314maps`, `https://314maps.com/`, and the
+  `https://data.source.coop/tge-labs/314maps`, `https://research.taylorgeospatial.org/314maps/`, and the
   upstream catalogs' own Source Cooperative pages.
 - Every factual claim in `catalog/**/*.md` must be derivable from the published
   catalogs or a cited source.

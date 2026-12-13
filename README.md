@@ -1,7 +1,7 @@
 # 314maps-catalog
 
 Generator for the **314maps thin root catalog** — the STAC catalog that the
-[314maps](https://314maps.com/) web app loads on startup.
+[314maps](https://research.taylorgeospatial.org/314maps/) web app loads on startup.
 
 Published to `https://data.source.coop/tge-labs/314maps`.
 

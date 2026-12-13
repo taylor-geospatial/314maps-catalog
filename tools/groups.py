@@ -70,7 +70,7 @@ def _find_local(repo_name: str):
 CATALOG_ID = "314maps"
 CATALOG_TITLE = "314maps — St. Louis Open Data"
 CATALOG_BASE = "https://data.source.coop/tge-labs/314maps"
-BROWSER_URL = "https://314maps.com/"
+BROWSER_URL = "https://research.taylorgeospatial.org/314maps/"
 PORTOLAN_EXTENSION = "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
 STAC_VERSION = "1.1.0"
 
@@ -87,7 +87,7 @@ CATALOG_DESCRIPTION = (
     "federal mirrors (Census ACS, CDC PLACES, FEMA flood and risk, USA "
     "Structures) covering the wider metro. Every collection is GeoParquet, "
     "PMTiles, or ZSTD Parquet with STAC metadata, queryable in place with "
-    "DuckDB. Browse it in the [314maps data browser](https://314maps.com/). "
+    "DuckDB. Browse it in the [314maps data browser](https://research.taylorgeospatial.org/314maps/). "
     "Not an official City of St. Louis or St. Louis County service."
 )
 
