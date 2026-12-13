@@ -6,7 +6,7 @@
   ],
   "id": "314maps",
   "title": "314maps — St. Louis Open Data",
-  "description": "Cloud-native geospatial and civic open data for the St. Louis region, organized into ten browsable topic groups. 314maps is a thin index: it carries no data of its own and links straight through to the catalogs that do — the [City of St. Louis open data mirror](https://source.coop/tge-labs/st-louis-open-data-mirror) (68 collections from the city's open data portal, ArcGIS services, and Overture Maps extracts), the [St. Louis County open data mirror](https://source.coop/tge-labs/st-louis-county-open-data-mirror) (13 collections from the county GIS Service Center), and national federal mirrors (Census ACS, CDC PLACES, FEMA flood and risk, USA Structures) covering the wider metro. Every collection is GeoParquet, PMTiles, or ZSTD Parquet with STAC metadata, queryable in place with DuckDB. Browse it in the [314maps data browser](https://314maps.com/). Not an official City of St. Louis or St. Louis County service.",
+  "description": "Cloud-native geospatial and civic open data for the St. Louis region, organized into ten browsable topic groups. 314maps is a thin index: it carries no data of its own and links straight through to the catalogs that do — the [City of St. Louis open data mirror](https://source.coop/tge-labs/st-louis-open-data-mirror) (68 collections from the city's open data portal, ArcGIS services, and Overture Maps extracts), the [St. Louis County open data mirror](https://source.coop/tge-labs/st-louis-county-open-data-mirror) (13 collections from the county GIS Service Center), and national federal mirrors (Census ACS, CDC PLACES, FEMA flood and risk, USA Structures) covering the wider metro. Every collection is GeoParquet, PMTiles, or ZSTD Parquet with STAC metadata, queryable in place with DuckDB. Browse it in the [314maps data browser](https://research.taylorgeospatial.org/314maps/). Not an official City of St. Louis or St. Louis County service.",
   "license": "other",
   "providers": [
     {
@@ -60,7 +60,7 @@
     },
     {
       "rel": "alternate",
-      "href": "https://314maps.com/",
+      "href": "https://research.taylorgeospatial.org/314maps/",
       "type": "text/html",
       "title": "Open in the 314maps data browser"
     },

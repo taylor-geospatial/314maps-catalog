@@ -7,7 +7,7 @@ collections and about 15.9 million features, organized into ten topic groups,
 drawn from the City of St. Louis, St. Louis County, and national federal
 mirrors covering the wider metro.
 
-Browse it in the [314maps data browser](https://314maps.com/), or query any
+Browse it in the [314maps data browser](https://research.taylorgeospatial.org/314maps/), or query any
 file directly with DuckDB — no download needed. Not an official City of
 St. Louis or St. Louis County service.
 
