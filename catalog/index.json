@@ -1,9 +1,9 @@
 {
   "id": "314maps",
   "title": "314maps — St. Louis Open Data",
-  "collection_count": 95,
-  "row_count": 15890567,
-  "updated": "2026-12-13T07:59:00Z",
+  "collection_count": 96,
+  "row_count": 15975751,
+  "updated": "2026-12-13T08:57:58Z",
   "subcatalogs": [
     {
       "id": "property-and-land",
@@ -1807,6 +1807,48 @@
       "updated": "2026-12-12T11:54:39Z",
       "source_catalog": "stub",
       "upstream_id": "people-and-equity/cdc-places-national"
+    },
+    {
+      "id": "census-tract-income",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/census-tract-income/collection.json",
+      "subcatalog": "people-and-equity",
+      "subcatalog_title": "People & Equity",
+      "title": "Median Household Income — Census Tracts (National)",
+      "lead": "American Community Survey 2020-2024 5-year estimates of median household income, per capita income, poverty, SNAP receipt, unemployment, the household income distribution, and income inequality for all 85,184 census.",
+      "description": "American Community Survey 2020-2024 5-year estimates of median household income, per capita income, poverty, SNAP receipt, unemployment, the household income distribution, and income inequality for all 85,184 census tracts in the United States, Puerto Rico and the island areas (US Census Bureau) — the overall median_hh_income for every household, not disaggregated by race. This is the overall-population counterpart to 314maps' own census-acs-national stub, which carries the same B19013 table but only its race-iterated breakouts (B19013B/D/H/I: Black, Asian, White-non-Hispanic, Hispanic householders), each NULL wherever too few sample households of that race live in the tract. Use this collection whenever the question is a tract's overall median household income — the figure a county-address briefing needs — and census-acs-national only when the question is specifically about income by race. It is also the nationwide counterpart to 314maps' own acs-tracts collection, which carries overlapping income and poverty measures clipped to the 104 census tracts of the City of St. Louis; use this collection for cross-boundary queries that reach past the city line, e.g. a St. Louis tract compared against its county, against Missouri, or against the national distribution. Geometry is the cartographic boundary tract polygon, lon/lat (EPSG:4326). 314maps holds no bytes of this data: the file is hosted by Source Cooperative's mirror at data.source.coop/portolan-mirrors/us-census-catalog, and read in place over HTTPS. Public domain, US Census Bureau.",
+      "keywords": [
+        "census",
+        "ACS",
+        "American Community Survey",
+        "demographics",
+        "income",
+        "median household income",
+        "poverty",
+        "SNAP",
+        "unemployment",
+        "income inequality",
+        "equity",
+        "census tracts",
+        "St. Louis"
+      ],
+      "producer": "U.S. Census Bureau",
+      "license": "CC0-1.0",
+      "spatial": true,
+      "format": "geoparquet",
+      "crs": "EPSG:4326",
+      "rows": 85184,
+      "bytes": 59663585,
+      "bbox": [
+        -179.146711,
+        17.88329,
+        -65.221081,
+        71.387815
+      ],
+      "data": "https://data.source.coop/portolan-mirrors/us-census-catalog/tracts/tract-income/tract-income.parquet",
+      "thumbnail": "https://data.source.coop/tge-labs/314maps/people-and-equity/census-tract-income/thumbnail.jpg",
+      "updated": "2026-12-13T08:54:02Z",
+      "source_catalog": "stub",
+      "upstream_id": "people-and-equity/census-tract-income"
     },
     {
       "id": "floodplain",

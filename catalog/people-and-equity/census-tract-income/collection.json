@@ -1,0 +1,413 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+  ],
+  "id": "people-and-equity/census-tract-income",
+  "title": "Median Household Income — Census Tracts (National)",
+  "description": "American Community Survey 2020-2024 5-year estimates of median household income, per capita income, poverty, SNAP receipt, unemployment, the household income distribution, and income inequality for all 85,184 census tracts in the United States, Puerto Rico and the island areas (US Census Bureau) — the overall `median_hh_income` for every household, not disaggregated by race. This is the overall-population counterpart to 314maps' own `census-acs-national` stub, which carries the same B19013 table but only its race-iterated breakouts (B19013B/D/H/I: Black, Asian, White-non-Hispanic, Hispanic householders), each NULL wherever too few sample households of that race live in the tract. Use this collection whenever the question is a tract's overall median household income — the figure a county-address briefing needs — and `census-acs-national` only when the question is specifically about income by race. It is also the nationwide counterpart to 314maps' own `acs-tracts` collection, which carries overlapping income and poverty measures clipped to the 104 census tracts of the City of St. Louis; use this collection for cross-boundary queries that reach past the city line, e.g. a St. Louis tract compared against its county, against Missouri, or against the national distribution. Geometry is the cartographic boundary tract polygon, lon/lat (EPSG:4326). 314maps holds no bytes of this data: the file is hosted by Source Cooperative's mirror at data.source.coop/portolan-mirrors/us-census-catalog, and read in place over HTTPS. Public domain, US Census Bureau.",
+  "keywords": [
+    "census",
+    "ACS",
+    "American Community Survey",
+    "demographics",
+    "income",
+    "median household income",
+    "poverty",
+    "SNAP",
+    "unemployment",
+    "income inequality",
+    "equity",
+    "census tracts",
+    "St. Louis"
+  ],
+  "license": "CC0-1.0",
+  "updated": "2026-12-13T08:54:02Z",
+  "providers": [
+    {
+      "name": "U.S. Census Bureau",
+      "description": "Produces the American Community Survey, the Decennial Census, and the TIGER/cartographic boundary geographies this catalog is built from.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.census.gov/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converted the published summary files and boundary files to cloud-native formats and maintains this mirror. Not an official Census Bureau product.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/us-census-catalog"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.146711,
+          17.88329,
+          -65.221081,
+          71.387815
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2020-01-01T00:00:00Z",
+          "2024-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "table:row_count": 85184,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "geoid",
+      "type": "string",
+      "description": "11-character census tract GEOID — state (2) + county (3) + tract (6), e.g. `29510102200`. Joins the block-group collections on `substr(geoid, 1, 11)` and the block collection on `substr(geoid, 1, 11)`. Matches `GEOID` in the 2024 cartographic boundary tract file; the ACS `1400000US` prefix is stripped."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Human-readable name from the cartographic boundary tract file: `NAMELSAD`, `NAMELSADCO`, `STATE_NAME` — \"Census Tract 34.06, San Joaquin County, California\"."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "description": "Two-letter USPS state or territory code (`MO`, `PR`, `GU`). Carried on every collection from the `STATEFP → USPS` lookup embedded in `tools/specs.py` rather than read off the boundary files, because the 2024 cartographic boundary block-group file has no `STUSPS` column while the tract, county and state files do."
+    },
+    {
+      "name": "population",
+      "type": "int64",
+      "description": "Total population. Universe: total population. The single line of [B01003](https://data.census.gov/table/ACSDT5Y2024.B01003) (Total Population), published as an integer. Carried on every ACS collection so a rate can be weighted or sanity-checked without a second download. NULL on 0.16% of tracts: 126 island-area tracts plus 14 in Suffolk County, NY."
+    },
+    {
+      "name": "population_moe",
+      "type": "double",
+      "description": "Margin of error for `population` at the 90% confidence level, the level the Census Bureau publishes. Component margins add in quadrature — `sqrt(Σ moe²)` — which is the Census Bureau's formula for the margin of a sum. NULL when every component is a jam value."
+    },
+    {
+      "name": "aland_sqkm",
+      "type": "double",
+      "description": "Land area in square kilometres, rounded to 3 decimals. `ALAND / 1e6` from the cartographic boundary file. Land only: water area is excluded, which is what makes it the right denominator for population density."
+    },
+    {
+      "name": "pop_density",
+      "type": "double",
+      "description": "People per square kilometre of land area, rounded to 1 decimal: `population / aland_sqkm`. NULL where `ALAND` is 0 or `population` is NULL."
+    },
+    {
+      "name": "median_hh_income",
+      "type": "double",
+      "description": "Median household income in the past 12 months, in 2024 inflation-adjusted dollars. Universe: households. Line 1 of [B19013](https://data.census.gov/table/ACSDT5Y2024.B19013), published as the Census Bureau publishes it. A median cannot be aggregated: there is no way to combine the medians of two block groups into the median of their union. NULL on 1.59% of tracts (7.69% of block groups, for comparison)."
+    },
+    {
+      "name": "median_hh_income_moe",
+      "type": "double",
+      "description": "Margin of error for `median_hh_income` at the 90% confidence level, the level the Census Bureau publishes. Published as the Census Bureau publishes it for this line. A median's margin cannot be recomputed from a distribution, so it is passed through untouched."
+    },
+    {
+      "name": "median_hh_income_cv",
+      "type": "double",
+      "description": "Coefficient of variation for `median_hh_income`: `moe / 1.645 / estimate`, rounded to 3 decimals — the standard error as a fraction of the estimate, with 1.645 converting the published 90% margin back to a standard error. A rule of thumb: under 0.12 reliable, 0.12–0.40 use with caution, over 0.40 unreliable. NULL when the estimate is NULL or 0, or the margin of error is NULL. Published on the headline statistics so a map can grey out the geographies whose value is swamped by its own error instead of drawing them as if certain."
+    },
+    {
+      "name": "per_capita_income",
+      "type": "double",
+      "description": "Per capita income in the past 12 months, in 2024 inflation-adjusted dollars — aggregate income divided by total population, so children and people with no income are in the denominator. Universe: total population. Line 1 of [B19301](https://data.census.gov/table/ACSDT5Y2024.B19301)."
+    },
+    {
+      "name": "per_capita_income_moe",
+      "type": "double",
+      "description": "Margin of error for `per_capita_income` at the 90% confidence level, the level the Census Bureau publishes. Published as the Census Bureau publishes it for this line. A median's margin cannot be recomputed from a distribution, so it is passed through untouched."
+    },
+    {
+      "name": "pct_below_poverty",
+      "type": "double",
+      "description": "Percent of the population below the federal poverty level — an income-to-poverty ratio under 1.00. Universe: population for whom poverty status is determined, which excludes institutionalized people, people in military group quarters and in college dormitories, and unrelated individuals under 15. Lines 2 (\"Under .50\") + 3 (\".50 to .99\") of [C17002](https://data.census.gov/table/ACSDT5Y2024.C17002) over line 1."
+    },
+    {
+      "name": "pct_below_poverty_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_below_poverty` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_below_poverty_cv",
+      "type": "double",
+      "description": "Coefficient of variation for `pct_below_poverty`: `moe / 1.645 / estimate`, rounded to 3 decimals — the standard error as a fraction of the estimate, with 1.645 converting the published 90% margin back to a standard error. A rule of thumb: under 0.12 reliable, 0.12–0.40 use with caution, over 0.40 unreliable. NULL when the estimate is NULL or 0, or the margin of error is NULL. Published on the headline statistics so a map can grey out the geographies whose value is swamped by its own error instead of drawing them as if certain."
+    },
+    {
+      "name": "pct_below_2x_poverty",
+      "type": "double",
+      "description": "Percent of the population with an income-to-poverty ratio under 2.00 — a common proxy for low income rather than deep poverty. Universe: population for whom poverty status is determined. Lines 2–7 of [C17002](https://data.census.gov/table/ACSDT5Y2024.C17002) over line 1 (equivalently, everyone not in line 8, \"2.00 and over\")."
+    },
+    {
+      "name": "pct_below_2x_poverty_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_below_2x_poverty` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_snap",
+      "type": "double",
+      "description": "Percent of households that received Food Stamps/SNAP benefits at any time in the past 12 months. Universe: households. Line 2 of [B22010](https://data.census.gov/table/ACSDT5Y2024.B22010) over line 1. Receipt by the household, not by individuals, and not a measure of current enrollment."
+    },
+    {
+      "name": "pct_snap_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_snap` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_unemployed",
+      "type": "double",
+      "description": "Unemployment rate: unemployed people as a percent of the civilian labor force. Universe for the table is the population 16 years and over, but the denominator here is line 3, \"Civilian labor force\" — the labor force, not the whole population 16+, because that is what an unemployment rate divides by. Line 5 (\"Unemployed\") over line 3 of [B23025](https://data.census.gov/table/ACSDT5Y2024.B23025). Members of the Armed Forces and people not in the labor force are excluded from both parts."
+    },
+    {
+      "name": "pct_unemployed_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_unemployed` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_income_under_25k",
+      "type": "double",
+      "description": "Percent of households with income under $25,000 in the past 12 months. Universe: households. Lines 2–5 (\"Less than $10,000\" through \"$20,000 to $24,999\") of [B19001](https://data.census.gov/table/ACSDT5Y2024.B19001) (Household Income in the Past 12 Months) over line 1 — the first of 7 shares this catalog collapses B19001's 16 published brackets into."
+    },
+    {
+      "name": "pct_income_under_25k_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_income_under_25k` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_income_25_50k",
+      "type": "double",
+      "description": "Percent of households with income $25,000 to $49,999. Universe: households. Lines 6–10 of [B19001](https://data.census.gov/table/ACSDT5Y2024.B19001) over line 1."
+    },
+    {
+      "name": "pct_income_25_50k_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_income_25_50k` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_income_50_75k",
+      "type": "double",
+      "description": "Percent of households with income $50,000 to $74,999. Universe: households. Lines 11–12 of [B19001](https://data.census.gov/table/ACSDT5Y2024.B19001) over line 1 — the table's own brackets are $50,000–59,999 and $60,000–74,999, combined here to a $25,000-wide band like its neighbors."
+    },
+    {
+      "name": "pct_income_50_75k_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_income_50_75k` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_income_75_100k",
+      "type": "double",
+      "description": "Percent of households with income $75,000 to $99,999. Universe: households. Line 13 of [B19001](https://data.census.gov/table/ACSDT5Y2024.B19001) over line 1 — the one share in this collapse that is already a single published bracket."
+    },
+    {
+      "name": "pct_income_75_100k_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_income_75_100k` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_income_100_150k",
+      "type": "double",
+      "description": "Percent of households with income $100,000 to $149,999. Universe: households. Lines 14–15 of [B19001](https://data.census.gov/table/ACSDT5Y2024.B19001) over line 1."
+    },
+    {
+      "name": "pct_income_100_150k_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_income_100_150k` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_income_150_200k",
+      "type": "double",
+      "description": "Percent of households with income $150,000 to $199,999. Universe: households. Line 16 of [B19001](https://data.census.gov/table/ACSDT5Y2024.B19001) over line 1."
+    },
+    {
+      "name": "pct_income_150_200k_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_income_150_200k` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_income_200k_plus",
+      "type": "double",
+      "description": "Percent of households with income $200,000 or more. Universe: households. Line 17 of [B19001](https://data.census.gov/table/ACSDT5Y2024.B19001) over line 1 — the table's open-ended top bracket, published as-is."
+    },
+    {
+      "name": "pct_income_200k_plus_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_income_200k_plus` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "median_earnings",
+      "type": "double",
+      "description": "Median earnings in the past 12 months, in 2024 inflation-adjusted dollars — wages, salary, and self-employment income, for people who have earnings. Universe: population 16 years and over with earnings in the past 12 months — a narrower universe than `median_hh_income`'s (households) or `per_capita_income`'s (total population): someone with no earnings, retired or unemployed, is outside it, so this is not comparable to either. Line 1 of [B20002](https://data.census.gov/table/ACSDT5Y2024.B20002) (Median Earnings in the Past 12 Months by Sex for the Population 16 Years and Over With Earnings), the combined-sex total; the male and female medians the table also publishes are not carried here."
+    },
+    {
+      "name": "median_earnings_moe",
+      "type": "double",
+      "description": "Margin of error for `median_earnings` at the 90% confidence level, the level the Census Bureau publishes. Published as the Census Bureau publishes it for this line. A median's margin cannot be recomputed from a distribution, so it is passed through untouched."
+    },
+    {
+      "name": "median_earnings_cv",
+      "type": "double",
+      "description": "Coefficient of variation for `median_earnings`: `moe / 1.645 / estimate`, rounded to 3 decimals — the standard error as a fraction of the estimate, with 1.645 converting the published 90% margin back to a standard error. A rule of thumb: under 0.12 reliable, 0.12–0.40 use with caution, over 0.40 unreliable. NULL when the estimate is NULL or 0, or the margin of error is NULL. Published on the headline statistics so a map can grey out the geographies whose value is swamped by its own error instead of drawing them as if certain."
+    },
+    {
+      "name": "gini_index",
+      "type": "double",
+      "description": "Gini index of income inequality among households, from 0 (perfect equality) to 1 (perfect inequality) — the Census Bureau's own summary statistic, not computed here from the income distribution. Universe: households. The single line of [B19083](https://data.census.gov/table/ACSDT5Y2024.B19083) (Gini Index of Income Inequality), published as the Census Bureau publishes it, to 4 decimal places. **Not published for block groups** — B19083 carries no block-group rows in this release (measured against the cached `.dat` file), which is why there is no `gini_index` column in `bg-income`; see that collection's known issues."
+    },
+    {
+      "name": "gini_index_moe",
+      "type": "double",
+      "description": "Margin of error for `gini_index` at the 90% confidence level, the level the Census Bureau publishes. Published as the Census Bureau publishes it for this line. A median's margin cannot be recomputed from a distribution, so it is passed through untouched."
+    },
+    {
+      "name": "pct_below_poverty_under_18",
+      "type": "double",
+      "description": "Child poverty rate: percent of the population under 18 below the federal poverty level. Universe: population under 18 for whom poverty status is determined — narrower than `pct_below_poverty`'s all-ages universe, so the two percentages are not directly comparable. [B17001](https://data.census.gov/table/ACSDT5Y2024.B17001) (Poverty Status in the Past 12 Months by Sex by Age) bins ages non-standardly; the six under-18 age labels (\"Under 5 years\" through \"16 and 17 years\") each appear once under the below-poverty branch and once under the at-or-above branch, for each sex. The numerator sums the 12 below-poverty lines for those labels (lines 4–9 male, 18–23 female); the denominator adds the matching 12 at-or-above lines (33–38 male, 47–52 female) to get the full under-18 population for whom poverty status is determined. **Not published for block groups** — B17001 carries no block-group rows in this release (measured); see `bg-income`'s known issues."
+    },
+    {
+      "name": "pct_below_poverty_under_18_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_below_poverty_under_18` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "pct_below_poverty_65_plus",
+      "type": "double",
+      "description": "Senior poverty rate: percent of the population 65 and over below the federal poverty level. Universe: population 65 and over for whom poverty status is determined. The two 65-and-over age labels of [B17001](https://data.census.gov/table/ACSDT5Y2024.B17001) (\"65 to 74 years\", \"75 years and over\") each appear once under the below-poverty branch and once under the at-or-above branch, for each sex. The numerator sums the 4 below-poverty lines for those labels (15, 16, 29, 30); the denominator adds the matching at-or-above lines (44, 45, 58, 59) to get the full 65-and-over population for whom poverty status is determined. **Not published for block groups** — B17001 carries no block-group rows in this release (measured); see `bg-income`'s known issues."
+    },
+    {
+      "name": "pct_below_poverty_65_plus_moe",
+      "type": "double",
+      "description": "Margin of error for `pct_below_poverty_65_plus` at the 90% confidence level, the level the Census Bureau publishes. Propagated with the Census Bureau's proportion formula, `sqrt(moe_num² − p²·moe_den²) / den`, falling back to the ratio formula (`+` instead of `−`) when the radicand goes negative because the numerator is not a true subset of the denominator. Multiplied by 100 to match the percentage, rounded to 2 decimals, and NULL rather than guessed when an input margin is NULL or the denominator is 0."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Boundary polygon (Polygon or MultiPolygon), WKB-encoded, in EPSG:4326 / OGC:CRS84 — the GeoParquet default CRS, written as an omitted `crs` key. From the Census Bureau's 2024 cartographic boundary census tract file (GENZ2024, 1:500,000), which clips to the shoreline — TIGER/Line would extend the census tract into open water. Generalized for mapping and point-in-polygon work, not for legal-boundary or precise-area work."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "GeoParquet 1.1 covering struct (`xmin`, `ymin`, `xmax`, `ymax`) for the row's geometry, with row-group statistics, so a spatial filter can skip most of the file over the network. Written by geoparquet-io, not by the Census Bureau."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://data.source.coop/portolan-mirrors/us-census-catalog/tracts/tract-income/tract-income.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Income & Poverty — Census Tracts (GeoParquet, national)",
+      "description": "GeoParquet with the collection's features and attributes. Every column carries a description in this collection's table:columns.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 59663585,
+      "file:checksum": "122032dc287ba559aa930608ebb0845bc721fec7d3f7c3d6895e8d2d3fba89e59cb4",
+      "checked": "2026-12-13T08:54:02Z"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/census-tract-income/thumbnail.jpg",
+      "type": "image/jpeg",
+      "title": "Median Household Income — Census Tracts (National) — St. Louis region thumbnail",
+      "description": "Median household income by census tract for the St. Louis region, rendered from this national dataset.",
+      "file:size": 74859,
+      "file:checksum": "1220a2b71121bda716b128d623012f72fc53bc4173b04d5a8150ca2412af01826e7c",
+      "roles": [
+        "thumbnail"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/census-tract-income/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "People & Equity"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.census.gov/about/policies/open-gov/open-data.html",
+      "type": "text/html",
+      "title": "U.S. Census Bureau open data policy — U.S. Government work, public domain"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/portolan-mirrors/us-census-catalog/tracts/tract-income/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection: Income & Poverty — Census Tracts"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.census.gov/",
+      "type": "text/html",
+      "title": "data.census.gov — the authoritative source for this data"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.census.gov/programs-surveys/acs.html",
+      "type": "text/html",
+      "title": "American Community Survey program documentation"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/us-census-catalog/catalog.json",
+      "type": "application/json",
+      "title": "Upstream catalog: US Census Demographics — Cloud-Native Mirror"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/portolan-mirrors/us-census-catalog/tracts/tract-income/README.md",
+      "type": "text/markdown",
+      "title": "Upstream collection README"
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/census/catalog/tiger-2026-substategeo/tract/collection.json",
+      "type": "application/json",
+      "title": "us-census-tiger — census tract TIGER/Line geometry (join GEOID to geoid)"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/census-acs-national/collection.json",
+      "type": "application/json",
+      "title": "314maps' own census-acs-national stub — the race-disaggregated median household income (B19013B/D/H/I) for the same national tract geography"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/demographics/acs-tracts/collection.json",
+      "type": "application/json",
+      "title": "314maps' own acs-tracts collection, overlapping income and poverty measures clipped to the 104 City of St. Louis tracts"
+    }
+  ]
+}

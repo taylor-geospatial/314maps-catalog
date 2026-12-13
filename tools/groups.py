@@ -145,6 +145,8 @@ NATIONAL_STUBS = [
      "title": "American Community Survey (National)", "authored": True},
     {"source": "stub", "group": "people-and-equity", "id": "cdc-places-national",
      "title": "CDC PLACES (National)", "authored": True},
+    {"source": "stub", "group": "people-and-equity", "id": "census-tract-income",
+     "title": "Median Household Income — Census Tracts (National)", "authored": True},
     {"source": "stub", "group": "environment-and-risk", "id": "fema-nfhl-mo",
      "title": "FEMA National Flood Hazard Layer (Missouri)", "authored": True},
     {"source": "stub", "group": "environment-and-risk", "id": "fema-nri",
@@ -301,6 +303,7 @@ GROUP_MAP = {
             # Only emitted with --include-stubs; off by default.
             {"source": "stub", "upstream_group": "people-and-equity", "id": "census-acs-national"},
             {"source": "stub", "upstream_group": "people-and-equity", "id": "cdc-places-national"},
+            {"source": "stub", "upstream_group": "people-and-equity", "id": "census-tract-income"},
         ],
     },
     "environment-and-risk": {

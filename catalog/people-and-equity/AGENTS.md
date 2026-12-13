@@ -15,5 +15,6 @@ This directory is one of ten topic groups in the 314maps thin catalog. It carrie
 - `animal-bites` — Animal Bites
 - `census-acs-national` — American Community Survey (National)
 - `cdc-places-national` — CDC PLACES (National)
+- `census-tract-income` — Median Household Income — Census Tracts (National)
 
 Read a collection's own `AGENTS.md` (`rel: agents` on its `collection.json`) for its schema, join keys, and runnable DuckDB queries — this file does not repeat them. See the catalog root's [AGENTS.md](../AGENTS.md) for how to query this catalog with an agent, including the reading-portolan skill.

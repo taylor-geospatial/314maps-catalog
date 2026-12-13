@@ -90,8 +90,14 @@
       "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/cdc-places-national/collection.json",
       "type": "application/json",
       "title": "CDC PLACES (National)"
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/people-and-equity/census-tract-income/collection.json",
+      "type": "application/json",
+      "title": "Median Household Income — Census Tracts (National)"
     }
   ],
-  "portolan:collection_count": 9,
-  "updated": "2026-12-13T07:59:00Z"
+  "portolan:collection_count": 10,
+  "updated": "2026-12-13T08:57:58Z"
 }

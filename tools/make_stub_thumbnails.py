@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders St. Louis-region thumbnails for the 6 national stub collections.
+"""Renders St. Louis-region thumbnails for the 7 national stub collections.
 
 314maps is a thin catalog: no data bytes, including images, ever land under
 `catalog/` (see AGENTS.md, "The one rule that matters", and
@@ -11,7 +11,7 @@ this script never writes into `catalog/`. It renders into `--out-dir`
 can `aws s3 cp` each file straight to `s3://tge-labs/314maps/<group>/<id>/
 thumbnail.jpg` without ever touching the git-tracked tree.
 
-Every one of the 6 stubs describes a *national* dataset, so a naive render
+Every one of the 7 stubs describes a *national* dataset, so a naive render
 of its `data` asset shows the whole country — misleading on a St. Louis
 card. Every function below instead renders the ST. LOUIS REGION view:
 either the dataset's own St. Louis rows (fema-nfhl-mo, usa-structures-mo),
@@ -21,7 +21,7 @@ reusing the exact DuckDB access patterns documented in each stub's own
 AGENTS.md. A faint rendering of the St. Louis County and City of St. Louis
 boundaries (from the county/city open-data mirrors this product already
 links to) is drawn on top of every map for context and a consistent style
-family across all 6.
+family across all 7.
 
 Deterministic: each render queries the same remote files with the same
 filters every time; the only thing that can change the output bytes is an
@@ -30,7 +30,7 @@ for its own numbers).
 
 Usage
 -----
-    python3 tools/make_stub_thumbnails.py                  # render all 6
+    python3 tools/make_stub_thumbnails.py                  # render all 7
     python3 tools/make_stub_thumbnails.py fema-nfhl-mo      # render one
     python3 tools/make_stub_thumbnails.py --out-dir /tmp/x  # custom output
 
@@ -369,6 +369,41 @@ def render_cdc_places_national(con, out_path):
     return len(gdf)
 
 
+def render_census_tract_income(con, out_path):
+    """Tract choropleth of median household income, for the region's tracts.
+
+    `tract-income` carries its own `geometry` column, but this joins
+    `median_hh_income` to geometry from `census-acs-national`'s own data
+    asset (`tract-wellbeing`) instead, by `geoid` -- the same join pattern
+    `render_cdc_places_national` uses, kept consistent across this group's
+    renderers rather than adding a second, income-specific geometry read.
+    """
+    like_clause = " OR ".join(f"i.geoid LIKE '{c}%'" for c in TRACT_COUNTY_PREFIXES)
+    df = con.execute(
+        f"""
+        SELECT i.geoid, i.median_hh_income, ST_AsWKB(a.geometry) AS wkb
+        FROM read_parquet(
+          'https://data.source.coop/portolan-mirrors/us-census-catalog/'
+          'tracts/tract-income/tract-income.parquet'
+        ) i
+        JOIN read_parquet(
+          'https://data.source.coop/portolan-mirrors/us-census-catalog/'
+          'tracts/tract-wellbeing/tract-wellbeing.parquet'
+        ) a ON i.geoid = a.geoid
+        WHERE {like_clause}
+        """
+    ).df()
+    gdf = gdf_from_wkb(df)
+
+    fig, ax = new_axes()
+    gdf.plot(
+        ax=ax, column="median_hh_income", cmap="viridis", edgecolor="none", zorder=2,
+    )
+    draw_region_context(ax, con)
+    save_jpeg(fig, out_path)
+    return len(gdf)
+
+
 RENDERERS = {
     "environment-and-risk/fema-nfhl-mo": render_fema_nfhl_mo,
     "environment-and-risk/usa-structures-mo": render_usa_structures_mo,
@@ -376,6 +411,7 @@ RENDERERS = {
     "environment-and-risk/fema-disaster-declarations": render_fema_disaster_declarations,
     "people-and-equity/census-acs-national": render_census_acs_national,
     "people-and-equity/cdc-places-national": render_cdc_places_national,
+    "people-and-equity/census-tract-income": render_census_tract_income,
 }
 
 
@@ -383,7 +419,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "stubs", nargs="*",
-        help="stub ids to render (e.g. fema-nfhl-mo); default: all 6",
+        help="stub ids to render (e.g. fema-nfhl-mo); default: all 7",
     )
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     args = parser.parse_args(argv)
