@@ -15,4 +15,4 @@ This directory is one of ten topic groups in the 314maps thin catalog. It carrie
 - `patrol-areas` — County Police Patrol Areas
 - `police-departments` — Police Departments
 
-Read a collection's own `AGENTS.md` (`rel: agents` on its `collection.json`) for its schema, join keys, and runnable DuckDB queries — this file does not repeat them.
+Read a collection's own `AGENTS.md` (`rel: agents` on its `collection.json`) for its schema, join keys, and runnable DuckDB queries — this file does not repeat them. See the catalog root's [AGENTS.md](../AGENTS.md) for how to query this catalog with an agent, including the reading-portolan skill.

@@ -5,6 +5,34 @@ St. Louis region — about 15.9 million features in ten topic groups, drawn from
 two local jurisdictions and from national federal mirrors. Browsable at
 [314maps](https://314maps.com/).
 
+## Querying this data with an agent
+
+1. **Read this catalog's AGENTS.md tree.** Start here, then follow the
+   `rel: agents` link on the group or collection you need — every group and
+   every collection has its own AGENTS.md with tested DuckDB queries, join
+   keys, and data quirks, mirrored from the catalog that holds the bytes
+   (see [Read this before querying anything](#read-this-before-querying-anything)
+   below).
+2. **Load the reading-portolan skill** — the definitive guide for querying
+   any Portolan catalog (STAC metadata, DuckDB over GeoParquet/Parquet, COGs,
+   PMTiles maps, cross-collection joins). Claude Code:
+   `/plugin marketplace add portolan-sdi/portolan-skills` then
+   `/plugin install portolan@portolan-skills`. No plugin support? Read it raw:
+   https://raw.githubusercontent.com/portolan-sdi/portolan-skills/main/skills/reading-portolan/SKILL.md
+3. **Geocode a place name** with `property-and-land/stlouis-gazetteer`, per
+   the [stac-gazetteer](https://github.com/cholmes/stac-gazetteer) extension
+   it declares.
+4. **Spec and registry.** The
+   [Portolan specification](https://github.com/portolan-sdi/portolan-spec) is
+   ground truth for the metadata; [registry.portolan-sdi.org](https://registry.portolan-sdi.org)
+   lists every registered Portolan catalog, including the city and county
+   catalogs this one links to.
+5. Most geometry here is WGS84 lon/lat (EPSG:4326); for distance math,
+   transform to EPSG:26915 (UTM 15N, meters) first, the same convention the
+   upstream city and county catalogs use.
+6. Browsing or an LLM-ready single-file summary: [314maps](https://314maps.com/)
+   and its [llms.txt](https://research.taylorgeospatial.org/314maps/llms.txt).
+
 ## Read this before querying anything
 
 **This catalog contains no data files.** There is nothing here to download. It

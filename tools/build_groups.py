@@ -224,7 +224,9 @@ def build_group_agents(group_id, group, docs, include_stubs=True):
         f"{listing}\n\n"
         "Read a collection's own `AGENTS.md` (`rel: agents` on its "
         "`collection.json`) for its schema, join keys, and runnable DuckDB "
-        "queries — this file does not repeat them.\n"
+        "queries — this file does not repeat them. See the catalog root's "
+        "[AGENTS.md](../AGENTS.md) for how to query this catalog with an "
+        "agent, including the reading-portolan skill.\n"
     )
 
 

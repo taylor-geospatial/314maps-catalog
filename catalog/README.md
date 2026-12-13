@@ -11,7 +11,9 @@ Browse it in the [314maps data browser](https://314maps.com/), or query any
 file directly with DuckDB — no download needed. Not an official City of
 St. Louis or St. Louis County service.
 
-*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md).*
+*Working with this data from code or an LLM agent? Read [AGENTS.md](AGENTS.md) —
+it routes to the reading-portolan skill, the per-collection AGENTS.md pattern,
+and the Portolan spec and registry.*
 
 ## This catalog holds no data
 
