@@ -1,9 +1,9 @@
 {
   "id": "314maps",
   "title": "314maps — St. Louis Open Data",
-  "collection_count": 99,
+  "collection_count": 100,
   "row_count": 16033964,
-  "updated": "2026-12-13T22:02:56Z",
+  "updated": "2026-12-13T22:10:57Z",
   "subcatalogs": [
     {
       "id": "property-and-land",
@@ -2002,6 +2002,44 @@
       "updated": "2026-12-12T13:47:30+00:00",
       "source_catalog": "city",
       "upstream_id": "environment/msd-cso-areas"
+    },
+    {
+      "id": "canopy-height-2020",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/canopy-height-2020/collection.json",
+      "subcatalog": "environment-and-risk",
+      "subcatalog_title": "Environment & Risk",
+      "title": "Tree Canopy Height 2020 (1 m)",
+      "lead": "Canopy height over the City of St.",
+      "description": "Canopy height over the City of St. Louis at about 0.9329 m on the ground, from the Meta / World Resources Institute global Canopy Height Model v2 (CHMv2, the dinov3_global_chm_v2_ml3 release). One Byte band: the height of the top of the vegetation canopy above ground, in whole metres, from 0 to 45 m here. Two of the model's zoom-10 quadkey tiles cover the whole city; this is those two mosaicked and clipped to where the catalog's region box and those tiles overlap, as one cloud-optimized GeoTIFF. Nodata is 255, converted from the source tiles' own validity mask. The imagery behind it was acquired between 2019-04-10 and 2020-03-30, which makes this the catalog's pre-tornado canopy baseline: it predates the May 2025 tornado, so differencing a later vintage against it measures tree loss. Not city data and not a tree inventory — environment/city-trees is the Forestry Division's record of individual planting sites, while this is a model's measurement of canopy height everywhere, including private land, parks and the vegetation no inventory lists.",
+      "keywords": [
+        "canopy height",
+        "tree canopy",
+        "urban forest",
+        "remote sensing",
+        "CHMv2",
+        "Meta",
+        "World Resources Institute",
+        "raster",
+        "COG"
+      ],
+      "producer": "Meta",
+      "license": "CC-BY-4.0",
+      "spatial": true,
+      "format": "cog",
+      "crs": "EPSG:3857",
+      "rows": null,
+      "bytes": 232442037,
+      "bbox": [
+        -90.351562,
+        38.349995,
+        -90.0,
+        38.822591
+      ],
+      "data": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/canopy-height-2020/canopy-height-2020.tif",
+      "thumbnail": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/canopy-height-2020/thumbnail.png",
+      "updated": "2026-12-13T21:59:18Z",
+      "source_catalog": "city",
+      "upstream_id": "environment/canopy-height-2020"
     },
     {
       "id": "city-trees",

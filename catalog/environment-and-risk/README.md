@@ -2,13 +2,14 @@
 
 Floodplains, flood control structures and MSD combined sewer overflow areas, the citywide street tree and Forest Park tree inventories, the Overture land, land cover, land use, and water extracts, and FEMA flood hazard areas for St. Louis County.
 
-Part of the [314maps](https://data.source.coop/tge-labs/314maps) thin catalog — see the [root README](https://data.source.coop/tge-labs/314maps/README.md) for what that means. This group links 14 collections, each nested under this directory:
+Part of the [314maps](https://data.source.coop/tge-labs/314maps) thin catalog — see the [root README](https://data.source.coop/tge-labs/314maps/README.md) for what that means. This group links 15 collections, each nested under this directory:
 
 | Collection | Index id |
 | --- | --- |
 | [Floodplain](./floodplain/collection.json) | `floodplain` |
 | [Flood Controls](./flood-controls/collection.json) | `flood-controls` |
 | [MSD Combined Sewer Overflow Areas](./msd-cso-areas/collection.json) | `msd-cso-areas` |
+| [Tree Canopy Height 2020 (1 m)](./canopy-height-2020/collection.json) | `canopy-height-2020` |
 | [City Trees (Planting Sites)](./city-trees/collection.json) | `city-trees` |
 | [Forest Park Trees](./forest-park-trees/collection.json) | `forest-park-trees` |
 | [Overture Land](./overture-land/collection.json) | `overture-land` |

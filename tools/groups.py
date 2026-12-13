@@ -321,6 +321,7 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "environment", "id": "flood-controls"},
             # DATASET_SUBCATALOGS in the app's drafts assigns this group.
             {"source": "city", "upstream_group": "environment", "id": "msd-cso-areas"},
+            {"source": "city", "upstream_group": "environment", "id": "canopy-height-2020"},
             {"source": "city", "upstream_group": "environment", "id": "city-trees"},
             {"source": "city", "upstream_group": "environment", "id": "forest-park-trees"},
             {"source": "city", "upstream_group": "environment", "id": "overture-land"},

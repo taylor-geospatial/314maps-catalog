@@ -1,0 +1,251 @@
+{
+  "type": "Collection",
+  "id": "environment-and-risk/canopy-height-2020",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/render/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json"
+  ],
+  "title": "Tree Canopy Height 2020 (1 m)",
+  "description": "Canopy height over the City of St. Louis at about 0.9329 m on the ground, from the Meta / World Resources Institute global Canopy Height Model v2 (CHMv2, the `dinov3_global_chm_v2_ml3` release). One Byte band: the height of the top of the vegetation canopy above ground, in whole metres, from 0 to 45 m here. Two of the model's zoom-10 quadkey tiles cover the whole city; this is those two mosaicked and clipped to where the catalog's region box and those tiles overlap, as one cloud-optimized GeoTIFF. Nodata is 255, converted from the source tiles' own validity mask. The imagery behind it was acquired between 2019-04-10 and 2020-03-30, which makes this the catalog's pre-tornado canopy baseline: it predates the May 2025 tornado, so differencing a later vintage against it measures tree loss. Not city data and not a tree inventory — `environment/city-trees` is the Forestry Division's record of individual planting sites, while this is a model's measurement of canopy height everywhere, including private land, parks and the vegetation no inventory lists.",
+  "keywords": [
+    "canopy height",
+    "tree canopy",
+    "urban forest",
+    "remote sensing",
+    "CHMv2",
+    "Meta",
+    "World Resources Institute",
+    "raster",
+    "COG"
+  ],
+  "license": "CC-BY-4.0",
+  "providers": [
+    {
+      "name": "Meta",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "description": "Trained and ran the DINOv3-based canopy-height model and publishes the global tiles on the AWS Open Data registry."
+    },
+    {
+      "name": "World Resources Institute",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.wri.org/",
+      "description": "Co-produces the Canopy Height Maps with Meta."
+    },
+    {
+      "name": "Vantor",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.vantor.com/",
+      "description": "Source satellite imagery the model reads, per the attribution the registry requires."
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis",
+      "description": "Mosaicked, clipped and re-encoded the two quadkey tiles into this COG and wrote its metadata."
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.351562,
+          38.349995,
+          -90.0,
+          38.822591
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2019-04-10T00:00:00Z",
+          "2020-03-30T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-13T21:59:18Z",
+  "themes": [
+    {
+      "scheme": "https://www.stlouis-mo.gov/data/topics/",
+      "concepts": [
+        {
+          "id": "environment",
+          "title": "Environment"
+        }
+      ]
+    },
+    {
+      "scheme": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "concepts": [
+        {
+          "id": "dataforgood-fb-forestsv2",
+          "title": "Version 2 High Resolution Canopy Height Maps by WRI and Meta"
+        }
+      ]
+    }
+  ],
+  "summaries": {
+    "proj:code": [
+      "EPSG:3857"
+    ]
+  },
+  "renders": {
+    "canopy": {
+      "title": "Canopy height (0-25 m)",
+      "assets": [
+        "canopy-height-2020"
+      ],
+      "bidx": [
+        1
+      ],
+      "nodata": 255,
+      "colormap_name": "ylgn",
+      "rescale": [
+        [
+          0,
+          25
+        ]
+      ],
+      "resampling": "average"
+    }
+  },
+  "assets": {
+    "canopy-height-2020": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/canopy-height-2020/canopy-height-2020.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Tree Canopy Height 2020 (1 m) (COG)",
+      "description": "Canopy height in whole metres, one Byte band, 32,768 x 56,353 pixels at 1.194329 Web Mercator units (EPSG:3857), which is about 0.9329 m on the ground here. DEFLATE with a horizontal predictor, 256 x 256 internal tiles, 8 average-resampled overview levels, and min/max/mean/stddev/valid_percent embedded in the header. Nodata is 255: the source tiles declare no nodata value and mark the pixels the model produced no estimate for with a per-dataset mask band, which this build converts.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 232442037,
+      "file:checksum": "122061302e6fe0fd3c496f3d26f6b8ad93e94c845eb9214e1166e4aa7dd972127e47",
+      "proj:code": "EPSG:3857",
+      "proj:shape": [
+        56353,
+        32768
+      ],
+      "proj:transform": [
+        1.1943285669558463,
+        0.0,
+        -10057889.929876631,
+        0.0,
+        -1.1943285669558747,
+        4696291.017841229
+      ],
+      "proj:bbox": [
+        -10057889.93,
+        4628987.02,
+        -10018754.171,
+        4696291.018
+      ],
+      "nodata": 255,
+      "bands": [
+        {
+          "name": "canopy_height",
+          "description": "Height of the top of the vegetation canopy above ground, in whole metres.",
+          "data_type": "uint8",
+          "unit": "m",
+          "nodata": 255,
+          "raster:sampling": "area",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 45.0,
+            "mean": 3.1336,
+            "stddev": 6.0769,
+            "valid_percent": 98.39
+          }
+        }
+      ],
+      "processing:lineage": "tools/build_canopy_height.py cog: two zoom-10 quadkey tiles (0231113111, 0231113113) downloaded from s3://dataforgood-fb-data/forests/v2/global/dinov3_global_chm_v2_ml3/chm/, mosaicked with gdalbuildvrt, the sources rewritten as VRT ComplexSources with UseMaskBand so the tiles' per-dataset validity mask becomes a declared nodata of 255, then clipped on the source pixel grid (no resampling of full-resolution pixels) and written with gdal_translate -of COG -stats.",
+      "processing:software": {
+        "GDAL": "3.13.3"
+      }
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/canopy-height-2020/thumbnail.png",
+      "type": "image/png",
+      "title": "Tree Canopy Height 2020 (1 m) over the city",
+      "description": "The COG drawn with the same `ylgn` ramp the `renders` entry names, 0-25 m, with the city boundary on top. Grey is nodata — both the patches inside the raster and the band west of it, where the source quadkeys stop.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 708541,
+      "file:checksum": "12204bcf611998fa4da62150111dce56e0ed4d14e5eeb828f5569435e9667cb919ec"
+    }
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/canopy-height-2020/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Environment & Risk"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/environment/canopy-height-2020/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International — required attribution: Meta and World Resources Institute (WRI) - 2026. Version 2 High Resolution Canopy Height Maps (CHMv2). Source imagery © 2016 Vantor."
+    },
+    {
+      "rel": "via",
+      "href": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "type": "text/html",
+      "title": "Version 2 High Resolution Canopy Height Maps by WRI and Meta on the AWS Open Data registry"
+    },
+    {
+      "rel": "via",
+      "href": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/",
+      "type": "text/html",
+      "title": "Source tile prefix (anonymous read)"
+    }
+  ]
+}

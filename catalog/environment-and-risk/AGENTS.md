@@ -9,6 +9,7 @@ This directory is one of ten topic groups in the 314maps thin catalog. It carrie
 - `floodplain` — Floodplain
 - `flood-controls` — Flood Controls
 - `msd-cso-areas` — MSD Combined Sewer Overflow Areas
+- `canopy-height-2020` — Tree Canopy Height 2020 (1 m)
 - `city-trees` — City Trees (Planting Sites)
 - `forest-park-trees` — Forest Park Trees
 - `overture-land` — Overture Land

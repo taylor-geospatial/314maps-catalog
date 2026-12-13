@@ -33,7 +33,7 @@
       "url": "https://source.coop/tge-labs/314maps"
     }
   ],
-  "portolan:collection_count": 99,
+  "portolan:collection_count": 100,
   "links": [
     {
       "rel": "self",
@@ -143,5 +143,5 @@
       "title": "Community & Culture"
     }
   ],
-  "updated": "2026-12-13T22:02:56Z"
+  "updated": "2026-12-13T22:10:57Z"
 }

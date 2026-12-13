@@ -57,6 +57,12 @@
     },
     {
       "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/canopy-height-2020/collection.json",
+      "type": "application/json",
+      "title": "Tree Canopy Height 2020 (1 m)"
+    },
+    {
+      "rel": "child",
       "href": "https://data.source.coop/tge-labs/314maps/environment-and-risk/city-trees/collection.json",
       "type": "application/json",
       "title": "City Trees (Planting Sites)"
@@ -122,6 +128,6 @@
       "title": "FEMA Disaster Declarations"
     }
   ],
-  "portolan:collection_count": 14,
-  "updated": "2026-12-13T22:02:56Z"
+  "portolan:collection_count": 15,
+  "updated": "2026-12-13T22:10:57Z"
 }
