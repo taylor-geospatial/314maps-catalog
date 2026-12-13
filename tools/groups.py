@@ -392,6 +392,7 @@ GROUP_MAP = {
         ),
         "collections": [
             {"source": "city", "upstream_group": "education-and-training", "id": "schools"},
+            {"source": "city", "upstream_group": "education-and-training", "id": "area-schools"},
             {"source": "city", "upstream_group": "leisure-and-culture", "id": "parks"},
             {"source": "city", "upstream_group": "urban-development-and-planning", "id": "historic-districts"},
             {"source": "city", "upstream_group": "urban-development-and-planning", "id": "historic-landmarks"},

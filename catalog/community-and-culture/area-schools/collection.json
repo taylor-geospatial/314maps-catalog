@@ -1,0 +1,314 @@
+{
+  "type": "Collection",
+  "id": "community-and-culture/area-schools",
+  "stac_version": "1.1.0",
+  "description": "Every NCES-recognized public and private K-12 school in the City of St. Louis and St. Louis County, with its grade span. Public schools are the 2024-25 Public School Characteristics file (NCES EDGE program, built on the Common Core of Data); private schools are the 2023-24 Private School Universe Survey (PSS, Institute of Education Sciences), collected every two years. Each record carries the school's lowest and highest grade (PK through 12), a level derived from that span — elementary, middle, high, prekindergarten, or combined, the last common among parochial K-8 schools — enrollment, and point location. Unlike the city's own schools layer (facility locations only, with no grade data), this collection covers every NCES-recognized school regardless of operator or county, derived rather than mirrored verbatim: see AGENTS.md for the exact classification rule.",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "geoparquet:geometry_type": "Point",
+  "geoparquet:feature_count": 533,
+  "table:row_count": 533,
+  "table:primary_geometry": "geometry",
+  "table:columns": [
+    {
+      "name": "name",
+      "type": "string",
+      "description": "School name, as published by NCES (public SCH_NAME or private PINST)."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "description": "'public' or 'private'."
+    },
+    {
+      "name": "level",
+      "type": "string",
+      "description": "Derived from the grade span (see AGENTS.md), not copied from either source's own label: elementary, middle, high, prekindergarten, or combined (lowest grade PK/K and highest grade 7 or above — common among parochial K-8 schools)."
+    },
+    {
+      "name": "grade_low",
+      "type": "string",
+      "description": "Lowest grade the school serves, normalized to PK, K, or 1-12. NULL for ungraded private schools."
+    },
+    {
+      "name": "grade_high",
+      "type": "string",
+      "description": "Highest grade the school serves, normalized to PK, K, or 1-12. NULL for ungraded private schools."
+    },
+    {
+      "name": "enrollment",
+      "type": "int32",
+      "description": "Total enrollment: public MEMBER (NCES Common Core of Data) or private NUMSTUDS (PSS, K-12 + ungraded)."
+    },
+    {
+      "name": "source_id",
+      "type": "string",
+      "description": "NCESSCH (public, 12-digit numeric string) or PPIN (private, letter-prefixed) — the originating NCES identifier."
+    },
+    {
+      "name": "county_fips",
+      "type": "string",
+      "description": "County-equivalent FIPS: 29510 St. Louis city (independent city, no county), 29189 St. Louis County."
+    },
+    {
+      "name": "city",
+      "type": "bool",
+      "description": "True when county_fips is 29510 (St. Louis city), false for St. Louis County (29189)."
+    },
+    {
+      "name": "school_level_source",
+      "type": "string",
+      "description": "The source's own level label, kept for comparison: public SCHOOL_LEVEL verbatim (Elementary/Middle/High/Secondary/Prekindergarten/Other), private LEVEL2 decoded (Elementary/Middle, Secondary/High, Combined/Other)."
+    },
+    {
+      "name": "vintage",
+      "type": "string",
+      "description": "School year this row's data describes: 2024-25 for public rows, 2023-24 for private rows."
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Feature geometry (WGS84, WKB encoding)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+      "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+    }
+  ],
+  "pmtiles:min_zoom": 0,
+  "pmtiles:max_zoom": 6,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -90.700954,
+    38.788894,
+    6
+  ],
+  "pmtiles:layers": [
+    "area-schools"
+  ],
+  "title": "Area Schools — Public and Private, with Grade Levels (NCES)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.700954,
+          38.419846,
+          -90.1913,
+          38.839317
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "license": "other",
+  "providers": [
+    {
+      "name": "National Center for Education Statistics (NCES), Institute of Education Sciences, U.S. Department of Education",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://nces.ed.gov/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "assets": {
+    "area-schools": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/area-schools/area-schools.parquet",
+      "type": "application/vnd.apache.parquet",
+      "file:size": 41256,
+      "file:checksum": "1220ccb2335d0ff3bcf07107a02baab1e070dd4d04e1240b31c07790f5d5964e0f87",
+      "roles": [
+        "data"
+      ],
+      "title": "Area Schools — Public and Private, with Grade Levels (NCES) (GeoParquet)",
+      "description": "Spec GeoParquet: WGS84, zstd compression, Hilbert row order, bbox covering column with row-group statistics."
+    },
+    "area-schools-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/area-schools/area-schools.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "area-schools (vector tiles)",
+      "file:size": 39515,
+      "file:checksum": "1220dae0d3f073933ebc0c5ccf69e912fb5e15ed6c5e64cfed797a36d529a655d7cf",
+      "roles": [
+        "visual"
+      ],
+      "description": "Vector tiles built from this collection's GeoParquet, for map display."
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/area-schools/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Schools by level",
+      "file:size": 1955,
+      "file:checksum": "122005ad5f0ec4ec8aa8acb1502bc237d78b76dcbd58c2a164a40b639b58814f09eb",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "description": "533 public + private K-12 schools in St. Louis city and county, colored by grade level: elementary blue, middle orange, high red, combined (K-8, PK-12, etc.) purple, prekindergarten-only light blue. Combined is common among private schools — many parochial K-8s."
+    },
+    "styles/style-private": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/area-schools/styles/style-private.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Private schools by level",
+      "description": "Private schools only (154 of 533), colored by grade level — most are 'combined' (106 of 154): parochial schools spanning kindergarten through 8th grade or beyond are the norm here, not the exception.",
+      "file:size": 2014,
+      "file:checksum": "1220acb0c31ffabb2337cc0c67c5d3d293f3aad6b1e747b654939305e97e3e45114e"
+    },
+    "styles/style-public": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/area-schools/styles/style-public.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Public schools by level",
+      "description": "Public schools only (379 of 533), colored by grade level — the NCES Common Core of Data universe the city's own `schools` layer does not carry a level for.",
+      "file:size": 1968,
+      "file:checksum": "12209b25583e6e943d99f2afe109e5a95424e86d57f7e8d33b5c3360151efb4f36d7"
+    },
+    "styles/style-type": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/area-schools/styles/style-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Public vs. private",
+      "description": "Every school colored by operator type: public blue, private red.",
+      "file:size": 1402,
+      "file:checksum": "1220721c33ec799750ababa7e31825cf3c6dc38f1f07137939dafad1d9efbfc2ea92"
+    },
+    "source-public": {
+      "href": "https://hub.arcgis.com/api/download/v1/items/5cd68dad64f641f6b847367493e92657/csv?redirect=true&layers=1",
+      "type": "text/csv",
+      "title": "NCES Public School Characteristics 2024-25 — ArcGIS Hub CSV export (public schools, all states)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 44817072,
+      "file:checksum": "1220d9538c86cbcdd27d98af08a0443cfdeb94286c73cf9e3d2f0cf3b3a6fe8a311c",
+      "description": "The file this collection was built from. Served upstream by hub.arcgis.com, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    },
+    "source-private": {
+      "href": "https://nces.ed.gov/surveys/pss/zip/pss2324_pu_csv.zip",
+      "type": "application/zip",
+      "title": "NCES Private School Universe Survey (PSS) 2023-24 public-use data — zipped CSV (private schools, all states)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 3970317,
+      "file:checksum": "1220b9c85d08071b9e85bca5678e56fc9d78da0af97774703e4f332775f58283f01f",
+      "description": "The file this collection was built from. Served upstream by nces.ed.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/area-schools/area-schools.thumb.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 89529,
+      "file:checksum": "1220129d39f976bcb53fb856e26fd7a9d6455d658e35e7639bb5d3038f2249ca9d37",
+      "title": "Area Schools — Public and Private, with Grade Levels (NCES) rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing."
+    }
+  },
+  "updated": "2026-12-13T09:33:47+00:00",
+  "themes": [
+    {
+      "scheme": "https://nces.ed.gov/",
+      "concepts": [
+        {
+          "id": "national-center-for-education-statistics-nces--institute-of-education-sciences-u-s-department-of-education",
+          "title": "National Center for Education Statistics (NCES), Institute of Education Sciences, U.S. Department of Education"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "National Center for Education Statistics (NCES)"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/area-schools/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Community & Culture"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/area-schools/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/area-schools/area-schools.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "area-schools"
+      ]
+    },
+    {
+      "rel": "license",
+      "href": "https://data-nces.opendata.arcgis.com/datasets/nces::public-school-characteristics-current",
+      "type": "text/html",
+      "title": "NCES Public School Characteristics — dataset landing page (ArcGIS Hub)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data-nces.opendata.arcgis.com/datasets/nces::public-school-characteristics-current",
+      "type": "text/html",
+      "title": "NCES Public School Characteristics — dataset landing page (ArcGIS Hub)"
+    },
+    {
+      "rel": "via",
+      "href": "https://ies.ed.gov/use-work/resource-library/resource/other-resource/2023-24-private-school-universe-survey-pss-public-use-data",
+      "type": "text/html",
+      "title": "NCES Private School Universe Survey (PSS) — public-use data (IES Resource Library)"
+    }
+  ]
+}

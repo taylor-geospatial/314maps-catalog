@@ -45,6 +45,12 @@
     },
     {
       "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/area-schools/collection.json",
+      "type": "application/json",
+      "title": "Area Schools — Public and Private, with Grade Levels (NCES)"
+    },
+    {
+      "rel": "child",
       "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/parks/collection.json",
       "type": "application/json",
       "title": "City Parks"
@@ -74,6 +80,6 @@
       "title": "County Park Boundaries"
     }
   ],
-  "portolan:collection_count": 6,
-  "updated": "2026-12-13T08:57:58Z"
+  "portolan:collection_count": 7,
+  "updated": "2026-12-13T10:00:49Z"
 }

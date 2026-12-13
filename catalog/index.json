@@ -1,9 +1,9 @@
 {
   "id": "314maps",
   "title": "314maps — St. Louis Open Data",
-  "collection_count": 96,
-  "row_count": 15975751,
-  "updated": "2026-12-13T08:57:58Z",
+  "collection_count": 97,
+  "row_count": 15976284,
+  "updated": "2026-12-13T10:00:49Z",
   "subcatalogs": [
     {
       "id": "property-and-land",
@@ -3049,6 +3049,36 @@
       "updated": "2026-08-05T16:51:48+00:00",
       "source_catalog": "city",
       "upstream_id": "education-and-training/schools"
+    },
+    {
+      "id": "area-schools",
+      "href": "https://data.source.coop/tge-labs/314maps/community-and-culture/area-schools/collection.json",
+      "subcatalog": "community-and-culture",
+      "subcatalog_title": "Community & Culture",
+      "title": "Area Schools — Public and Private, with Grade Levels (NCES)",
+      "lead": "Every NCES-recognized public and private K-12 school in the City of St.",
+      "description": "Every NCES-recognized public and private K-12 school in the City of St. Louis and St. Louis County, with its grade span. Public schools are the 2024-25 Public School Characteristics file (NCES EDGE program, built on the Common Core of Data); private schools are the 2023-24 Private School Universe Survey (PSS, Institute of Education Sciences), collected every two years. Each record carries the school's lowest and highest grade (PK through 12), a level derived from that span — elementary, middle, high, prekindergarten, or combined, the last common among parochial K-8 schools — enrollment, and point location. Unlike the city's own schools layer (facility locations only, with no grade data), this collection covers every NCES-recognized school regardless of operator or county, derived rather than mirrored verbatim: see AGENTS.md for the exact classification rule.",
+      "keywords": [
+        "National Center for Education Statistics (NCES)"
+      ],
+      "producer": "National Center for Education Statistics (NCES), Institute of Education Sciences, U.S. Department of Education",
+      "license": "other",
+      "spatial": true,
+      "format": "geoparquet",
+      "crs": null,
+      "rows": 533,
+      "bytes": 41256,
+      "bbox": [
+        -90.700954,
+        38.419846,
+        -90.1913,
+        38.839317
+      ],
+      "data": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/area-schools/area-schools.parquet",
+      "thumbnail": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/education-and-training/area-schools/area-schools.thumb.jpg",
+      "updated": "2026-12-13T09:33:47+00:00",
+      "source_catalog": "city",
+      "upstream_id": "education-and-training/area-schools"
     },
     {
       "id": "parks",

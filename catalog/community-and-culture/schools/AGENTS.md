@@ -22,6 +22,10 @@ PMTiles for maps: `https://data.source.coop/tge-labs/st-louis-open-data-mirror/e
 
 Full schema: `table:columns` in collection.json.
 
+## Quirks
+
+The portal description mentions grades and ages, but neither the mirrored extract nor the upstream ArcGIS layer carries a grade/level column; school level cannot be derived from this data.
+
 ## Joins
 
 Spatial to neighborhoods and wards. Higher ed is not in this layer: the us-federal-data registry catalog's education/ipeds_institutions collection carries the city's colleges and universities — filter county_geoid = '29510' (data.source.coop/portolan-mirrors/us-federal-data).

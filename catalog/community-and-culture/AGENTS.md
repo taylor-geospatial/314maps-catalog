@@ -7,6 +7,7 @@ This directory is one of ten topic groups in the 314maps thin catalog. It carrie
 ## Collections in this group
 
 - `schools` — City Public Schools
+- `area-schools` — Area Schools — Public and Private, with Grade Levels (NCES)
 - `parks` — City Parks
 - `historic-districts` — Historic Districts
 - `historic-landmarks` — Historic Landmarks
