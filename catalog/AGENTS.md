@@ -30,7 +30,7 @@ two local jurisdictions and from national federal mirrors. Browsable at
 5. Most geometry here is WGS84 lon/lat (EPSG:4326); for distance math,
    transform to EPSG:26915 (UTM 15N, meters) first, the same convention the
    upstream city and county catalogs use.
-6. Browsing or an LLM-ready single-file summary: [314maps](https://314maps.com/)
+6. Browsing or an LLM-ready single-file summary: the [314maps data browser](https://research.taylorgeospatial.org/314maps/)
    and its [llms.txt](https://research.taylorgeospatial.org/314maps/llms.txt).
 
 ## Read this before querying anything
