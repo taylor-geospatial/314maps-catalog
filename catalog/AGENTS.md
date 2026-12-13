@@ -3,7 +3,7 @@
 A thin STAC catalog over 95 cloud-native open data collections for the
 St. Louis region — about 15.9 million features in ten topic groups, drawn from
 two local jurisdictions and from national federal mirrors. Browsable at
-[314maps](https://314maps.com/).
+[314maps](https://research.taylorgeospatial.org/314maps/).
 
 ## Querying this data with an agent
 
