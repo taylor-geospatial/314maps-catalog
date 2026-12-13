@@ -69,6 +69,12 @@
     },
     {
       "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/mortgage-lending/collection.json",
+      "type": "application/json",
+      "title": "Mortgage Lending (HMDA LAR) — St. Louis City"
+    },
+    {
+      "rel": "child",
       "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/building-inspections/collection.json",
       "type": "application/json",
       "title": "Building Inspections - Existing Structures"
@@ -80,6 +86,6 @@
       "title": "Housing Conservation Inspections"
     }
   ],
-  "portolan:collection_count": 7,
-  "updated": "2026-12-13T10:00:49Z"
+  "portolan:collection_count": 8,
+  "updated": "2026-12-13T22:02:56Z"
 }

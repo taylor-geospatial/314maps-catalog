@@ -63,6 +63,12 @@
     },
     {
       "rel": "child",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/tornado-assistance/collection.json",
+      "type": "application/json",
+      "title": "Tornado Assistance Registrations (FEMA DR-4877)"
+    },
+    {
+      "rel": "child",
       "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/esn-boundaries/collection.json",
       "type": "application/json",
       "title": "Emergency Service Number (ESN) Boundaries"
@@ -86,6 +92,6 @@
       "title": "Police Departments"
     }
   ],
-  "portolan:collection_count": 8,
-  "updated": "2026-12-13T10:00:49Z"
+  "portolan:collection_count": 9,
+  "updated": "2026-12-13T22:02:56Z"
 }

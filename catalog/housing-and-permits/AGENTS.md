@@ -11,6 +11,7 @@ This directory is one of ten topic groups in the 314maps thin catalog. It carrie
 - `mechanical-permits` — Mechanical Permits
 - `plumbing-permits` — Plumbing Permits
 - `building-permits` — Building Permits
+- `mortgage-lending` — Mortgage Lending (HMDA LAR) — St. Louis City
 - `building-inspections` — Building Inspections - Existing Structures
 - `housing-conservation-inspections` — Housing Conservation Inspections
 

@@ -2,7 +2,7 @@
 
 Occupancy, electrical, mechanical, plumbing and building permit records from the City of St. Louis Building Division, with the inspections that follow them — the permit and enforcement trail behind construction, renovation, and reoccupation.
 
-Part of the [314maps](https://data.source.coop/tge-labs/314maps) thin catalog — see the [root README](https://data.source.coop/tge-labs/314maps/README.md) for what that means. This group links 7 collections, each nested under this directory:
+Part of the [314maps](https://data.source.coop/tge-labs/314maps) thin catalog — see the [root README](https://data.source.coop/tge-labs/314maps/README.md) for what that means. This group links 8 collections, each nested under this directory:
 
 | Collection | Index id |
 | --- | --- |
@@ -11,6 +11,7 @@ Part of the [314maps](https://data.source.coop/tge-labs/314maps) thin catalog �
 | [Mechanical Permits](./mechanical-permits/collection.json) | `mechanical-permits` |
 | [Plumbing Permits](./plumbing-permits/collection.json) | `plumbing-permits` |
 | [Building Permits](./building-permits/collection.json) | `building-permits` |
+| [Mortgage Lending (HMDA LAR) — St. Louis City](./mortgage-lending/collection.json) | `mortgage-lending` |
 | [Building Inspections - Existing Structures](./building-inspections/collection.json) | `building-inspections` |
 | [Housing Conservation Inspections](./housing-conservation-inspections/collection.json) | `housing-conservation-inspections` |
 

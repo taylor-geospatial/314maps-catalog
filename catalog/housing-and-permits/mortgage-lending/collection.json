@@ -1,0 +1,484 @@
+{
+  "type": "Collection",
+  "id": "housing-and-permits/mortgage-lending",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "description": "Home Mortgage Disclosure Act (HMDA) Loan Application Register (LAR) records for St. Louis city, 2022-2025: every reportable mortgage application at a covered lender, with the action taken (originated, denied, withdrawn...), denial reasons, loan terms, and the applicant's and tract's demographic and economic context. Published by the Federal Financial Institutions Examination Council (FFIEC) and the Consumer Financial Protection Bureau (CFPB) from lenders' required disclosures. Not a city dataset — see AGENTS.md for the tract join and the redlining-overlay method.",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32051589533225,
+          38.532001591520135,
+          -90.16671561256314,
+          38.77428387126793
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "table:row_count": 41481,
+  "table:columns": [
+    {
+      "name": "activity_year",
+      "type": "string",
+      "description": "HMDA filing/activity year."
+    },
+    {
+      "name": "lei",
+      "type": "string",
+      "description": "Legal Entity Identifier of the reporting financial institution (an institution identifier, not a person)."
+    },
+    {
+      "name": "state_code",
+      "type": "string",
+      "description": "FIPS state code of the property (29 = Missouri)."
+    },
+    {
+      "name": "county_code",
+      "type": "string",
+      "description": "FIPS state+county code of the property (29510 = St. Louis city)."
+    },
+    {
+      "name": "census_tract",
+      "type": "string",
+      "description": "11-digit Census tract GEOID of the property. 2022+ vintage uses 2020 Census tract boundaries (see AGENTS.md for why 2019-2021 are excluded from this collection)."
+    },
+    {
+      "name": "conforming_loan_limit",
+      "type": "string",
+      "description": "C Conforming, NC Nonconforming, U Undetermined, NA Not Applicable — whether loan_amount exceeds the GSE conforming loan limit."
+    },
+    {
+      "name": "derived_loan_product_type",
+      "type": "string",
+      "description": "CFPB-derived loan product from loan_type + lien_status (e.g. 'Conventional:First Lien')."
+    },
+    {
+      "name": "derived_dwelling_category",
+      "type": "string",
+      "description": "CFPB-derived dwelling type from construction_method + total_units (e.g. 'Single Family (1-4 Units):Site-Built')."
+    },
+    {
+      "name": "derived_ethnicity",
+      "type": "string",
+      "description": "CFPB's single aggregated ethnicity category across applicant and co-applicant fields (Hispanic or Latino / Not Hispanic or Latino / Joint / Ethnicity Not Available / Free Form Text Only)."
+    },
+    {
+      "name": "derived_race",
+      "type": "string",
+      "description": "CFPB's single aggregated race category across applicant and co-applicant fields."
+    },
+    {
+      "name": "derived_sex",
+      "type": "string",
+      "description": "CFPB's single aggregated sex category across applicant and co-applicant fields."
+    },
+    {
+      "name": "action_taken",
+      "type": "string",
+      "description": "1 Loan originated, 2 Approved not accepted, 3 Denied, 4 Withdrawn by applicant, 5 Closed for incompleteness, 6 Purchased loan, 7 Preapproval denied, 8 Preapproval approved not accepted."
+    },
+    {
+      "name": "action_taken_desc",
+      "type": "string",
+      "description": "Decoded action_taken (derived by this mirror from FFIEC's own code list)."
+    },
+    {
+      "name": "purchaser_type",
+      "type": "string",
+      "description": "Type of entity purchasing the loan from the originating institution, if any (0 = not applicable/not sold)."
+    },
+    {
+      "name": "preapproval",
+      "type": "string",
+      "description": "1 Preapproval requested, 2 Preapproval not requested."
+    },
+    {
+      "name": "loan_type",
+      "type": "string",
+      "description": "1 Conventional, 2 FHA-insured, 3 VA-guaranteed, 4 USDA RHS/FSA-guaranteed."
+    },
+    {
+      "name": "loan_purpose",
+      "type": "string",
+      "description": "1 Home purchase, 2 Home improvement, 31 Refinancing, 32 Cash-out refinancing, 4 Other, 5 Not applicable."
+    },
+    {
+      "name": "lien_status",
+      "type": "string",
+      "description": "1 Secured by a first lien, 2 Secured by a subordinate lien."
+    },
+    {
+      "name": "loan_amount",
+      "type": "string",
+      "description": "Loan amount (or amount applied for), in dollars."
+    },
+    {
+      "name": "loan_to_value_ratio",
+      "type": "string",
+      "description": "Ratio of total debt secured by the property to the property's value, as a percentage."
+    },
+    {
+      "name": "interest_rate",
+      "type": "string",
+      "description": "Interest rate for the loan or application."
+    },
+    {
+      "name": "rate_spread",
+      "type": "string",
+      "description": "Difference between the loan's APR and the average prime offer rate (APOR) for a comparable transaction."
+    },
+    {
+      "name": "hoepa_status",
+      "type": "string",
+      "description": "1 High-cost mortgage, 2 Not a high-cost mortgage, 3 Not applicable."
+    },
+    {
+      "name": "property_value",
+      "type": "string",
+      "description": "Value of the property securing the loan, rounded to the nearest $10,000 interval."
+    },
+    {
+      "name": "occupancy_type",
+      "type": "string",
+      "description": "1 Principal residence, 2 Second residence, 3 Investment property."
+    },
+    {
+      "name": "income",
+      "type": "string",
+      "description": "Gross annual income relied on in the credit decision, in thousands of dollars."
+    },
+    {
+      "name": "debt_to_income_ratio",
+      "type": "string",
+      "description": "Ratio of total monthly debt to total monthly income relied on in the credit decision, banded (e.g. '36%', '20%-<30%', '>60%')."
+    },
+    {
+      "name": "applicant_age",
+      "type": "string",
+      "description": "Applicant's age, banded (<25, 25-34, ..., 65-74, >74); 8888 = information not provided/not applicable."
+    },
+    {
+      "name": "co-applicant_age",
+      "type": "string",
+      "description": "Co-applicant's age, same banding as applicant_age; 9999 = no co-applicant."
+    },
+    {
+      "name": "applicant_age_above_62",
+      "type": "string",
+      "description": "Yes/No/NA — whether the applicant's age is 62 or above."
+    },
+    {
+      "name": "denial_reason-1",
+      "type": "string",
+      "description": "Principal reason for denial: 1 Debt-to-income ratio, 2 Employment history, 3 Credit history, 4 Collateral, 5 Insufficient cash, 6 Unverifiable information, 7 Credit application incomplete, 8 Mortgage insurance denied, 9 Other, 10 Not applicable."
+    },
+    {
+      "name": "denial_reason-2",
+      "type": "string",
+      "description": "Second reason for denial, same code list as denial_reason-1 (no code 10)."
+    },
+    {
+      "name": "denial_reason-3",
+      "type": "string",
+      "description": "Third reason for denial, same code list as denial_reason-1 (no code 10)."
+    },
+    {
+      "name": "denial_reason-4",
+      "type": "string",
+      "description": "Fourth reason for denial, same code list as denial_reason-1 (no code 10)."
+    },
+    {
+      "name": "tract_population",
+      "type": "string",
+      "description": "Total population of the property's Census tract."
+    },
+    {
+      "name": "tract_minority_population_percent",
+      "type": "string",
+      "description": "Percentage of minority population to total population in the tract."
+    },
+    {
+      "name": "ffiec_msa_md_median_family_income",
+      "type": "string",
+      "description": "FFIEC median family income, in dollars, for the MSA/MD the tract is in."
+    },
+    {
+      "name": "tract_to_msa_income_percentage",
+      "type": "string",
+      "description": "Tract median family income as a percentage of the MSA/MD median family income."
+    },
+    {
+      "name": "tract_owner_occupied_units",
+      "type": "string",
+      "description": "Number of owner-occupied dwelling units in the tract."
+    },
+    {
+      "name": "tract_one_to_four_family_homes",
+      "type": "string",
+      "description": "Number of 1-4 family dwellings in the tract."
+    }
+  ],
+  "assets": {
+    "mortgage-lending": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mortgage-lending/mortgage-lending.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Mortgage Lending (HMDA LAR) — St. Louis City (Parquet)",
+      "description": "Plain Parquet with no geometry column, as the city publishes this data. AGENTS.md states the join that maps it.",
+      "file:size": 739138,
+      "file:checksum": "1220167e1ed999444a75ed4a00918954208c95b026889710819b46a92dcdfe2156ad"
+    },
+    "mortgage-lending-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mortgage-lending/mortgage-lending.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Mortgage Lending (HMDA LAR) — St. Louis City (PMTiles)",
+      "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
+      "file:size": 310926,
+      "file:checksum": "1220bbda47a977f56f5fb5e5eee3e02d12d07f67afa415e6545d44ad81b51ac747cd"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mortgage-lending/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Mortgage Lending (HMDA LAR) — St. Louis City rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing.",
+      "file:size": 242823,
+      "file:checksum": "12207b40efddfaf7f5ac5681d3af794a74c49524c35ca1bfe8b086f7cfc9a20a8909"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mortgage-lending/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Denial rate by tract (2025)",
+      "description": "HMDA LAR applications aggregated to Census tract and filing year, showing 2025: the share of originated-or-denied applications (action_taken 1 or 3) that were denied. Filtered to one year so shade reflects a single lending year, not an average across 2022-2025 — see AGENTS.md for the multi-year file and the HOLC-overlay query.",
+      "file:size": 1736,
+      "file:checksum": "1220bf47148ddbd91c1247627d857b2d25f1ddcbeb587c3651d89b309c756d236cbd"
+    },
+    "styles/style-originations": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mortgage-lending/styles/style-originations.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Loans originated by tract (2025)",
+      "description": "Count of originated loans (action_taken = 1) per tract, 2025 only.",
+      "file:size": 1403,
+      "file:checksum": "1220bf83ea1fafa9c16091cf7305e76601fbe9ea16ecada5873947165cb740b0a0b3"
+    },
+    "mortgage-lending-joined": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mortgage-lending/mortgage-lending-joined.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Mortgage Lending (HMDA LAR) — St. Louis City joined to acs-tracts (GeoParquet)",
+      "description": "The documented join of this table with the acs-tracts collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 416,
+      "table:columns": [
+        {
+          "name": "geoid",
+          "type": "string",
+          "description": "11-digit census tract GEOID (state 29 + county 510 + tract). Join key; equals the first 11 characters of a block-group geoid."
+        },
+        {
+          "name": "year",
+          "type": "string",
+          "description": "HMDA activity_year this row aggregates (one row per tract per year, 2022-2025)."
+        },
+        {
+          "name": "n_originations",
+          "type": "int64",
+          "description": "Count of mortgage-lending rows with action_taken = 1 (loan originated) for this tract and year."
+        },
+        {
+          "name": "n_denials",
+          "type": "int64",
+          "description": "Count of mortgage-lending rows with action_taken = 3 (application denied) for this tract and year."
+        },
+        {
+          "name": "denial_rate_pct",
+          "type": "double",
+          "description": "n_denials divided by (n_originations + n_denials), as a percentage."
+        },
+        {
+          "name": "median_loan_amount",
+          "type": "double",
+          "description": "Median loan_amount among originated loans (action_taken = 1) for this tract and year, in dollars."
+        },
+        {
+          "name": "geometry",
+          "type": "geometry('ogc:crs84')",
+          "description": "Geometry of the joined acs-tracts feature (WGS84)."
+        },
+        {
+          "name": "bbox",
+          "type": "struct(xmin double, ymin double, xmax double, ymax double)",
+          "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+        }
+      ],
+      "file:size": 29878,
+      "file:checksum": "1220ead0ddb5d171f7d242b37b096e06744b53d4849be4fe3977eb7d9eae6fd76dec"
+    },
+    "source-2022": {
+      "href": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?years=2022&counties=29510",
+      "type": "text/csv",
+      "title": "FFIEC HMDA LAR 2022 — St. Louis city (CSV)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 4705481,
+      "file:checksum": "122082411a82b53a34861c820dc9cbd7bbb1777bc97ad15a29e135ac4eb1a0fd5009",
+      "description": "The file this collection was built from. Served upstream by ffiec.cfpb.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    },
+    "source-2023": {
+      "href": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?years=2023&counties=29510",
+      "type": "text/csv",
+      "title": "FFIEC HMDA LAR 2023 — St. Louis city (CSV)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 3416330,
+      "file:checksum": "1220303641bbebb85f315a6a3686cf42fea4e8b46fb05cdebd10b172747c5d4b496c",
+      "description": "The file this collection was built from. Served upstream by ffiec.cfpb.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    },
+    "source-2024": {
+      "href": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?years=2024&counties=29510",
+      "type": "text/csv",
+      "title": "FFIEC HMDA LAR 2024 — St. Louis city (CSV)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 3688276,
+      "file:checksum": "12201ccda768589501a9f102e1ba02fd996205f5498f733b01abf5aec0d3bcc82185",
+      "description": "The file this collection was built from. Served upstream by ffiec.cfpb.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    },
+    "source-2025": {
+      "href": "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?years=2025&counties=29510",
+      "type": "text/csv",
+      "title": "FFIEC HMDA LAR 2025 — St. Louis city (CSV)",
+      "roles": [
+        "source"
+      ],
+      "file:size": 4020480,
+      "file:checksum": "1220ac6e78c4729fb92b6df1e01d09dc79317fff2995b509f74f01b39ddb1d82174d",
+      "description": "The file this collection was built from. Served upstream by ffiec.cfpb.gov, not by this mirror; size and checksum are of the bytes it served at the sync time in `updated`."
+    }
+  },
+  "title": "Mortgage Lending (HMDA LAR) — St. Louis City",
+  "updated": "2026-12-13T21:30:01+00:00",
+  "themes": [
+    {
+      "scheme": "https://ffiec.cfpb.gov/",
+      "concepts": [
+        {
+          "id": "federal-financial-institutions-examination-council-ffiec--consumer-financial-protection-bureau-cfpb",
+          "title": "Federal Financial Institutions Examination Council (FFIEC) / Consumer Financial Protection Bureau (CFPB)"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "Federal Financial Institutions Examination Council (FFIEC)"
+  ],
+  "providers": [
+    {
+      "name": "Federal Financial Institutions Examination Council (FFIEC) / Consumer Financial Protection Bureau (CFPB)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://ffiec.cfpb.gov/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/mortgage-lending/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Housing & Permits"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mortgage-lending/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "via",
+      "href": "https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mortgage-lending/mortgage-lending.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "mortgage-lending"
+      ]
+    }
+  ]
+}

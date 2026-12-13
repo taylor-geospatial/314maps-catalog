@@ -10,6 +10,7 @@ This directory is one of ten topic groups in the 314maps thin catalog. It carrie
 - `police-districts` — Police District Boundaries
 - `siren-locations` — Siren Locations
 - `tornado-damage-2025` — May 2025 Tornado Damage
+- `tornado-assistance` — Tornado Assistance Registrations (FEMA DR-4877)
 - `esn-boundaries` — Emergency Service Number (ESN) Boundaries
 - `fire-districts` — Fire Districts
 - `patrol-areas` — County Police Patrol Areas

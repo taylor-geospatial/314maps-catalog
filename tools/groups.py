@@ -231,6 +231,7 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "housing", "id": "mechanical-permits"},
             {"source": "city", "upstream_group": "housing", "id": "plumbing-permits"},
             {"source": "city", "upstream_group": "housing", "id": "building-permits"},
+            {"source": "city", "upstream_group": "housing", "id": "mortgage-lending"},
             # Inspections, in the group the app's pending-id drafts assign
             # them to (DATASET_SUBCATALOGS: 'housing-and-permits').
             {"source": "city", "upstream_group": "housing", "id": "building-inspections"},
@@ -251,6 +252,7 @@ GROUP_MAP = {
             {"source": "city", "upstream_group": "law-safety-and-justice", "id": "police-districts"},
             {"source": "city", "upstream_group": "law-safety-and-justice", "id": "siren-locations"},
             {"source": "city", "upstream_group": "law-safety-and-justice", "id": "tornado-damage-2025"},
+            {"source": "city", "upstream_group": "law-safety-and-justice", "id": "tornado-assistance"},
             {"source": "county", "upstream_group": "emergency-communications", "id": "esn-boundaries"},
             {"source": "county", "upstream_group": "emergency-communications", "id": "fire-districts"},
             {"source": "county", "upstream_group": "police", "id": "patrol-areas"},

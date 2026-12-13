@@ -1,0 +1,386 @@
+{
+  "type": "Collection",
+  "id": "safety-and-emergency/tornado-assistance",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/themes/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "description": "FEMA Individual and Households Program (IHP) registrations for Major Disaster Declaration DR-4877 (\"Severe Storms, Straight-line Winds, Tornadoes, and Flooding\"), declared for the May 16, 2025 incident that included the St. Louis tornado. One row per valid registration for St. Louis city and St. Louis County, with the FEMA-determined damage assessment (destroyed, habitability repairs required, real/personal property loss value), assistance amounts (Housing Assistance, Other Needs Assistance, total IHP), insurance status, and a Census block-group-level geocode. Not a city dataset — see AGENTS.md for the block-group join and its quirks.",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -90.32051589533225,
+          38.532001591520135,
+          -90.16671561256314,
+          38.77428387126793
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-06-09T00:00:00Z",
+          "2025-06-09T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "table:row_count": 16199,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "int64",
+      "description": "FEMA's unique registration ID."
+    },
+    {
+      "name": "disasterNumber",
+      "type": "int64",
+      "description": "FEMA disaster number; constant 4877 for every row in this collection."
+    },
+    {
+      "name": "declarationDate",
+      "type": "timestamp",
+      "description": "Date FEMA declared the disaster (2025-06-09)."
+    },
+    {
+      "name": "county",
+      "type": "string",
+      "description": "Applicant-reported county, parish, or independent city of the damaged dwelling."
+    },
+    {
+      "name": "fips",
+      "type": "string",
+      "description": "2-digit state + 3-digit county FIPS of the damaged dwelling as reported by the applicant (29510 St. Louis city, 29189 St. Louis County). May disagree with censusGeoid's county — see AGENTS.md."
+    },
+    {
+      "name": "censusGeoid",
+      "type": "string",
+      "description": "FEMA's address-based geocode of the damaged dwelling: 12-character Census Block Group GEOID (2-digit state + 3-digit county + 6-digit tract + 1-digit block group). 'NO_INTERSECT' means the address did not fall within any Census geography."
+    },
+    {
+      "name": "censusYear",
+      "type": "int64",
+      "description": "Census vintage used to derive censusGeoid."
+    },
+    {
+      "name": "damagedCity",
+      "type": "string",
+      "description": "City name of the damaged dwelling, as entered by the applicant (no spelling validation)."
+    },
+    {
+      "name": "damagedZipCode",
+      "type": "string",
+      "description": "ZIP code of the damaged dwelling."
+    },
+    {
+      "name": "grossIncome",
+      "type": "string",
+      "description": "Self-reported gross household income, banded."
+    },
+    {
+      "name": "ownRent",
+      "type": "string",
+      "description": "O = Owner, R = Renter of the damaged dwelling; null = unknown."
+    },
+    {
+      "name": "ownRent_desc",
+      "type": "string",
+      "description": "Decoded ownRent (derived by this mirror from FEMA's own code list)."
+    },
+    {
+      "name": "residenceType",
+      "type": "string",
+      "description": "Damaged-dwelling type code: A Apartment, B Boat, C Condo, H House/Duplex, M Mobile Home, N Non-Traditional, O Other, TH Townhouse, T Travel Trailer, ALF Assisted Living Facility, MIL Military Housing, CD College Dorm, CF Correctional Facility."
+    },
+    {
+      "name": "residenceType_desc",
+      "type": "string",
+      "description": "Decoded residenceType (derived by this mirror from FEMA's own code list)."
+    },
+    {
+      "name": "homeOwnersInsurance",
+      "type": "boolean",
+      "description": "Whether the applicant reported having homeowners insurance."
+    },
+    {
+      "name": "floodInsurance",
+      "type": "boolean",
+      "description": "Whether the applicant reported having flood insurance."
+    },
+    {
+      "name": "ihpEligible",
+      "type": "boolean",
+      "description": "Whether the applicant was eligible for the Individuals and Households Program (Housing Assistance and/or Other Needs Assistance)."
+    },
+    {
+      "name": "ihpAmount",
+      "type": "double",
+      "description": "Total approved IHP award (Housing Assistance + Other Needs Assistance), in dollars."
+    },
+    {
+      "name": "haAmount",
+      "type": "double",
+      "description": "Total Housing Assistance award under IHP, in dollars."
+    },
+    {
+      "name": "onaAmount",
+      "type": "double",
+      "description": "Total Other Needs Assistance award under IHP, in dollars."
+    },
+    {
+      "name": "habitabilityRepairsRequired",
+      "type": "boolean",
+      "description": "Whether repairs are required to make the dwelling habitable."
+    },
+    {
+      "name": "destroyed",
+      "type": "boolean",
+      "description": "Whether FEMA determined the home was destroyed (majority of two or more major structural components lost, or equivalent criteria FEMA's data dictionary defines)."
+    },
+    {
+      "name": "roofDamage",
+      "type": "boolean",
+      "description": "Whether the damaged dwelling's roof was reported damaged."
+    },
+    {
+      "name": "rpfvl",
+      "type": "double",
+      "description": "Real Property FEMA Verified Loss: FEMA-determined dollar value of disaster-caused damage to real property (floors, walls, roads/bridges, electrical, plumbing, HVAC, etc). Does not address land damage."
+    },
+    {
+      "name": "ppfvl",
+      "type": "double",
+      "description": "Personal Property FEMA Verified Loss: FEMA-determined dollar value of disaster-caused damage to personal property (appliances, furniture, etc). Does not address land damage."
+    },
+    {
+      "name": "rentalAssistanceEligible",
+      "type": "boolean",
+      "description": "Whether the applicant was eligible for Rental Assistance."
+    },
+    {
+      "name": "rentalAssistanceAmount",
+      "type": "double",
+      "description": "Rental Assistance amount awarded, in dollars."
+    },
+    {
+      "name": "tsaCheckedIn",
+      "type": "boolean",
+      "description": "Whether the applicant checked in to a Transitional Sheltering Assistance (TSA) property."
+    }
+  ],
+  "assets": {
+    "tornado-assistance": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-assistance/tornado-assistance.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Tornado Assistance Registrations (FEMA DR-4877) (Parquet)",
+      "description": "Plain Parquet with no geometry column, as the city publishes this data. AGENTS.md states the join that maps it.",
+      "file:size": 202892,
+      "file:checksum": "12203ecd1794eb3d3aa0d3f626b7bf9af4d17147eb3665df3f1910de432d9c93b3c6"
+    },
+    "tornado-assistance-tiles": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-assistance/tornado-assistance.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "roles": [
+        "visual"
+      ],
+      "title": "Tornado Assistance Registrations (FEMA DR-4877) (PMTiles)",
+      "description": "Vector tiles built from the joined GeoParquet in this collection, for map display.",
+      "file:size": 281156,
+      "file:checksum": "122008ea60ac72283f55c345bc041b98ca82384ae122120f12640c79e9a388387a79"
+    },
+    "thumbnail": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-assistance/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Tornado Assistance Registrations (FEMA DR-4877) rendered with the default style",
+      "description": "The default style rendered over the collection's extent, for catalog browsing.",
+      "file:size": 254488,
+      "file:checksum": "1220b2fb7bb0142d253ec4d8dc5307719f2f7ae545a2b93ddf671e832154214743d7"
+    },
+    "styles/default": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-assistance/styles/default.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "default",
+        "style"
+      ],
+      "title": "Total IHP assistance by block group",
+      "description": "FEMA DR-4877 Individual and Households Program registrations, aggregated to the block group FEMA's own geocode (censusGeoid) assigns each registration to, stepped by total approved IHP dollars (Housing + Other Needs Assistance). Block groups with no registration are not tiled.",
+      "file:size": 1622,
+      "file:checksum": "12207650c9099e95bc4374c33582b2f51ee707f45092414b952329ff1d9240452985"
+    },
+    "styles/style-destroyed": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-assistance/styles/style-destroyed.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Destroyed structures",
+      "description": "Count of registrations FEMA marked `destroyed` per block group — the closest this dataset comes to a damage-severity map.",
+      "file:size": 1333,
+      "file:checksum": "1220414ca58db8caecdb362f32236ef4934f296973e4663a515962b807794c8d2b7b"
+    },
+    "styles/style-registrations": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-assistance/styles/style-registrations.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Registrations by block group",
+      "description": "Count of valid registrations per block group — where people applied for help, independent of how much they received.",
+      "file:size": 1351,
+      "file:checksum": "12206be4c7818ed93f9a83933056b245bb3f8201205f13c615228196dd977025828c"
+    },
+    "tornado-assistance-joined": {
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-assistance/tornado-assistance-joined.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Tornado Assistance Registrations (FEMA DR-4877) joined to acs-block-groups (GeoParquet)",
+      "description": "The documented join of this table with the acs-block-groups collection's geometries, materialized as spec GeoParquet. The PMTiles are built from this file, and AGENTS.md states the same join for reproducing it.",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 292,
+      "table:columns": [
+        {
+          "name": "geoid",
+          "type": "string",
+          "description": "12-digit census block group GEOID (state 29 + county 510 + tract + block group). Join key across the census family."
+        },
+        {
+          "name": "n_registrations",
+          "type": "int64",
+          "description": "Count of tornado-assistance registrations whose censusGeoid matches this block group."
+        },
+        {
+          "name": "total_ihp_amount",
+          "type": "double",
+          "description": "Sum of ihpAmount over the matched registrations, in dollars."
+        },
+        {
+          "name": "n_destroyed",
+          "type": "int64",
+          "description": "Count of matched registrations with destroyed = true."
+        },
+        {
+          "name": "pct_uninsured_owners",
+          "type": "double",
+          "description": "Of matched registrations with ownRent = 'O' (owner), the percentage reporting no homeowners insurance."
+        },
+        {
+          "name": "geometry",
+          "type": "geometry('ogc:crs84')",
+          "description": "Geometry of the joined acs-block-groups feature (WGS84)."
+        },
+        {
+          "name": "bbox",
+          "type": "struct(xmin double, ymin double, xmax double, ymax double)",
+          "description": "Per-row bounding box of the geometry (the GeoParquet covering column)."
+        }
+      ],
+      "file:size": 40473,
+      "file:checksum": "1220b0a11526455ffd7cc2caa4b19d3a6ef40c2c682ed5811a38fa5c0f0854ca9107"
+    }
+  },
+  "title": "Tornado Assistance Registrations (FEMA DR-4877)",
+  "updated": "2026-12-13T21:30:01+00:00",
+  "themes": [
+    {
+      "scheme": "https://www.fema.gov/",
+      "concepts": [
+        {
+          "id": "federal-emergency-management-agency-fema",
+          "title": "Federal Emergency Management Agency (FEMA)"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "Federal Emergency Management Agency (FEMA)"
+  ],
+  "providers": [
+    {
+      "name": "Federal Emergency Management Agency (FEMA)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.fema.gov/"
+    },
+    {
+      "name": "TGE Labs",
+      "roles": [
+        "host"
+      ],
+      "url": "https://github.com/taylor-geospatial/portolan-catalog-stlouis"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/tornado-assistance/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "314maps — St. Louis Open Data"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Safety & Emergency"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Human-readable documentation"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent/LLM usage guide"
+    },
+    {
+      "rel": "canonical",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-assistance/collection.json",
+      "type": "application/json",
+      "title": "Upstream collection in the City of St. Louis Open Data (Cloud-Native Mirror)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.fema.gov/openfema-data-page/individuals-and-households-program-valid-registrations-v2",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.fema.gov/openfema-data-page/individuals-and-households-program-valid-registrations-v2",
+      "type": "text/html",
+      "title": "Source ArcGIS service — this layer has no portal dataset page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-assistance/tornado-assistance.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "tornado-assistance"
+      ]
+    }
+  ]
+}

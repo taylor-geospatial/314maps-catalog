@@ -1,9 +1,9 @@
 {
   "id": "314maps",
   "title": "314maps — St. Louis Open Data",
-  "collection_count": 97,
-  "row_count": 15976284,
-  "updated": "2026-12-13T10:00:49Z",
+  "collection_count": 99,
+  "row_count": 16033964,
+  "updated": "2026-12-13T22:02:56Z",
   "subcatalogs": [
     {
       "id": "property-and-land",
@@ -794,6 +794,36 @@
       "upstream_id": "housing/building-permits"
     },
     {
+      "id": "mortgage-lending",
+      "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/mortgage-lending/collection.json",
+      "subcatalog": "housing-and-permits",
+      "subcatalog_title": "Housing & Permits",
+      "title": "Mortgage Lending (HMDA LAR) — St. Louis City",
+      "lead": "Home Mortgage Disclosure Act (HMDA) Loan Application Register (LAR) records for St.",
+      "description": "Home Mortgage Disclosure Act (HMDA) Loan Application Register (LAR) records for St. Louis city, 2022-2025: every reportable mortgage application at a covered lender, with the action taken (originated, denied, withdrawn...), denial reasons, loan terms, and the applicant's and tract's demographic and economic context. Published by the Federal Financial Institutions Examination Council (FFIEC) and the Consumer Financial Protection Bureau (CFPB) from lenders' required disclosures. Not a city dataset — see AGENTS.md for the tract join and the redlining-overlay method.",
+      "keywords": [
+        "Federal Financial Institutions Examination Council (FFIEC)"
+      ],
+      "producer": "Federal Financial Institutions Examination Council (FFIEC) / Consumer Financial Protection Bureau (CFPB)",
+      "license": "other",
+      "spatial": true,
+      "format": "geoparquet",
+      "crs": null,
+      "rows": 41481,
+      "bytes": 739138,
+      "bbox": [
+        -90.32051589533225,
+        38.532001591520135,
+        -90.16671561256314,
+        38.77428387126793
+      ],
+      "data": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mortgage-lending/mortgage-lending.parquet",
+      "thumbnail": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/housing/mortgage-lending/thumbnail.png",
+      "updated": "2026-12-13T21:30:01+00:00",
+      "source_catalog": "city",
+      "upstream_id": "housing/mortgage-lending"
+    },
+    {
       "id": "building-inspections",
       "href": "https://data.source.coop/tge-labs/314maps/housing-and-permits/building-inspections/collection.json",
       "subcatalog": "housing-and-permits",
@@ -980,6 +1010,36 @@
       "updated": "2026-08-05T16:51:48+00:00",
       "source_catalog": "city",
       "upstream_id": "law-safety-and-justice/tornado-damage-2025"
+    },
+    {
+      "id": "tornado-assistance",
+      "href": "https://data.source.coop/tge-labs/314maps/safety-and-emergency/tornado-assistance/collection.json",
+      "subcatalog": "safety-and-emergency",
+      "subcatalog_title": "Safety & Emergency",
+      "title": "Tornado Assistance Registrations (FEMA DR-4877)",
+      "lead": "FEMA Individual and Households Program (IHP) registrations for Major Disaster Declaration DR-4877 (\"Severe Storms, Straight-line Winds, Tornadoes, and Flooding\"), declared for the May 16, 2025 incident that included the St.",
+      "description": "FEMA Individual and Households Program (IHP) registrations for Major Disaster Declaration DR-4877 (\"Severe Storms, Straight-line Winds, Tornadoes, and Flooding\"), declared for the May 16, 2025 incident that included the St. Louis tornado. One row per valid registration for St. Louis city and St. Louis County, with the FEMA-determined damage assessment (destroyed, habitability repairs required, real/personal property loss value), assistance amounts (Housing Assistance, Other Needs Assistance, total IHP), insurance status, and a Census block-group-level geocode. Not a city dataset — see AGENTS.md for the block-group join and its quirks.",
+      "keywords": [
+        "Federal Emergency Management Agency (FEMA)"
+      ],
+      "producer": "Federal Emergency Management Agency (FEMA)",
+      "license": "other",
+      "spatial": true,
+      "format": "geoparquet",
+      "crs": null,
+      "rows": 16199,
+      "bytes": 202892,
+      "bbox": [
+        -90.32051589533225,
+        38.532001591520135,
+        -90.16671561256314,
+        38.77428387126793
+      ],
+      "data": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-assistance/tornado-assistance.parquet",
+      "thumbnail": "https://data.source.coop/tge-labs/st-louis-open-data-mirror/law-safety-and-justice/tornado-assistance/thumbnail.png",
+      "updated": "2026-12-13T21:30:01+00:00",
+      "source_catalog": "city",
+      "upstream_id": "law-safety-and-justice/tornado-assistance"
     },
     {
       "id": "esn-boundaries",
